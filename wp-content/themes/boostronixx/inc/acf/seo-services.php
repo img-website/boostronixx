@@ -560,7 +560,7 @@ function bx_acf_seo_services() {
 					'label'         => 'Reviewer — text',
 					'type'          => 'textarea',
 					'rows'          => 3,
-					'default_value' => "Practising SEO since 2026 across 50+ brands in real estate, schools and D2C. We follow Google's guidelines and white-hat best practices on every engagement.",
+					'default_value' => "Practising SEO since 2026 across 35+ brands in real estate, schools and D2C. We follow Google's guidelines and white-hat best practices on every engagement.",
 				),
 				array(
 					'key'           => 'f_seo_services_reviewer_link',

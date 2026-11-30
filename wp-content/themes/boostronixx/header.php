@@ -58,7 +58,7 @@ $bx_mobile_cta_label = bx_option( 'mobile_cta_label', 'Book a Free Strategy Call
 			// visitors were giving up on. Keyed by the path segment in the nav URL.
 			$bx_dropdowns = array();
 			if ( function_exists( 'bx_service_pages' ) ) {
-				$bx_dropdowns['services']   = bx_service_pages();
+				$bx_dropdowns['services']   = bx_header_service_pages();
 				$bx_dropdowns['industries'] = bx_industry_pages();
 			}
 

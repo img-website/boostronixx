@@ -191,7 +191,7 @@ function bx_acf_about_us() {
 					'instructions'  => 'The second paragraph contains inline emphasis markup and is left in the template.',
 					'type'          => 'textarea',
 					'rows'          => 3,
-					'default_value' => '50+ brands later, that belief in a better way still runs everything we do — across real estate, schools, D2C and healthcare.',
+					'default_value' => '35+ brands later, that belief in a better way still runs everything we do — across real estate, schools, D2C and healthcare.',
 				),
 				array(
 					'key'           => 'f_about_us_story_tags',
@@ -460,7 +460,7 @@ function bx_acf_about_us() {
  */
 function bx_about_us_render_stats() {
 	$defaults = array(
-		array( 'prefix' => '', 'number' => '50', 'suffix' => '+', 'label' => 'Businesses grown' ),
+		array( 'prefix' => '', 'number' => '35', 'suffix' => '+', 'label' => 'Businesses grown' ),
 		array( 'prefix' => '', 'number' => '100', 'suffix' => '%', 'label' => 'In-house team' ),
 		array( 'prefix' => '', 'number' => '4', 'suffix' => '.9', 'label' => 'Average client rating' ),
 		array( 'prefix' => '&lt;', 'number' => '24', 'suffix' => 'h', 'label' => 'Average reply time' ),

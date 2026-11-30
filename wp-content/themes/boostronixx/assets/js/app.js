@@ -119,54 +119,54 @@ document.addEventListener("DOMContentLoaded", function () {
         (function () {
           var brands = [
             {
-              kw: "best vegan bags online",
-              domain: "www.zouk.in",
-              title: "Zouk — Proudly Indian, Vegan Bags",
+              kw: "best cbse school in jaipur",
+              domain: "www.msmsvidyalaya.in",
+              title: "Maharaja Sawai Man Singh Vidyalaya — Jaipur",
               snippet:
-                "Vegan handbags, laptop bags & wallets — proudly Indian, cruelty-free.",
-              fav: (BXIMG + "souk-favicon.avif"),
+                "CBSE co-educational school in Jaipur fostering academic excellence and holistic growth.",
+              fav: (BXIMG + "maharaja-sawai-man-singh-vidyalaya-logo.webp"),
               color: "#0fa3a3",
-              bars: [24, 36, 30, 48, 58, 76, 94],
+              bars: [26, 38, 34, 52, 64, 80, 96],
             },
             {
-              kw: "online learning platform",
-              domain: "www.pearson.com",
-              title: "Pearson | Online Learning & Education",
+              kw: "best skin and dental hospital in alwar",
+              domain: "www.guptaskinhospital.in",
+              title: "Gupta Skin & Dental Hospital — Alwar",
               snippet:
-                "Courses, eBooks and tools that help learners reach their goals.",
-              fav: (BXIMG + "pearson-favicon.avif"),
-              color: "#7c3aed",
-              bars: [30, 26, 44, 38, 56, 72, 100],
-            },
-            {
-              kw: "best luggage brand",
-              domain: "www.mokobara.com",
-              title: "Mokobara — Premium Luggage & Travel Gear",
-              snippet:
-                "Smart suitcases, backpacks and travel essentials, beautifully built.",
-              fav: (BXIMG + "mokobara-favicon.avif"),
-              color: "#c58b2b",
-              bars: [18, 32, 42, 52, 62, 82, 96],
-            },
-            {
-              kw: "premium loungewear",
-              domain: "www.monrow.com",
-              title: "Monrow — Everyday Premium Essentials",
-              snippet:
-                "Soft, sustainable wardrobe staples designed for daily comfort.",
-              fav: (BXIMG + "monrow-favicon.avif"),
-              color: "#d6457a",
-              bars: [28, 40, 34, 52, 66, 80, 100],
-            },
-            {
-              kw: "custom home builders",
-              domain: "www.uniquedreambuilders.com",
-              title: "Unique Dream Builders — Custom Homes",
-              snippet:
-                "Designing and building premium custom homes and dream spaces.",
-              fav: (BXIMG + "unique-dream-builders-favicon.avif"),
+                "Trusted dermatology, skin care and dental treatment clinic in Alwar, Rajasthan.",
+              fav: (BXIMG + "gupta-skin-and-dental-hospital-logo.webp"),
               color: "#2e7d5b",
-              bars: [22, 34, 46, 40, 64, 84, 92],
+              bars: [22, 34, 42, 54, 66, 82, 94],
+            },
+            {
+              kw: "vision therapy software for amblyopia",
+              domain: "www.bynocs.com",
+              title: "Bynocs — Digital Vision Therapy & Eye Care",
+              snippet:
+                "Cloud-based binocular vision therapy software for amblyopia and eye clinics worldwide.",
+              fav: (BXIMG + "bynocs-logo.webp"),
+              color: "#7c3aed",
+              bars: [28, 32, 46, 58, 70, 84, 100],
+            },
+            {
+              kw: "best boarding school near delhi ncr",
+              domain: "www.thesagarschool.org",
+              title: "The Sagar School — Co-Ed Boarding School",
+              snippet:
+                "CBSE residential school in Tijara, Alwar offering global learning and campus life.",
+              fav: (BXIMG + "the-sagar-school-logo.webp"),
+              color: "#c58b2b",
+              bars: [20, 36, 44, 50, 62, 78, 95],
+            },
+            {
+              kw: "top cbse school in alwar",
+              domain: "www.silveroakschoolalwar.com",
+              title: "Silver Oak School — Alwar",
+              snippet:
+                "Senior secondary CBSE school in Alwar committed to modern learning and values.",
+              fav: (BXIMG + "silver-oak-school-logo.webp"),
+              color: "#d6457a",
+              bars: [24, 38, 40, 56, 68, 86, 98],
             },
           ];
           var reduce =
@@ -402,39 +402,39 @@ document.addEventListener("DOMContentLoaded", function () {
             captionId: null,
             slides: [
               {
-                name: "Ashiana Housing",
-                fav: P + "ashiana-favicon.avif",
-                post: P + "ashiana-post.avif",
+                name: "Maharaja Sawai Man Singh Vidyalaya",
+                fav: P + "maharaja-sawai-man-singh-vidyalaya-logo.webp",
+                post: P + "maharaja-sawai-man-singh-vidyalaya.webp",
                 likes: 3240,
-                caption: "Campaign visuals that feel premium and local.",
+                caption: "Campus stories and admissions creatives that inspire parents.",
               },
               {
-                name: "Duolingo",
-                fav: P + "duolingo-favicon.avif",
-                post: P + "duolingo-post.avif",
-                likes: 18920,
-                caption: "Friendly, high-energy social content.",
-              },
-              {
-                name: "The Souled Store",
-                fav: P + "the-souled-store-favicon.avif",
-                post: P + "the-souled-store-post.avif",
-                likes: 6470,
-                caption: "Bold brand styling with a retail edge.",
-              },
-              {
-                name: "Wakefit",
-                fav: P + "wakefit-favicon.avif",
-                post: P + "wakefit-post.avif",
+                name: "Gupta Skin & Dental Hospital",
+                fav: P + "gupta-skin-and-dental-hospital-logo.webp",
+                post: P + "gupta-skin-and-dental-hospital.webp",
                 likes: 4180,
-                caption: "Clean product storytelling for trust.",
+                caption: "Patient-first healthcare visuals built for trust.",
               },
               {
-                name: "Simplilearn",
-                fav: P + "simpli-learn-favicon.avif",
-                post: P + "simpli-learn-post.avif",
+                name: "Bynocs",
+                fav: P + "bynocs-logo.webp",
+                post: P + "bynocs.webp",
+                likes: 6470,
+                caption: "Modern medical tech storytelling with clarity.",
+              },
+              {
+                name: "The Sagar School",
+                fav: P + "the-sagar-school-logo.webp",
+                post: P + "the-sagar-school.webp",
+                likes: 5120,
+                caption: "Residential school highlights that drive admissions.",
+              },
+              {
+                name: "Silver Oak School",
+                fav: P + "silver-oak-school-logo.webp",
+                post: P + "silver-oak-school.webp",
                 likes: 2910,
-                caption: "Learning content that feels modern and expert.",
+                caption: "Engaging school campaigns for families across Alwar.",
               },
             ],
           });
@@ -451,131 +451,43 @@ document.addEventListener("DOMContentLoaded", function () {
             captionId: "igCaptionSocial",
             slides: [
               {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-1.avif",
+                name: "MLZS Alwar",
+                fav: P + "mlzs-favicon.webp",
+                post: P + "mlzs-1.webp",
                 likes: 12480,
                 caption: "Creative feed design that stops the scroll.",
               },
               {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-2.avif",
+                name: "MLZS Alwar",
+                fav: P + "mlzs-favicon.webp",
+                post: P + "mlzs-2.webp",
                 likes: 15230,
-                caption: "Swipe-worthy visuals with crisp brand storytelling.",
+                caption: "Swipe-worthy visuals with crisp school storytelling.",
               },
               {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-3.avif",
+                name: "MLZS Alwar",
+                fav: P + "mlzs-favicon.webp",
+                post: P + "mlzs-3.webp",
                 likes: 13890,
                 caption:
-                  "Social content built to convert interest into action.",
+                  "Social content built to turn parent interest into admissions.",
               },
               {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-4.avif",
+                name: "MLZS Alwar",
+                fav: P + "mlzs-favicon.webp",
+                post: P + "mlzs-4.webp",
                 likes: 16640,
                 caption: "Every post designed for engagement and shareability.",
               },
               {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-5.avif",
+                name: "MLZS Alwar",
+                fav: P + "mlzs-favicon.webp",
+                post: P + "mlzs-5.webp",
                 likes: 14350,
-                caption: "Modern social layouts that feel premium and bold.",
-              },
-              {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-6.avif",
-                likes: 15720,
-                caption: "Scroll-stopping frames with a strong brand voice.",
-              },
-              {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-7.avif",
-                likes: 12980,
-                caption: "Strategic content that sparks trust and DMs.",
-              },
-              {
-                name: "BoostronixX",
-                fav: P + "veeba-favicon.avif",
-                post: P + "veeba-carousel-8.avif",
-                likes: 17840,
-                caption: "Campaign-ready creatives for Instagram and beyond.",
+                caption: "Scroll-stopping frames with a strong campus voice.",
               },
             ],
           });
-        })();
-
-        // brand board — periodic "regenerate" animation (tile pop + hex scramble + light sweep)
-        (function () {
-          var board = document.getElementById("brandBoard");
-          if (!board) return;
-          var tiles = [].slice.call(board.querySelectorAll(".bb-tile"));
-          var hexes = [].slice.call(board.querySelectorAll(".bb-hex"));
-          var sweep = document.getElementById("bbSweep");
-          var reduce =
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-          var HEX = "0123456789ABCDEF";
-          function scramble(el, target, dur) {
-            var start = performance.now();
-            (function tick(now) {
-              var p = Math.min(1, (now - start) / dur),
-                lock = Math.floor(p * (target.length - 1));
-              var out = "#";
-              for (var i = 1; i < target.length; i++) {
-                out += i <= lock ? target[i] : HEX[(Math.random() * 16) | 0];
-              }
-              el.textContent = out;
-              if (p < 1) requestAnimationFrame(tick);
-              else el.textContent = target;
-            })(start);
-          }
-          function go(el) {
-            if (!el) return;
-            el.classList.remove("bb-go");
-            void el.offsetWidth;
-            el.classList.add("bb-go");
-          }
-          function cycle() {
-            go(sweep);
-            tiles.forEach(function (t, i) {
-              setTimeout(function () {
-                go(t);
-              }, i * 90);
-            });
-            hexes.forEach(function (h, i) {
-              setTimeout(
-                function () {
-                  scramble(h, h.getAttribute("data-hex"), 680);
-                },
-                120 + i * 130,
-              );
-            });
-          }
-          var timer = null;
-          var io = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (e) {
-                if (e.isIntersecting) {
-                  if (!timer && !reduce) {
-                    cycle();
-                    timer = setInterval(cycle, 5200);
-                  }
-                } else if (timer) {
-                  clearInterval(timer);
-                  timer = null;
-                }
-              });
-            },
-            { threshold: 0.4 },
-          );
-          io.observe(board);
         })();
 
         // hero word rotator

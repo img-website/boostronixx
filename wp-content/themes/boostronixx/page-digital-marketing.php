@@ -123,6 +123,23 @@ get_header();
             </figure>
           </div>
         </div>
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 mt-16">
+          <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-paper/50 mb-3"><?php echo esc_html( bx_field( 'digital_marketing_report_label', false, 'What your monthly report shows' ) ); ?></p>
+          <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-delay="1">
+            <?php bx_digital_marketing_render_report(); ?>
+          </div>
+          <p class="reveal text-sm text-paper/60 mt-5" data-delay="1"><?php echo esc_html( bx_field( 'digital_marketing_report_note', false, 'One named person runs your account and sends you this report every month.' ) ); ?></p>
+        </div>
+      </section>
+
+      <!-- START WITH YOUR GOAL -->
+      <section id="goals" class="py-20 sm:py-28 bg-surface border-y border-line">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="max-w-2xl mb-12"><p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'digital_marketing_goals_eyebrow', false, 'Where to start' ) ); ?></p><h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_field( 'digital_marketing_goals_heading', false, 'Start with your goal, not a package' ) ); ?></h2><p class="reveal text-ink-soft mt-5 leading-relaxed" data-delay="1"><?php echo esc_html( bx_field( 'digital_marketing_goals_text', false, "A small business in Jaipur doesn't need eight services in month one. Pick the goal that matters this quarter and start with the two or three services that serve it." ) ); ?></p></div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <?php bx_digital_marketing_render_goals(); ?>
+          </div>
+        </div>
       </section>
 
       <!-- PROCESS -->
@@ -139,7 +156,40 @@ get_header();
         </div>
       </section>
 
-      <?php get_template_part( 'template-parts/service-guide' ); ?>
+      <!-- PLANS & PRICING -->
+      <section id="pricing" class="py-20 sm:py-28 bg-surface border-y border-line">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="max-w-2xl mb-12"><p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'digital_marketing_pricing_eyebrow', false, 'Plans & pricing' ) ); ?></p><h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_field( 'digital_marketing_pricing_heading', false, 'What digital marketing services cost in Jaipur' ) ); ?></h2><p class="reveal text-ink-soft mt-5 leading-relaxed" data-delay="1"><?php echo esc_html( bx_field( 'digital_marketing_pricing_text', false, 'Monthly fees. Ad spend is extra, and you pay it to Google or Meta from your own account.' ) ); ?></p></div>
+          <div class="grid lg:grid-cols-3 gap-4 items-stretch">
+            <?php bx_digital_marketing_render_plans(); ?>
+          </div>
+          <p class="reveal text-sm text-ink-soft mt-8"><?php echo esc_html( bx_field( 'digital_marketing_pricing_footer', false, 'A one-off Google Business Profile clean-up starts at about ₹3,000 to ₹5,000.' ) ); ?> <a href="/blog/digital-marketing-cost-in-jaipur/" class="font-medium text-accent"><?php echo esc_html( bx_field( 'digital_marketing_pricing_link_label', false, 'Read the full cost guide' ) ); ?></a></p>
+        </div>
+      </section>
+
+      <!-- JAIPUR + AGENCY CHECKLIST -->
+      <section id="jaipur" class="py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'digital_marketing_local_eyebrow', false, 'Built for Jaipur' ) ); ?></p>
+            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_field( 'digital_marketing_local_heading', false, 'Marketing to Jaipur customers' ) ); ?></h2>
+            <div class="grid sm:grid-cols-2 gap-3 mt-10">
+              <?php bx_digital_marketing_render_local(); ?>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="reveal rounded-xl2 bg-ink text-paper p-7 sm:p-8" data-delay="1">
+              <p class="text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'digital_marketing_checklist_eyebrow', false, 'Before you sign' ) ); ?></p>
+              <h3 class="font-display text-2xl tt leading-tight"><?php echo esc_html( bx_field( 'digital_marketing_checklist_heading', false, 'Six checks for any agency, us included' ) ); ?></h3>
+              <ul class="mt-6 space-y-3">
+                <?php bx_digital_marketing_render_checklist(); ?>
+              </ul>
+              <a href="/blog/how-to-choose-digital-marketing-agency-jaipur/" class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent"><?php echo esc_html( bx_field( 'digital_marketing_checklist_link_label', false, 'How to choose an agency in Jaipur' ) ); ?> <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></a>
+              <p class="mt-6 pt-6 border-t border-white/10 text-sm text-paper/60"><a href="/portfolio/mount-litera-zee-school/" class="text-paper font-medium hover:text-accent">Mount Litera Zee School, Alwar</a>: <?php echo esc_html( bx_field( 'digital_marketing_proof_text', false, 'Admissions-first website and SEO foundation for a CBSE school.' ) ); ?></p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- FAQ -->
       <section class="py-20 sm:py-28 bg-surface border-y border-line">

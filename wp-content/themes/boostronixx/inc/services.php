@@ -65,6 +65,24 @@ function bx_service_pages() {
 }
 
 /**
+ * Service pages shown in the header Services dropdown (desktop and mobile).
+ * Brand Consulting stays a live page and a lead-form option, but is not
+ * promoted in the header.
+ *
+ * @return array<int,array{id:int,title:string,slug:string,url:string}>
+ */
+function bx_header_service_pages() {
+	return array_values(
+		array_filter(
+			bx_service_pages(),
+			function ( $page ) {
+				return 'brand-consulting' !== $page['slug'];
+			}
+		)
+	);
+}
+
+/**
  * The published industry pages, in menu order.
  *
  * @return array<int,array{id:int,title:string,slug:string,url:string}>

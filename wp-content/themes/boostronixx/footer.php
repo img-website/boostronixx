@@ -35,7 +35,6 @@ if ( ! $bx_col1 ) {
 		array( 'link' => array( 'title' => 'Performance Marketing', 'url' => home_url( '/services/performance-marketing/' ) ) ),
 		array( 'link' => array( 'title' => 'Website Design', 'url' => home_url( '/services/website-design/' ) ) ),
 		array( 'link' => array( 'title' => 'UI/UX Design', 'url' => home_url( '/services/ui-ux-design/' ) ) ),
-		array( 'link' => array( 'title' => 'Brand Consulting', 'url' => home_url( '/services/brand-consulting/' ) ) ),
 	);
 }
 $bx_col2 = bx_option( 'footer_col2', array() );

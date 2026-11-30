@@ -317,6 +317,325 @@ function bx_acf_digital_marketing() {
 					'default_value' => 'Run by the BoostronixX growth team — a growth marketing agency in Jaipur with strategy, content, design and analytics in-house, building your full funnel marketing strategy and reporting against real business goals.',
 				),
 
+				// ---------------- GOALS TAB (where to start) ----------------
+				array(
+					'key'   => 'tab_digital_marketing_goals',
+					'label' => 'Where to start',
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'f_digital_marketing_goals_eyebrow',
+					'name'          => 'digital_marketing_goals_eyebrow',
+					'label'         => 'Eyebrow',
+					'type'          => 'text',
+					'default_value' => 'Where to start',
+				),
+				array(
+					'key'           => 'f_digital_marketing_goals_heading',
+					'name'          => 'digital_marketing_goals_heading',
+					'label'         => 'Heading',
+					'type'          => 'text',
+					'default_value' => 'Start with your goal, not a package',
+				),
+				array(
+					'key'           => 'f_digital_marketing_goals_text',
+					'name'          => 'digital_marketing_goals_text',
+					'label'         => 'Intro text',
+					'type'          => 'textarea',
+					'default_value' => 'A small business in Jaipur doesn\'t need eight services in month one. Pick the goal that matters this quarter and start with the two or three services that serve it.',
+				),
+				array(
+					'key'          => 'f_digital_marketing_goals_items',
+					'name'         => 'digital_marketing_goals',
+					'label'        => 'Goal cards',
+					'instructions' => 'Leave empty to keep the current defaults.',
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'button_label' => 'Add goal',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'f_digital_marketing_goals_icon',
+							'name'  => 'icon',
+							'label' => 'Icon (e.g. lucide:map-pin)',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_goals_title',
+							'name'  => 'title',
+							'label' => 'Goal',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_goals_text',
+							'name'  => 'text',
+							'label' => 'Text',
+							'type'  => 'textarea',
+								'rows'  => 4,
+						),
+						array(
+							'key'   => 'f_digital_marketing_goals_services',
+							'name'  => 'services',
+							'label' => 'Services (comma-separated chips)',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_goals_link_url',
+							'name'  => 'link_url',
+							'label' => 'Link URL',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_goals_link_label',
+							'name'  => 'link_label',
+							'label' => 'Link label',
+							'type'  => 'text',
+						),
+					),
+				),
+
+				// ---------------- REPORT TAB (KPI tiles in the dashboards section) ----------------
+				array(
+					'key'   => 'tab_digital_marketing_report',
+					'label' => 'Monthly report',
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'f_digital_marketing_report_label',
+					'name'          => 'digital_marketing_report_label',
+					'label'         => 'Label above the tiles',
+					'type'          => 'text',
+					'default_value' => 'What your monthly report shows',
+				),
+				array(
+					'key'          => 'f_digital_marketing_report_items',
+					'name'         => 'digital_marketing_report',
+					'label'        => 'Report tiles',
+					'instructions' => 'Leave empty to keep the current defaults.',
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'button_label' => 'Add tile',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'f_digital_marketing_report_stage',
+							'name'  => 'stage',
+							'label' => 'Stage',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_report_metric',
+							'name'  => 'metric',
+							'label' => 'What we report',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_report_source',
+							'name'  => 'source',
+							'label' => 'Where the number comes from',
+							'type'  => 'text',
+						),
+					),
+				),
+				array(
+					'key'           => 'f_digital_marketing_report_note',
+					'name'          => 'digital_marketing_report_note',
+					'label'         => 'Note under the tiles',
+					'type'          => 'text',
+					'default_value' => 'One named person runs your account and sends you this report every month.',
+				),
+
+				// ---------------- PRICING TAB ----------------
+				array(
+					'key'   => 'tab_digital_marketing_pricing',
+					'label' => 'Pricing',
+					'type'  => 'tab',
+				),
+				array(
+					'key'     => 'f_digital_marketing_pricing_note_msg',
+					'label'   => 'Note',
+					'type'    => 'message',
+					'message' => 'Monthly fees only. Prices must match the cost blog. Ad spend is always extra.',
+				),
+				array(
+					'key'           => 'f_digital_marketing_pricing_eyebrow',
+					'name'          => 'digital_marketing_pricing_eyebrow',
+					'label'         => 'Eyebrow',
+					'type'          => 'text',
+					'default_value' => 'Plans & pricing',
+				),
+				array(
+					'key'           => 'f_digital_marketing_pricing_heading',
+					'name'          => 'digital_marketing_pricing_heading',
+					'label'         => 'Heading',
+					'type'          => 'text',
+					'default_value' => 'What digital marketing services cost in Jaipur',
+				),
+				array(
+					'key'           => 'f_digital_marketing_pricing_text',
+					'name'          => 'digital_marketing_pricing_text',
+					'label'         => 'Intro text',
+					'type'          => 'textarea',
+					'default_value' => 'Monthly fees. Ad spend is extra, and you pay it to Google or Meta from your own account.',
+				),
+				array(
+					'key'          => 'f_digital_marketing_plans_items',
+					'name'         => 'digital_marketing_plans',
+					'label'        => 'Plans',
+					'instructions' => 'Leave empty to keep the current defaults.',
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'button_label' => 'Add plan',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'f_digital_marketing_plans_name',
+							'name'  => 'name',
+							'label' => 'Plan name',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_plans_price',
+							'name'  => 'price',
+							'label' => 'Price',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_plans_period',
+							'name'  => 'period',
+							'label' => 'Period (e.g. / month)',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_plans_best_for',
+							'name'  => 'best_for',
+							'label' => 'Best for',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_plans_items',
+							'name'  => 'items',
+							'label' => 'Included (one per line)',
+							'type'  => 'textarea',
+								'rows'  => 4,
+						),
+						array(
+							'key'   => 'f_digital_marketing_plans_featured',
+							'name'  => 'featured',
+							'label' => 'Highlight this plan',
+							'type'  => 'true_false',
+								'ui'    => 1,
+						),
+					),
+				),
+				array(
+					'key'           => 'f_digital_marketing_pricing_footer',
+					'name'          => 'digital_marketing_pricing_footer',
+					'label'         => 'Note under the plans',
+					'type'          => 'text',
+					'default_value' => 'A one-off Google Business Profile clean-up starts at about ₹3,000 to ₹5,000.',
+				),
+				array(
+					'key'           => 'f_digital_marketing_pricing_link_label',
+					'name'          => 'digital_marketing_pricing_link_label',
+					'label'         => 'Cost guide link label',
+					'type'          => 'text',
+					'default_value' => 'Read the full cost guide',
+				),
+
+				// ---------------- JAIPUR + CHECKLIST TAB ----------------
+				array(
+					'key'   => 'tab_digital_marketing_local',
+					'label' => 'Jaipur & checklist',
+					'type'  => 'tab',
+				),
+				array(
+					'key'           => 'f_digital_marketing_local_eyebrow',
+					'name'          => 'digital_marketing_local_eyebrow',
+					'label'         => 'Eyebrow',
+					'type'          => 'text',
+					'default_value' => 'Built for Jaipur',
+				),
+				array(
+					'key'           => 'f_digital_marketing_local_heading',
+					'name'          => 'digital_marketing_local_heading',
+					'label'         => 'Heading',
+					'type'          => 'text',
+					'default_value' => 'Marketing to Jaipur customers',
+				),
+				array(
+					'key'          => 'f_digital_marketing_local_items',
+					'name'         => 'digital_marketing_local',
+					'label'        => 'Jaipur tiles',
+					'instructions' => 'Leave empty to keep the current defaults.',
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'button_label' => 'Add tile',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'f_digital_marketing_local_icon',
+							'name'  => 'icon',
+							'label' => 'Icon',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_local_title',
+							'name'  => 'title',
+							'label' => 'Title',
+							'type'  => 'text',
+						),
+						array(
+							'key'   => 'f_digital_marketing_local_text',
+							'name'  => 'text',
+							'label' => 'Text',
+							'type'  => 'textarea',
+								'rows'  => 4,
+						),
+					),
+				),
+				array(
+					'key'           => 'f_digital_marketing_checklist_eyebrow',
+					'name'          => 'digital_marketing_checklist_eyebrow',
+					'label'         => 'Checklist eyebrow',
+					'type'          => 'text',
+					'default_value' => 'Before you sign',
+				),
+				array(
+					'key'           => 'f_digital_marketing_checklist_heading',
+					'name'          => 'digital_marketing_checklist_heading',
+					'label'         => 'Checklist heading',
+					'type'          => 'text',
+					'default_value' => 'Six checks for any agency, us included',
+				),
+				array(
+					'key'          => 'f_digital_marketing_checklist_items',
+					'name'         => 'digital_marketing_checklist',
+					'label'        => 'Checklist items',
+					'instructions' => 'Leave empty to keep the current defaults.',
+					'type'         => 'repeater',
+					'layout'       => 'block',
+					'button_label' => 'Add item',
+					'sub_fields'   => array(
+						array(
+							'key'   => 'f_digital_marketing_checklist_text',
+							'name'  => 'text',
+							'label' => 'Item',
+							'type'  => 'text',
+						),
+					),
+				),
+				array(
+					'key'           => 'f_digital_marketing_checklist_link_label',
+					'name'          => 'digital_marketing_checklist_link_label',
+					'label'         => 'Checklist link label',
+					'type'          => 'text',
+					'default_value' => 'How to choose an agency in Jaipur',
+				),
+				array(
+					'key'           => 'f_digital_marketing_proof_text',
+					'name'          => 'digital_marketing_proof_text',
+					'label'         => 'Proof line (after the case-study link)',
+					'type'          => 'text',
+					'default_value' => 'Admissions-first website and SEO foundation for a CBSE school.',
+				),
+
 				// ---------------- FAQ TAB ----------------
 				array(
 					'key'   => 'tab_digital_marketing_faq',
@@ -647,6 +966,166 @@ function bx_digital_marketing_render_related() {
 			esc_attr( $r['icon'] ),
 			esc_html( $r['title'] ),
 			esc_html( $r['meta'] )
+		);
+	}
+}
+
+/**
+ * Read a repeater into a list of arrays with the given sub-field names, or
+ * return $defaults when the repeater is empty / ACF is off.
+ *
+ * @param string $field    Repeater name.
+ * @param array  $subs     Sub-field names to read.
+ * @param array  $defaults Fallback rows.
+ * @return array
+ */
+function bx_dm_rows( $field, array $subs, array $defaults ) {
+	$items = array();
+	if ( function_exists( 'have_rows' ) && have_rows( $field ) ) {
+		while ( have_rows( $field ) ) {
+			the_row();
+			$row = array();
+			foreach ( $subs as $s ) {
+				$row[ $s ] = get_sub_field( $s );
+			}
+			$items[] = $row;
+		}
+	}
+	return $items ? $items : $defaults;
+}
+
+/**
+ * "Start with your goal" cards: goal, short text, service chips and a link.
+ */
+function bx_digital_marketing_render_goals() {
+	$defaults = array(
+		array( 'icon' => 'lucide:map-pin', 'title' => 'More calls and walk-ins from your area', 'text' => 'Clinics, showrooms and shops win most new customers from "near me" searches on Google and Maps.', 'services' => 'Local SEO, Google Business Profile, Reviews', 'link_url' => '/blog/local-seo-checklist-for-jaipur-businesses/', 'link_label' => 'Local SEO checklist' ),
+		array( 'icon' => 'lucide:zap', 'title' => 'Leads this month', 'text' => 'Search ads put you in front of people searching today. One landing page and call tracking show which searches bring real enquiries.', 'services' => 'Google Search Ads, Landing page, Call tracking', 'link_url' => '/services/performance-marketing/', 'link_label' => 'Performance marketing' ),
+		array( 'icon' => 'lucide:shopping-bag', 'title' => 'You sell online', 'text' => 'Meta Ads find new buyers, Google Shopping catches people already searching, and email and WhatsApp bring them back for a second order.', 'services' => 'Meta Ads, Google Shopping, Email & WhatsApp', 'link_url' => '/industries/d2c-ecommerce/', 'link_label' => 'D2C & ecommerce' ),
+		array( 'icon' => 'lucide:calendar-range', 'title' => 'Your sales come in seasons', 'text' => 'Build rankings and content two to three months before admissions or the wedding season, then switch on ads at the peak.', 'services' => 'SEO, Content, Seasonal ads', 'link_url' => '/blog/school-admission-marketing-ideas/', 'link_label' => 'Admission marketing ideas' ),
+	);
+	$items = bx_dm_rows( 'digital_marketing_goals', array( 'icon', 'title', 'text', 'services', 'link_url', 'link_label' ), $defaults );
+	foreach ( $items as $i => $g ) {
+		$chips = '';
+		foreach ( array_filter( array_map( 'trim', explode( ',', (string) $g['services'] ) ) ) as $chip ) {
+			$chips .= '<span class="rounded-full border border-line bg-paper px-3 py-1 text-xs font-medium" data-dm="chip">' . esc_html( $chip ) . '</span>';
+		}
+		$link = '';
+		if ( '' !== trim( (string) $g['link_url'] ) ) {
+			$link = '<a href="' . esc_url( $g['link_url'] ) . '" class="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">' . esc_html( $g['link_label'] ) . ' <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></a>';
+		}
+		printf(
+			'<div class="reveal card rounded-xl2 border border-line bg-paper p-6 flex flex-col" data-dm="goal"%s><span class="inline-grid place-items-center h-11 w-11 rounded-xl bg-surface text-accent text-xl"><iconify-icon icon="%s" aria-hidden="true"></iconify-icon></span><h3 class="font-display text-lg tt mt-4">%s</h3><p class="text-ink-soft text-sm mt-2 leading-relaxed">%s</p><div class="flex flex-wrap gap-2 mt-4">%s</div>%s</div>',
+			0 === $i ? '' : ' data-delay="' . (int) min( $i, 3 ) . '"',
+			esc_attr( $g['icon'] ),
+			esc_html( $g['title'] ),
+			esc_html( $g['text'] ),
+			$chips, // Escaped above.
+			$link // Escaped above.
+		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+
+/**
+ * Monthly-report KPI tiles (dark section): stage, metric, source.
+ */
+function bx_digital_marketing_render_report() {
+	$defaults = array(
+		array( 'stage' => 'Found', 'metric' => 'Organic visits, rankings, impressions', 'source' => 'Search Console, GA4' ),
+		array( 'stage' => 'Local', 'metric' => 'Calls, direction requests, profile views', 'source' => 'Google Business Profile' ),
+		array( 'stage' => 'Engaged', 'metric' => 'Engaged sessions, follower growth, replies', 'source' => 'GA4, Meta' ),
+		array( 'stage' => 'Enquired', 'metric' => 'Leads, cost per lead, conversion rate', 'source' => 'GA4, ad platforms, call tracking' ),
+		array( 'stage' => 'Bought', 'metric' => 'Sales or bookings, ROAS, cost per customer', 'source' => 'Your CRM or store, ad platforms' ),
+		array( 'stage' => 'Came back', 'metric' => 'Repeat orders, returning customers', 'source' => 'CRM, store, email tool' ),
+	);
+	foreach ( bx_dm_rows( 'digital_marketing_report', array( 'stage', 'metric', 'source' ), $defaults ) as $k ) {
+		printf(
+			'<div class="rounded-xl bg-white/5 border border-white/10 p-5" data-dm="kpi"><p class="text-[11px] tracking-[.2em] uppercase text-accent">%s</p><p class="font-display tt text-lg mt-1.5 leading-snug">%s</p><p class="text-xs text-paper/50 mt-1.5">%s</p></div>',
+			esc_html( $k['stage'] ),
+			esc_html( $k['metric'] ),
+			esc_html( $k['source'] )
+		);
+	}
+}
+
+/**
+ * Pricing plan cards (monthly fees; one plan can be highlighted).
+ */
+function bx_digital_marketing_render_plans() {
+	$defaults = array(
+		array( 'name' => 'Starter', 'price' => '₹15,000 – ₹40,000', 'period' => '/ month', 'best_for' => 'Local businesses and early-stage startups', 'items' => "Local SEO\nGoogle Business Profile\nRegular social posts\nA small Google Ads campaign\nMonthly report", 'featured' => 0 ),
+		array( 'name' => 'Growth', 'price' => '₹40,000 – ₹1,00,000', 'period' => '/ month', 'best_for' => 'SMEs that want to grow across channels', 'items' => "SEO\nGoogle Ads and social ads\nContent\nAnalytics reviewed every month\nMonthly report", 'featured' => 1 ),
+		array( 'name' => 'Full-funnel', 'price' => '₹1,00,000 – ₹2,50,000', 'period' => '/ month', 'best_for' => 'Larger and national brands', 'items' => "Full-funnel strategy\nExecution across every channel\nInfluencer marketing\nVideo\nMonthly report", 'featured' => 0 ),
+	);
+	$plans = bx_dm_rows( 'digital_marketing_plans', array( 'name', 'price', 'period', 'best_for', 'items', 'featured' ), $defaults );
+	foreach ( $plans as $i => $p ) {
+		$hot   = ! empty( $p['featured'] );
+		$soft  = $hot ? 'text-paper/60' : 'text-ink-soft';
+		$lines = array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) $p['items'] ) ) );
+		$list  = '';
+		foreach ( $lines as $line ) {
+			$list .= '<li class="flex items-start gap-2" data-dm="plan-item"><iconify-icon icon="lucide:check" class="text-accent text-base mt-0.5 shrink-0" aria-hidden="true"></iconify-icon><span>' . esc_html( $line ) . '</span></li>';
+		}
+		$box = $hot
+			? 'reveal rounded-xl2 bg-ink text-paper p-7 flex flex-col shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)]'
+			: 'reveal card rounded-xl2 border border-line bg-paper p-7 flex flex-col';
+		$btn = $hot
+			? '<a href="/contact/" class="group btn-glow-accent inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium"><span class="relative z-10 sheen-text-light">Get a quote</span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>'
+			: '<a href="/contact/" class="group btn-glow inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium"><span class="relative z-10 sheen-text">Get a quote</span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>';
+		printf(
+			'<div class="%s" data-dm="plan" data-featured="%d"%s><p class="text-xs font-medium tracking-[.2em] uppercase text-accent">%s</p><p class="font-display tt text-2xl sm:text-3xl mt-3 leading-tight">%s <span class="block sm:inline text-sm font-normal %s">%s</span></p><p class="text-sm mt-2 %s">%s</p><ul class="mt-6 space-y-2.5 text-sm">%s</ul><div class="mt-auto pt-6">%s</div></div>',
+			$box,
+			$hot ? 1 : 0,
+			0 === $i ? '' : ' data-delay="' . (int) min( $i, 3 ) . '"',
+			esc_html( $p['name'] ),
+			esc_html( $p['price'] ),
+			$soft,
+			esc_html( $p['period'] ),
+			$soft,
+			esc_html( $p['best_for'] ),
+			$list, // Escaped above.
+			$btn // Static markup.
+		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+
+/**
+ * "Marketing to Jaipur customers" tiles.
+ */
+function bx_digital_marketing_render_local() {
+	$defaults = array(
+		array( 'icon' => 'lucide:map', 'title' => 'Searches name the area', 'text' => '"Dentist in Mansarovar", "PG near Jagatpura". Your Google profile and pages need those area names.' ),
+		array( 'icon' => 'lucide:message-circle', 'title' => 'WhatsApp over forms', 'text' => 'We add click-to-WhatsApp and count those chats as leads in your report.' ),
+		array( 'icon' => 'lucide:languages', 'title' => 'Hindi, Hinglish and English', 'text' => 'We test ads in all three and keep the version that brings leads at a lower cost.' ),
+		array( 'icon' => 'lucide:sparkles', 'title' => 'Festive and wedding seasons', 'text' => 'Ad costs rise around Diwali and the wedding season, so we plan budgets for those weeks early.' ),
+	);
+	foreach ( bx_dm_rows( 'digital_marketing_local', array( 'icon', 'title', 'text' ), $defaults ) as $i => $l ) {
+		printf(
+			'<div class="reveal flex gap-4 rounded-xl2 border border-line bg-paper p-5" data-dm="local"%s><span class="grid place-items-center h-11 w-11 rounded-xl bg-surface text-accent text-xl shrink-0"><iconify-icon icon="%s" aria-hidden="true"></iconify-icon></span><span><span class="font-display tt block">%s</span><span class="text-ink-soft text-sm mt-1 block leading-relaxed">%s</span></span></div>',
+			0 === $i ? '' : ' data-delay="' . (int) min( $i, 3 ) . '"',
+			esc_attr( $l['icon'] ),
+			esc_html( $l['title'] ),
+			esc_html( $l['text'] )
+		);
+	}
+}
+
+/**
+ * "Before you sign" agency checklist items.
+ */
+function bx_digital_marketing_render_checklist() {
+	$defaults = array(
+		array( 'text' => 'You own the ad accounts, analytics and website.' ),
+		array( 'text' => "You've seen a sample monthly report." ),
+		array( 'text' => 'You know who runs your account and who to call.' ),
+		array( 'text' => 'Nobody promises #1 rankings or a fixed number of leads.' ),
+		array( 'text' => 'No lock-in: written notice, as set out in your proposal, ends it.' ),
+		array( 'text' => 'You can check live work and Google reviews yourself.' ),
+	);
+	foreach ( bx_dm_rows( 'digital_marketing_checklist', array( 'text' ), $defaults ) as $c ) {
+		printf(
+			'<li class="flex items-start gap-3" data-dm="check"><span class="grid place-items-center h-6 w-6 rounded-full bg-accent text-paper text-sm shrink-0 mt-0.5"><iconify-icon icon="lucide:check" aria-hidden="true"></iconify-icon></span><span class="text-sm leading-relaxed text-paper/80">%s</span></li>',
+			esc_html( $c['text'] )
 		);
 	}
 }

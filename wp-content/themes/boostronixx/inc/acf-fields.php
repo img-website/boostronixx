@@ -103,7 +103,7 @@ function bx_register_acf_fields() {
 					'name'          => 'hero_stat_number',
 					'label'         => 'Stat card — number',
 					'type'          => 'number',
-					'default_value' => 50,
+					'default_value' => 35,
 				),
 				array(
 					'key'           => 'f_stat_suffix',
@@ -432,7 +432,7 @@ function bx_register_acf_fields() {
 					'name'          => 'whyus_clients_number',
 					'label'         => 'Clients',
 					'type'          => 'number',
-					'default_value' => 50,
+					'default_value' => 35,
 				),
 				array(
 					'key'           => 'f_wu_quote',
@@ -545,7 +545,7 @@ function bx_register_acf_fields() {
 					'key'     => 'f_svc_note',
 					'label'   => 'Note',
 					'type'    => 'message',
-					'message' => 'Each service\'s animated preview and detailed copy live on its own service page. Here you can edit the section heading and the 7 service headlines.',
+					'message' => 'Each service\'s animated preview and detailed copy live on its own service page. Here you can edit the section heading and the 6 service headlines.',
 				),
 				array(
 					'key'           => 'f_svc_eyebrow',
@@ -565,11 +565,10 @@ function bx_register_acf_fields() {
 				array( 'key' => 'f_svc2', 'name' => 'svc2_title', 'label' => '02 · SEO — headline', 'type' => 'text', 'default_value' => 'Rank on Google — and get cited by AI' ),
 				array( 'key' => 'f_svc3', 'name' => 'svc3_title', 'label' => '03 · Social — headline', 'type' => 'text', 'default_value' => 'Feeds that turn followers into customers' ),
 				array( 'key' => 'f_svc4', 'name' => 'svc4_title', 'label' => '04 · Performance — headline', 'type' => 'text', 'default_value' => 'Every rupee tracked, optimised and accountable' ),
-				// Showcase order: Website is shown 5th and Branding last (07). Field
+				// Showcase order: Website is shown 5th and UI/UX 6th. Field
 				// names stay with their blocks, so saved headlines follow the move.
 				array( 'key' => 'f_svc7', 'name' => 'svc7_title', 'label' => '05 · Website — headline', 'type' => 'text', 'default_value' => 'Fast, responsive sites that load and convert' ),
 				array( 'key' => 'f_svc6', 'name' => 'svc6_title', 'label' => '06 · UI/UX — headline', 'type' => 'text', 'default_value' => 'From rough wireframe to interface that converts' ),
-				array( 'key' => 'f_svc5', 'name' => 'svc5_title', 'label' => '07 · Branding — headline', 'type' => 'text', 'default_value' => 'A brand identity people instantly recognise' ),
 			),
 		)
 	);
@@ -594,7 +593,7 @@ function bx_home_render_faqs() {
 	$defaults = array(
 		array(
 			'q' => 'Which services does BoostronixX offer?',
-			'a' => 'Digital marketing, SEO, social media marketing, performance marketing, website design, UI/UX design and brand consulting — strategy through execution, all in-house.',
+			'a' => 'Digital marketing, SEO, social media marketing, performance marketing, website design and UI/UX design — strategy through execution, all in-house.',
 		),
 		array(
 			'q' => 'Where is BoostronixX located?',
@@ -687,12 +686,12 @@ function bx_home_render_testimonials() {
 	$boy      = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/boy-avatar.avif';
 	$girl     = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/girl-avatar.avif';
 	$defaults = array(
-		array( 'quote' => '"Boostronixx completely transformed our brand identity. We saw a 40% increase in engagement within the first three months."', 'name' => 'Arjun Khanna', 'role' => 'Founder, UrbanCraft', 'avatar' => $boy ),
+		array( 'quote' => '"Boostronixx completely transformed our brand identity."', 'name' => 'Arjun Khanna', 'role' => 'Founder, UrbanCraft', 'avatar' => $boy ),
 		array( 'quote' => '"They became our growth partners — translated our vision into a powerful brand strategy. Our customer recall improved significantly."', 'name' => 'Kavita Nair', 'role' => 'Director, GreenLeaf Organics', 'avatar' => $girl ),
-		array( 'quote' => '"Data-driven strategy with creative excellence. Our website traffic doubled and conversions improved by 35% in six months."', 'name' => 'Rajesh Menon', 'role' => 'CEO, TechFlow Solutions', 'avatar' => $boy ),
-		array( 'quote' => '"Online sales grew by 65% year-on-year. From logo to website to social — everything was cohesive and on-brand."', 'name' => 'Vikram Rathore', 'role' => 'MD, Aurum Realty', 'avatar' => $boy ),
-		array( 'quote' => '"We approached them with a vague idea and got a concrete brand identity — delivered ahead of schedule. CAC dropped 25%."', 'name' => 'Anjali Deshmukh', 'role' => 'Founder, Silhouette Studio', 'avatar' => $girl ),
-		array( 'quote' => '"They understood our budget but never compromised on quality. The branding helped us pitch investors — seed round closed in two months."', 'name' => 'Suresh Iyer', 'role' => 'Director, FinEdge Capital', 'avatar' => $boy ),
+		array( 'quote' => '"Data-driven strategy with creative excellence."', 'name' => 'Rajesh Menon', 'role' => 'CEO, TechFlow Solutions', 'avatar' => $boy ),
+		array( 'quote' => '"From logo to website to social — everything was cohesive and on-brand."', 'name' => 'Vikram Rathore', 'role' => 'MD, Aurum Realty', 'avatar' => $boy ),
+		array( 'quote' => '"We approached them with a vague idea and got a concrete brand identity — delivered ahead of schedule."', 'name' => 'Anjali Deshmukh', 'role' => 'Founder, Silhouette Studio', 'avatar' => $girl ),
+		array( 'quote' => '"They understood our budget but never compromised on quality. The branding helped us pitch investors."', 'name' => 'Suresh Iyer', 'role' => 'Director, FinEdge Capital', 'avatar' => $boy ),
 	);
 
 	$items = array();

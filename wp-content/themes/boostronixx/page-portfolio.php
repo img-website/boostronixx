@@ -26,7 +26,7 @@ get_header();
           <div class="grid lg:grid-cols-12 gap-8 items-end">
             <div class="lg:col-span-8">
               <div class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft mb-5">
-                <span class="live inline-block h-2 w-2 rounded-full bg-accent"></span> 100+ projects shipped · 15+ industries
+                <span class="live inline-block h-2 w-2 rounded-full bg-accent"></span> 65+ projects shipped · 15+ industries
               </div>
               <h1 class="reveal font-display text-[2.7rem] leading-[0.95] sm:text-7xl lg:text-[5rem] tt">
                 Proof, not<br class="hidden sm:block" />

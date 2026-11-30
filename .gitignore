@@ -48,3 +48,8 @@ wp-config.php
 #/wp-content/themes
 package-lock.json
 wp-content/themes/boostronixx/node_modules/
+/.playwright-mcp
+/docs/superpowers/plans
+/docs
+/docs
+/tests

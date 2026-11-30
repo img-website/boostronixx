@@ -93,7 +93,7 @@ get_header();
                 </div>
                 <div>
                   <p class="font-display text-6xl sm:text-7xl tt">
-                    <span class="count" data-to="<?php echo (int) bx_field( 'hero_stat_number', false, 50 ); ?>">0</span><?php echo esc_html( bx_field( 'hero_stat_suffix', false, '+' ) ); ?>
+                    <span class="count" data-to="<?php echo (int) bx_field( 'hero_stat_number', false, 35 ); ?>">0</span><?php echo esc_html( bx_field( 'hero_stat_suffix', false, '+' ) ); ?>
                   </p>
                   <p class="text-ink-soft mt-1">
                     <?php echo esc_html( bx_field( 'hero_stat_caption', false, 'happy clients & counting' ) ); ?>
@@ -125,17 +125,17 @@ get_header();
                       class="h-4 w-4 rounded overflow-hidden grid place-items-center bg-surface shrink-0"
                       ><img width="20" height="20"
                         id="serpFav2"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/souk-favicon.avif"
+                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
                         alt=""
                         class="h-full w-full object-contain"
                     /></span>
-                    <span id="serpDomain2">www.zouk.in</span>
+                    <span id="serpDomain2">www.msmsvidyalaya.in</span>
                   </div>
                   <p
                     id="serpTitle2"
                     class="font-display text-base tt mt-1 leading-snug"
                   >
-                    Zouk — Proudly Indian, Vegan Bags
+                    Maharaja Sawai Man Singh Vidyalaya — Jaipur
                   </p>
                   <div
                     id="serpRank2"
@@ -199,14 +199,14 @@ get_header();
                   >
                     <img width="33" height="33"
                       id="igAvatar"
-                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/ashiana-favicon.avif"
+                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
                       alt=""
                       class="h-full w-full rounded-full object-cover bg-paper"
                     />
                   </span>
                   <div class="leading-tight flex-1 min-w-0">
                     <p id="igName" class="text-sm font-semibold truncate">
-                      Ashiana Housing
+                      Maharaja Sawai Man Singh Vidyalaya
                     </p>
                     <p class="text-[11px] text-ink-soft">Sponsored</p>
                   </div>
@@ -221,7 +221,7 @@ get_header();
                 >
                   <img width="262" height="154"
                     id="igPostA"
-                    src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/ashiana-post.avif"
+                    src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya.webp"
                     alt=""
                     class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
                   />
@@ -270,6 +270,123 @@ get_header();
             aria-hidden="true"
           >
 <?php bx_home_marquee_row(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== INDUSTRIES ===================== -->
+      <section id="industries" class="py-20 sm:py-28 bg-surface border-b border-line">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div
+            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
+          >
+            <div class="max-w-2xl">
+              <p
+                class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
+              >
+                <?php echo esc_html( bx_field( 'industries_eyebrow', false, 'Industries we empower' ) ); ?>
+              </p>
+              <h2
+                class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
+              >
+                <?php echo esc_html( bx_field( 'industries_heading', false, 'Growth strategy, tailored to your sector' ) ); ?>
+              </h2>
+            </div>
+            <?php
+            $bx_ind     = function_exists( 'get_field' ) ? get_field( 'industries_button' ) : false;
+            $bx_ind_url = ( is_array( $bx_ind ) && ! empty( $bx_ind['url'] ) ) ? $bx_ind['url'] : home_url( '/industries/' );
+            $bx_ind_txt = ( is_array( $bx_ind ) && ! empty( $bx_ind['title'] ) ) ? $bx_ind['title'] : 'View all industries';
+            ?>
+            <a
+              href="<?php echo esc_url( $bx_ind_url ); ?>"
+              class="reveal group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium shrink-0"
+              data-delay="1"
+            >
+              <span class="relative z-10 sheen-text"><?php echo esc_html( $bx_ind_txt ); ?></span>
+              <iconify-icon
+                icon="lucide:arrow-right"
+                class="relative z-10"
+              ></iconify-icon>
+            </a>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Schools — graduation cap toss + sparkles -->
+            <a href="/industries/schools/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" aria-label="School marketing">
+              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#26473a] ring-[5px] ring-inset ring-[#6e4a29]">
+                <span class="absolute inset-0 opacity-[0.05]" style="background:radial-gradient(circle at 72% 28%, #fff, transparent 55%)" aria-hidden="true"></span>
+                <span class="absolute top-4 left-5 font-display tt text-[40px] leading-none text-white/90" aria-hidden="true">A+</span>
+                <iconify-icon icon="lucide:graduation-cap" class="ind-bob absolute top-4 right-5 text-4xl text-white/85" aria-hidden="true"></iconify-icon>
+                <div class="absolute left-5 right-5 top-1/2 -translate-y-1/2" aria-hidden="true">
+                  <p class="text-white/85 text-sm">Admissions <span class="text-accent font-semibold">↑ 96%</span></p>
+                  <svg class="w-28 h-3 mt-1" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path class="chalk-draw" pathLength="1" d="M2,7 C30,2 60,11 92,5 C104,3 114,7 118,5" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/></svg>
+                </div>
+                <div class="absolute bottom-0 inset-x-0 h-3.5 bg-[#6e4a29]" aria-hidden="true"></div>
+                <span class="ind-pop absolute bottom-1 left-6 h-1.5 w-6 rounded-full bg-white/85" aria-hidden="true"></span>
+                <span class="ind-pop p2 absolute bottom-1 left-14 h-1.5 w-4 rounded-full bg-accent/80" aria-hidden="true"></span>
+                <span class="ind-pop p3 absolute bottom-1 right-6 h-2.5 w-7 rounded-[3px] bg-[#caa06a]" aria-hidden="true"></span>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Schools</h3><p class="text-xs text-ink-soft truncate">Admission enquiries &amp; seats</p></div>
+                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
+              </div>
+            </a>
+            <!-- Hospitals — beating heart + EKG trace -->
+            <a href="/industries/hospitals/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="1" aria-label="Hospital marketing">
+              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#0b1521]">
+                <span class="absolute inset-0" style="background-image:linear-gradient(rgba(250,85,57,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(250,85,57,.1) 1px,transparent 1px);background-size:18px 18px" aria-hidden="true"></span>
+                <div class="absolute top-3 left-4 flex items-center gap-1.5" aria-hidden="true"><iconify-icon icon="lucide:heart" class="ind-heart text-accent text-base"></iconify-icon><span class="font-display tt text-sm text-paper">72 <span class="text-[10px] text-paper/50">BPM</span></span></div>
+                <span class="mon-blip absolute top-4 right-4 h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-16" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><polyline class="ind-ekg" points="0,30 50,30 60,30 68,9 78,52 86,30 130,30 140,30 148,11 158,50 166,30 200,30" stroke="#fa5539" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="absolute bottom-3 inset-x-4 flex items-center justify-between text-[10px] text-paper/55" aria-hidden="true"><span class="inline-flex items-center gap-1"><span class="mon-blip block h-1.5 w-1.5 rounded-full bg-accent"></span> SpO₂ 98%</span><span class="inline-flex items-center gap-1"><span class="mon-blip b2 block h-1.5 w-1.5 rounded-full bg-accent"></span> BP 120/80</span></div>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Hospitals</h3><p class="text-xs text-ink-soft truncate">Patients &amp; appointments</p></div>
+                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
+              </div>
+            </a>
+            <!-- Real Estate — skyline + pulsing pin -->
+            <a href="/industries/real-estate/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="2" aria-label="Real estate marketing">
+              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-gradient-to-b from-[#243a55] via-[#162739] to-[#0b1521]">
+                <span class="ind-glow absolute top-4 right-5 h-9 w-9 rounded-full bg-[#ffe4bd]" aria-hidden="true"></span>
+                <div class="absolute left-1/2 -translate-x-1/2 top-[7%] z-10" aria-hidden="true"><span class="ind-bob grid place-items-center h-7 w-7 rounded-full bg-accent text-paper text-sm shadow-[0_6px_14px_-4px_rgba(250,85,57,.6)] ring-2 ring-[#0b1521]"><iconify-icon icon="lucide:map-pin"></iconify-icon></span></div>
+                <div class="absolute inset-x-0 bottom-0 h-full flex items-end justify-center gap-1.5 px-3" aria-hidden="true">
+                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:40%"></div>
+                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:60%"></div>
+                  <div class="skb w-10 rounded-t bg-accent win-lit" style="height:82%"></div>
+                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:54%"></div>
+                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:44%"></div>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Real Estate</h3><p class="text-xs text-ink-soft truncate">Leads, site visits &amp; bookings</p></div>
+                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
+              </div>
+            </a>
+            <!-- D2C eCommerce — shopping bag + cart badge + sale tag -->
+            <a href="/industries/d2c-ecommerce/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="3" aria-label="D2C eCommerce marketing">
+              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-paper border border-line flex flex-col">
+                <div class="relative flex-1 min-h-0 bg-gradient-to-br from-accent/25 via-[#ff8a5c]/15 to-surface-2 grid place-items-center overflow-hidden">
+                  <span class="absolute -top-6 -left-6 h-20 w-20 rounded-full bg-white/30 blur-md" aria-hidden="true"></span>
+                  <iconify-icon icon="lucide:shirt" class="ind-bob relative text-[72px] text-accent/80" aria-hidden="true"></iconify-icon>
+                  <span class="ind-tag absolute top-2.5 left-2.5 rounded-md bg-accent text-paper text-[10px] font-bold px-2 py-0.5 shadow" aria-hidden="true">−40%</span>
+                  <span class="absolute top-2.5 right-2.5 rounded-full bg-ink text-paper text-[9px] font-semibold px-2 py-0.5" aria-hidden="true">Bestseller</span>
+                </div>
+                <div class="p-3" aria-hidden="true">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0"><p class="text-[10px] text-accent leading-none">★★★★★ <span class="text-ink-soft">4.8</span></p><p class="font-display tt text-sm mt-1 truncate">Folkstreet Tee</p></div>
+                    <div class="text-right shrink-0"><p class="font-display tt text-accent text-base leading-none">₹899</p><p class="text-[9px] text-ink-soft line-through">₹1,499</p></div>
+                  </div>
+                  <div class="mt-2.5 flex items-center gap-2">
+                    <span class="flex-1 rounded-full bg-ink text-paper text-center text-[11px] font-medium py-2 inline-flex items-center justify-center gap-1.5"><iconify-icon icon="lucide:shopping-cart" class="text-xs"></iconify-icon> Add to cart</span>
+                    <span class="relative grid place-items-center h-8 w-8 rounded-full bg-accent text-paper shadow shrink-0"><iconify-icon icon="lucide:shopping-bag" class="text-sm"></iconify-icon><span class="ind-badge absolute -top-1 -right-1 grid place-items-center h-4 min-w-4 px-1 rounded-full bg-ink text-paper text-[9px] font-bold">3</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">D2C eCommerce</h3><p class="text-xs text-ink-soft truncate">Orders, ROAS &amp; repeat</p></div>
+                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
@@ -487,18 +604,18 @@ get_header();
                       class="h-5 w-5 rounded overflow-hidden grid place-items-center bg-surface shrink-0"
                       ><img width="20" height="20"
                         id="serpFav"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/souk-favicon.avif"
+                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
                         alt=""
                         class="h-full w-full object-contain"
                     /></span>
-                    <span id="serpDomain">www.zouk.in</span>
+                    <span id="serpDomain">www.msmsvidyalaya.in</span>
                   </div>
                   <p id="serpTitle" class="font-display text-lg tt mt-1.5">
-                    Zouk — Proudly Indian, Vegan Bags
+                    Maharaja Sawai Man Singh Vidyalaya — Jaipur
                   </p>
                   <p id="serpSnippet" class="text-sm text-ink-soft mt-1">
-                    Vegan handbags, laptop bags &amp; wallets — proudly Indian,
-                    cruelty-free.
+                    CBSE co-educational school in Jaipur fostering academic
+                    excellence and holistic growth.
                   </p>
                   <div
                     id="serpRank"
@@ -630,8 +747,8 @@ get_header();
                     >
                       <img width="33" height="33"
                         id="igAvatarSocial"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/veeba-favicon.avif"
-                        alt="BoostronixX"
+                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/mlzs-favicon.webp"
+                        alt="MLZS Alwar"
                         class="h-full w-full rounded-full object-cover bg-paper"
                       />
                     </span>
@@ -640,7 +757,7 @@ get_header();
                         id="igNameSocial"
                         class="text-sm font-semibold truncate"
                       >
-                        BoostronixX
+                        MLZS Alwar
                       </p>
                       <p class="text-[11px] text-ink-soft">Sponsored</p>
                     </div>
@@ -654,20 +771,20 @@ get_header();
                   >
                     <img width="272" height="272"
                       id="igPostASocial"
-                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/veeba-carousel-1.avif"
-                      alt="BoostronixX social feed"
+                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/mlzs-1.webp"
+                      alt="MLZS Alwar social feed"
                       class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
                     />
                     <img width="272" height="272"
                       id="igPostBSocial"
                       src=""
-                      alt="BoostronixX social feed"
+                      alt="MLZS Alwar social feed"
                       class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500"
                     />
                     <span
                       id="igCountSocial"
                       class="absolute top-2 right-2 rounded-full bg-ink/70 text-paper text-[10px] font-medium px-2 py-0.5"
-                      >1/8</span
+                      >1/5</span
                     >
                   </div>
                   <div
@@ -938,7 +1055,7 @@ get_header();
         </div>
 
         <!-- 06 UI/UX -->
-        <div class="border-t border-line bg-surface">
+        <div class="border-t border-b border-line bg-surface">
           <div
             class="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
           >
@@ -1023,96 +1140,6 @@ get_header();
             </div>
           </div>
         </div>
-
-        <!-- 07 BRANDING -->
-        <div class="border-t border-b border-line">
-          <div
-            class="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
-          >
-            <div class="reveal">
-              <div class="flex items-center gap-3 text-sm text-ink-soft">
-                <span class="font-display text-accent">07</span
-                ><span class="h-px w-8 bg-line"></span> Brand Consulting
-              </div>
-              <h3
-                class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc5_title', false, 'A brand identity people instantly recognise' ) ); ?></h3>
-              <p class="text-ink-soft mt-4 max-w-md">
-                Positioning, strategy, logo and a complete visual system — built
-                from research, designed to convert.
-              </p>
-              <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Brand Strategy</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Positioning</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Visual Identity</span
-                >
-              </div>
-              <a
-                href="/services/brand-consulting/"
-                class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
-              >
-                <span class="relative z-10 sheen-text"
-                  >Explore Brand Consulting</span
-                >
-                <iconify-icon
-                  icon="lucide:arrow-right"
-                  class="relative z-10"
-                ></iconify-icon>
-              </a>
-            </div>
-            <!-- mock: brand board -->
-            <div class="reveal" data-delay="1">
-              <div
-                id="brandBoard"
-                class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-6 sm:p-8 relative overflow-hidden"
-              >
-                <span
-                  id="bbSweep"
-                  class="pointer-events-none absolute inset-y-0 left-0 w-1/4 z-20 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                  style="opacity: 0"
-                ></span>
-                <div class="flex items-center justify-between mb-5">
-                  <span class="text-xs tracking-[.2em] uppercase text-ink-soft"
-                    >Brand Board</span
-                  ><span class="text-xs text-ink-soft">v1.0</span>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                  <div
-                    class="bb-tile col-span-2 rounded-2xl bg-ink text-paper p-5 flex items-end min-h-[120px]"
-                  >
-                    <span class="font-display text-3xl tt"
-                      >Boostronix<span class="text-accent">X</span></span
-                    >
-                  </div>
-                  <div
-                    class="bb-tile rounded-2xl bg-surface grid place-items-center min-h-[120px]"
-                  >
-                    <span class="font-display text-5xl tt">Aa</span>
-                  </div>
-                  <div class="bb-tile rounded-xl h-14 bg-ink"></div>
-                  <div
-                    class="bb-tile bb-accent rounded-xl h-14 bg-accent"
-                  ></div>
-                  <div
-                    class="bb-tile rounded-xl h-14 bg-surface-2 border border-line"
-                  ></div>
-                </div>
-                <div
-                  class="flex items-center justify-between mt-4 text-[11px] text-ink-soft font-medium"
-                >
-                  <span class="bb-hex" data-hex="#0A0A0A">#0A0A0A</span
-                  ><span class="bb-hex" data-hex="#FA5539">#FA5539</span
-                  ><span class="bb-hex" data-hex="#F6F4F1">#F6F4F1</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       <!-- ===================== WHY US (BENTO) ===================== -->
@@ -1173,7 +1200,7 @@ get_header();
                 >Clients</span
               >
               <p class="font-display text-5xl tt">
-                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_clients_number', false, 50 ); ?>">0</span>+
+                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_clients_number', false, 35 ); ?>">0</span>+
               </p>
             </div>
             <div
@@ -1355,123 +1382,6 @@ get_header();
                 icon="lucide:arrow-right"
                 class="relative z-10"
               ></iconify-icon>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===================== INDUSTRIES ===================== -->
-      <section id="industries" class="py-20 sm:py-28 bg-surface">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
-          >
-            <div class="max-w-2xl">
-              <p
-                class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-              >
-                <?php echo esc_html( bx_field( 'industries_eyebrow', false, 'Industries we empower' ) ); ?>
-              </p>
-              <h2
-                class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
-              >
-                <?php echo esc_html( bx_field( 'industries_heading', false, 'Growth strategy, tailored to your sector' ) ); ?>
-              </h2>
-            </div>
-            <?php
-            $bx_ind     = function_exists( 'get_field' ) ? get_field( 'industries_button' ) : false;
-            $bx_ind_url = ( is_array( $bx_ind ) && ! empty( $bx_ind['url'] ) ) ? $bx_ind['url'] : home_url( '/industries/' );
-            $bx_ind_txt = ( is_array( $bx_ind ) && ! empty( $bx_ind['title'] ) ) ? $bx_ind['title'] : 'View all industries';
-            ?>
-            <a
-              href="<?php echo esc_url( $bx_ind_url ); ?>"
-              class="reveal group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium shrink-0"
-              data-delay="1"
-            >
-              <span class="relative z-10 sheen-text"><?php echo esc_html( $bx_ind_txt ); ?></span>
-              <iconify-icon
-                icon="lucide:arrow-right"
-                class="relative z-10"
-              ></iconify-icon>
-            </a>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Real Estate — skyline + pulsing pin -->
-            <a href="/industries/real-estate/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" aria-label="Real estate marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-gradient-to-b from-[#243a55] via-[#162739] to-[#0b1521]">
-                <span class="ind-glow absolute top-4 right-5 h-9 w-9 rounded-full bg-[#ffe4bd]" aria-hidden="true"></span>
-                <div class="absolute left-1/2 -translate-x-1/2 top-[7%] z-10" aria-hidden="true"><span class="ind-bob grid place-items-center h-7 w-7 rounded-full bg-accent text-paper text-sm shadow-[0_6px_14px_-4px_rgba(250,85,57,.6)] ring-2 ring-[#0b1521]"><iconify-icon icon="lucide:map-pin"></iconify-icon></span></div>
-                <div class="absolute inset-x-0 bottom-0 h-full flex items-end justify-center gap-1.5 px-3" aria-hidden="true">
-                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:40%"></div>
-                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:60%"></div>
-                  <div class="skb w-10 rounded-t bg-accent win-lit" style="height:82%"></div>
-                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:54%"></div>
-                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:44%"></div>
-                </div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Real Estate</h3><p class="text-xs text-ink-soft truncate">Leads, site visits &amp; bookings</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- Schools — graduation cap toss + sparkles -->
-            <a href="/industries/schools/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="1" aria-label="School marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#26473a] ring-[5px] ring-inset ring-[#6e4a29]">
-                <span class="absolute inset-0 opacity-[0.05]" style="background:radial-gradient(circle at 72% 28%, #fff, transparent 55%)" aria-hidden="true"></span>
-                <span class="absolute top-4 left-5 font-display tt text-[40px] leading-none text-white/90" aria-hidden="true">A+</span>
-                <iconify-icon icon="lucide:graduation-cap" class="ind-bob absolute top-4 right-5 text-4xl text-white/85" aria-hidden="true"></iconify-icon>
-                <div class="absolute left-5 right-5 top-1/2 -translate-y-1/2" aria-hidden="true">
-                  <p class="text-white/85 text-sm">Admissions <span class="text-accent font-semibold">↑ 96%</span></p>
-                  <svg class="w-28 h-3 mt-1" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path class="chalk-draw" pathLength="1" d="M2,7 C30,2 60,11 92,5 C104,3 114,7 118,5" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/></svg>
-                </div>
-                <div class="absolute bottom-0 inset-x-0 h-3.5 bg-[#6e4a29]" aria-hidden="true"></div>
-                <span class="ind-pop absolute bottom-1 left-6 h-1.5 w-6 rounded-full bg-white/85" aria-hidden="true"></span>
-                <span class="ind-pop p2 absolute bottom-1 left-14 h-1.5 w-4 rounded-full bg-accent/80" aria-hidden="true"></span>
-                <span class="ind-pop p3 absolute bottom-1 right-6 h-2.5 w-7 rounded-[3px] bg-[#caa06a]" aria-hidden="true"></span>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Schools</h3><p class="text-xs text-ink-soft truncate">Admission enquiries &amp; seats</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- D2C eCommerce — shopping bag + cart badge + sale tag -->
-            <a href="/industries/d2c-ecommerce/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="2" aria-label="D2C eCommerce marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-paper border border-line flex flex-col">
-                <div class="relative flex-1 min-h-0 bg-gradient-to-br from-accent/25 via-[#ff8a5c]/15 to-surface-2 grid place-items-center overflow-hidden">
-                  <span class="absolute -top-6 -left-6 h-20 w-20 rounded-full bg-white/30 blur-md" aria-hidden="true"></span>
-                  <iconify-icon icon="lucide:shirt" class="ind-bob relative text-[72px] text-accent/80" aria-hidden="true"></iconify-icon>
-                  <span class="ind-tag absolute top-2.5 left-2.5 rounded-md bg-accent text-paper text-[10px] font-bold px-2 py-0.5 shadow" aria-hidden="true">−40%</span>
-                  <span class="absolute top-2.5 right-2.5 rounded-full bg-ink text-paper text-[9px] font-semibold px-2 py-0.5" aria-hidden="true">Bestseller</span>
-                </div>
-                <div class="p-3" aria-hidden="true">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0"><p class="text-[10px] text-accent leading-none">★★★★★ <span class="text-ink-soft">4.8</span></p><p class="font-display tt text-sm mt-1 truncate">Folkstreet Tee</p></div>
-                    <div class="text-right shrink-0"><p class="font-display tt text-accent text-base leading-none">₹899</p><p class="text-[9px] text-ink-soft line-through">₹1,499</p></div>
-                  </div>
-                  <div class="mt-2.5 flex items-center gap-2">
-                    <span class="flex-1 rounded-full bg-ink text-paper text-center text-[11px] font-medium py-2 inline-flex items-center justify-center gap-1.5"><iconify-icon icon="lucide:shopping-cart" class="text-xs"></iconify-icon> Add to cart</span>
-                    <span class="relative grid place-items-center h-8 w-8 rounded-full bg-accent text-paper shadow shrink-0"><iconify-icon icon="lucide:shopping-bag" class="text-sm"></iconify-icon><span class="ind-badge absolute -top-1 -right-1 grid place-items-center h-4 min-w-4 px-1 rounded-full bg-ink text-paper text-[9px] font-bold">3</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">D2C eCommerce</h3><p class="text-xs text-ink-soft truncate">Orders, ROAS &amp; repeat</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- Hospitals — beating heart + EKG trace -->
-            <a href="/industries/hospitals/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="3" aria-label="Hospital marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#0b1521]">
-                <span class="absolute inset-0" style="background-image:linear-gradient(rgba(250,85,57,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(250,85,57,.1) 1px,transparent 1px);background-size:18px 18px" aria-hidden="true"></span>
-                <div class="absolute top-3 left-4 flex items-center gap-1.5" aria-hidden="true"><iconify-icon icon="lucide:heart" class="ind-heart text-accent text-base"></iconify-icon><span class="font-display tt text-sm text-paper">72 <span class="text-[10px] text-paper/50">BPM</span></span></div>
-                <span class="mon-blip absolute top-4 right-4 h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-16" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><polyline class="ind-ekg" points="0,30 50,30 60,30 68,9 78,52 86,30 130,30 140,30 148,11 158,50 166,30 200,30" stroke="#fa5539" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <div class="absolute bottom-3 inset-x-4 flex items-center justify-between text-[10px] text-paper/55" aria-hidden="true"><span class="inline-flex items-center gap-1"><span class="mon-blip block h-1.5 w-1.5 rounded-full bg-accent"></span> SpO₂ 98%</span><span class="inline-flex items-center gap-1"><span class="mon-blip b2 block h-1.5 w-1.5 rounded-full bg-accent"></span> BP 120/80</span></div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Hospitals</h3><p class="text-xs text-ink-soft truncate">Patients &amp; appointments</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
             </a>
           </div>
         </div>

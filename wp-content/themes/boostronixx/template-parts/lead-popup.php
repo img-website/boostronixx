@@ -100,7 +100,7 @@ $bx_pop_service = bx_current_service_slug();
 					</div>
 					<div class="hp-float2 absolute -bottom-3 right-1 bg-white text-ink rounded-xl px-3 py-2 shadow-xl flex items-center gap-2">
 						<span class="text-accent text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-						<span class="text-[11px] font-semibold">4.9 &middot; 50+ brands</span>
+						<span class="text-[11px] font-semibold">4.9 &middot; 35+ brands</span>
 					</div>
 				</div>
 			</div>

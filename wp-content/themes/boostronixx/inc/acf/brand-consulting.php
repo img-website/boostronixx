@@ -316,7 +316,7 @@ function bx_acf_brand_consulting() {
 					'label'         => 'Why us — text',
 					'type'          => 'textarea',
 					'rows'          => 3,
-					'default_value' => "Since 2026 our brand strategy in Jaipur has shaped 50+ brands across real estate, schools and D2C — from startup branding in Jaipur to full rebrands. We don't decorate; we make decisions that hold up commercially and look beautiful doing it.",
+					'default_value' => "Since 2026 our brand strategy in Jaipur has shaped 35+ brands across real estate, schools and D2C — from startup branding in Jaipur to full rebrands. We don't decorate; we make decisions that hold up commercially and look beautiful doing it.",
 				),
 				array(
 					'key'           => 'f_brand_consulting_why_note',

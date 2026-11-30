@@ -130,7 +130,7 @@ get_header();
                 with branding as the finishing layer rather than the starting point.
               </p>
               <p>
-                <?php echo esc_html( bx_field( 'about_us_story_p3', false, '50+ brands later, that belief in a better way still runs everything we do — across real estate, schools, D2C and healthcare.' ) ); ?>
+                <?php echo esc_html( bx_field( 'about_us_story_p3', false, '35+ brands later, that belief in a better way still runs everything we do — across real estate, schools, D2C and healthcare.' ) ); ?>
               </p>
             </div>
             <div class="reveal flex flex-wrap gap-2 mt-7 text-sm" data-delay="2">

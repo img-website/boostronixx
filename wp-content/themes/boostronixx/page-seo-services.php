@@ -266,7 +266,7 @@ get_header();
             <span class="grid place-items-center h-14 w-14 rounded-full bg-ink text-paper shrink-0"><iconify-icon icon="lucide:badge-check" class="text-2xl text-accent"></iconify-icon></span>
             <div class="flex-1">
               <p class="font-display tt text-lg"><?php echo esc_html( bx_field( 'seo_services_reviewer_title', false, 'Reviewed by the BoostronixX SEO team' ) ); ?></p>
-              <p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'seo_services_reviewer_text', false, "Practising SEO since 2026 across 50+ brands in real estate, schools and D2C. We follow Google's guidelines and white-hat best practices on every engagement." ) ); ?></p>
+              <p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'seo_services_reviewer_text', false, "Practising SEO since 2026 across 35+ brands in real estate, schools and D2C. We follow Google's guidelines and white-hat best practices on every engagement." ) ); ?></p>
             </div>
             <a href="<?php echo esc_url( $seo_reviewer_link_url ); ?>" class="text-sm font-medium text-ink hover:text-accent inline-flex items-center gap-1.5 shrink-0"><?php echo esc_html( $seo_reviewer_link_label ); ?> <iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
           </div>

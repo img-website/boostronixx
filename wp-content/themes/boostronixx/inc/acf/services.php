@@ -429,7 +429,7 @@ function bx_services_render_process() {
  */
 function bx_services_render_whyus_cards() {
 	$defaults = array(
-		array( 'icon' => 'lucide:award', 'title' => '50+ brands, senior team', 'text' => 'Proven across real estate, schools and D2C.' ),
+		array( 'icon' => 'lucide:award', 'title' => '35+ brands, senior team', 'text' => 'Proven across real estate, schools and D2C.' ),
 		array( 'icon' => 'lucide:users', 'title' => 'Senior, in-house team', 'text' => 'No outsourcing — strategy, design and dev under one roof.' ),
 		array( 'icon' => 'lucide:bar-chart-3', 'title' => 'Transparent reporting', 'text' => "Clear monthly dashboards — you always see what's working." ),
 		array( 'icon' => 'lucide:shield-check', 'title' => 'White-hat &amp; ethical', 'text' => 'Sustainable methods that protect your brand long-term.' ),
@@ -477,9 +477,9 @@ function bx_services_render_whyus_cards() {
  */
 function bx_services_render_testimonials() {
 	$defaults = array(
-		array( 'quote' => '"BoostronixX completely transformed our brand identity. We saw a 40% increase in engagement within the first three months."', 'initial' => 'A', 'name' => 'Arjun Khanna', 'company' => 'UrbanCraft' ),
+		array( 'quote' => '"BoostronixX completely transformed our brand identity."', 'initial' => 'A', 'name' => 'Arjun Khanna', 'company' => 'UrbanCraft' ),
 		array( 'quote' => '"They don\'t just deliver services; they become your growth partners. Our customer recall has improved significantly."', 'initial' => 'K', 'name' => 'Kavita Nair', 'company' => 'GreenLeaf Organics' ),
-		array( 'quote' => '"Data-driven strategy with creative excellence. Our website traffic doubled and conversions improved by 35% in six months."', 'initial' => 'R', 'name' => 'Rajesh Menon', 'company' => 'TechFlow Solutions' ),
+		array( 'quote' => '"Data-driven strategy with creative excellence."', 'initial' => 'R', 'name' => 'Rajesh Menon', 'company' => 'TechFlow Solutions' ),
 	);
 
 	$items = array();
