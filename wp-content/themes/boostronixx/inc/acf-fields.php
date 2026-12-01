@@ -744,7 +744,7 @@ function bx_home_marquee_row() {
  */
 function bx_home_render_work() {
 	$defaults = array(
-		array( 'title' => 'Freshee — Quick Commerce', 'subtitle' => 'E-commerce · App · Brand', 'url' => home_url( '/portfolio/freshee/' ), 'img' => '', 'alt' => '' ),
+		array( 'title' => 'Kidzee — Preschool Website', 'subtitle' => 'Website · Landing pages · Signage', 'url' => home_url( '/portfolio/kidzee/' ), 'img' => '', 'alt' => '' ),
 		array( 'title' => 'Mount Litera Zee School', 'subtitle' => 'School website · Branding · SEO', 'url' => home_url( '/portfolio/mount-litera-zee-school/' ), 'img' => '', 'alt' => '' ),
 	);
 	$items = array();

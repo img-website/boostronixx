@@ -5,7 +5,7 @@
  * the hand-written, high-ranking structured data Yoast does not auto-generate.
  *
  * The raw JSON is stored on each page in the `_bx_schema` meta (see the one-time
- * importer). It is printed in <head>, with the old domain swapped to the current
+ * importer). It is printed in the page head, with the old domain swapped to the current
  * site URL at output time so it's correct on any environment. On pages that carry
  * this schema, Yoast's own graph is suppressed to avoid duplicate structured data.
  *
@@ -14,6 +14,28 @@
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+/**
+ * The page's raw JSON-LD: the stored `_bx_schema` meta, or — for pages created
+ * after the one-time importer, which have no admin UI to add that meta — the
+ * file inc/schema/{template}.json named after the page template
+ * (page-kidzee.php → inc/schema/kidzee.json).
+ *
+ * @param int $page_id Page ID.
+ * @return string Raw JSON, or '' when the page has none.
+ */
+function bx_page_schema_raw( $page_id ) {
+	$schema = get_post_meta( $page_id, '_bx_schema', true );
+	if ( $schema ) {
+		return (string) $schema;
+	}
+	$tpl = (string) get_page_template_slug( $page_id );
+	if ( ! preg_match( '/^page-([a-z0-9-]+)\.php$/', $tpl, $m ) ) {
+		return '';
+	}
+	$file = __DIR__ . '/schema/' . $m[1] . '.json';
+	return is_readable( $file ) ? (string) file_get_contents( $file ) : '';
 }
 
 add_action( 'wp_head', 'bx_output_page_schema', 20 );
@@ -25,7 +47,7 @@ function bx_output_page_schema() {
 		return;
 	}
 	$bx_page_id = get_queried_object_id();
-	$schema     = get_post_meta( $bx_page_id, '_bx_schema', true );
+	$schema     = bx_page_schema_raw( $bx_page_id );
 	if ( ! $schema ) {
 		return;
 	}
@@ -254,7 +276,7 @@ add_filter( 'wpseo_frontend_presenters', 'bx_remove_yoast_schema_presenter' );
  * @return array
  */
 function bx_remove_yoast_schema_presenter( $presenters ) {
-	if ( is_singular( 'page' ) && get_post_meta( get_queried_object_id(), '_bx_schema', true ) ) {
+	if ( is_singular( 'page' ) && bx_page_schema_raw( get_queried_object_id() ) ) {
 		return array_filter(
 			$presenters,
 			function ( $p ) {

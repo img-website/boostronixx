@@ -278,6 +278,12 @@ get_header();
                 <span class="relative z-10 sheen-text"><?php echo esc_html( bx_field( 'schools_case_button', false, 'View the case study' ) ); ?></span>
                 <iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon>
               </a>
+              <?php
+              $schools_cs2 = get_page_by_path( 'portfolio/kidzee' );
+              if ( $schools_cs2 instanceof WP_Post && 'publish' === $schools_cs2->post_status ) :
+                ?>
+              <p class="reveal text-sm text-ink-soft mt-6" data-delay="3">Running a preschool? See how we designed the <a href="<?php echo esc_url( get_permalink( $schools_cs2->ID ) ); ?>" class="text-ink font-medium hover:text-accent">Kidzee Alwar admissions website</a>.</p>
+              <?php endif; ?>
             </div>
           </div>
         </div>

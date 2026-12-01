@@ -78,12 +78,12 @@ get_header();
           </div>
           <?php
           $bx_pf = array(
-            'freshee' => array(
-              'title' => 'Freshee',
-              'cat'   => 'D2C E-commerce',
-              'desc'  => 'Organic quick-commerce grocery &mdash; brand identity, app UI/UX and D2C storefront.',
-              'year'  => '2025',
-              'alt'   => 'Freshee organic quick-commerce grocery — case study cover',
+            'kidzee' => array(
+              'title' => 'Kidzee',
+              'cat'   => 'Preschool',
+              'desc'  => 'An admissions-first preschool website, landing pages and centre signage for Kidzee in Alwar.',
+              'year'  => '',
+              'alt'   => 'Kidzee preschool website on two phones beside children colouring at a table',
             ),
             'mount-litera-zee-school' => array(
               'title' => 'Mount Litera Zee School',
@@ -108,7 +108,7 @@ get_header();
                 <?php bx_ph_figure( 'portfolio_card_image', 'aspect-[1069/770] bg-surface-2 mb-0', $bx_m['cat'], $bx_m['alt'], 1069, 770, $bx_c['id'] ); ?>
                 <span class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[3]"></span>
                 <span class="absolute top-4 left-4 z-[4] inline-flex items-center gap-1.5 rounded-full bg-paper/85 backdrop-blur-sm border border-line px-3 py-1.5 text-xs font-medium"><span class="h-1.5 w-1.5 rounded-full bg-accent"></span> <?php echo esc_html( $bx_m['cat'] ); ?></span>
-                <span class="absolute top-4 right-4 z-[4] rounded-full bg-ink/65 text-paper backdrop-blur-sm px-3 py-1.5 text-xs font-medium"><?php echo esc_html( $bx_m['year'] ); ?></span>
+                <?php if ( '' !== $bx_m['year'] ) : ?><span class="absolute top-4 right-4 z-[4] rounded-full bg-ink/65 text-paper backdrop-blur-sm px-3 py-1.5 text-xs font-medium"><?php echo esc_html( $bx_m['year'] ); ?></span><?php endif; ?>
               </div>
               <div class="flex items-start justify-between gap-4 mt-6">
                 <div>

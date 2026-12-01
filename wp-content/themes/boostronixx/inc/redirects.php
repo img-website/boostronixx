@@ -38,7 +38,8 @@ function bx_legacy_url_redirects() {
 		'hospitals'              => '/industries/hospitals/',
 		'd2c-ecommerce'          => '/industries/d2c-ecommerce/',
 		'edoovi-erp'             => '/portfolio/',
-		'portfolio/edoovi-erp'   => '/portfolio/', // case study removed (only Freshee + MLZ remain)
+		'portfolio/edoovi-erp'   => '/portfolio/', // case study removed
+		'portfolio/freshee'      => '/portfolio/', // case study removed (replaced by Kidzee)
 		'contact-us'             => '/contact/',
 		'faq'                    => '/faqs/', // page renamed to the indexed /faqs/
 

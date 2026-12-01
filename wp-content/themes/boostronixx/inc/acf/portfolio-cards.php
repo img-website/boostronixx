@@ -40,7 +40,7 @@ function bx_acf_portfolio_cards() {
 			),
 			'location'        => array(
 				array(
-					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-freshee.php' ),
+					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-kidzee.php' ),
 				),
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-mount-litera-zee-school.php' ),

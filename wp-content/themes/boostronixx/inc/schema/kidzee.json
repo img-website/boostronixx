@@ -1,0 +1,59 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.boostronixx.com/portfolio/kidzee/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.boostronixx.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://www.boostronixx.com/portfolio/" },
+        { "@type": "ListItem", "position": 3, "name": "Kidzee, Alwar", "item": "https://www.boostronixx.com/portfolio/kidzee/" }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.boostronixx.com/portfolio/kidzee/#casestudy",
+      "headline": "Preschool Website & Admission Pages for Kidzee, Alwar",
+      "name": "Kidzee, Alwar — Case Study",
+      "description": "How BoostronixX designed an admissions-first preschool website, admission and franchise landing pages, and matching centre signage for Kidzee in Alwar.",
+      "url": "https://www.boostronixx.com/portfolio/kidzee/",
+      "image": "https://boostronixx.s3.ap-south-1.amazonaws.com/images/kidzee-preschool-website-case-study.webp",
+      "inLanguage": "en-IN",
+      "datePublished": "2026-12-01",
+      "keywords": [
+        "preschool website design",
+        "preschool website design Alwar",
+        "play school admission website",
+        "preschool admission landing page",
+        "school website design Rajasthan"
+      ],
+      "about": {
+        "@type": "Preschool",
+        "name": "Kidzee, Alwar",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Alwar",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        }
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "BoostronixX",
+        "url": "https://www.boostronixx.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        }
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "BoostronixX",
+        "url": "https://www.boostronixx.com",
+        "areaServed": { "@type": "Country", "name": "India" }
+      }
+    }
+  ]
+}
