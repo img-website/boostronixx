@@ -163,6 +163,8 @@ get_header();
         </div>
       </section>
 
+      <?php bx_case_results_section(); ?>
+
       <!-- ===================== OUTCOMES ===================== -->
       <section class="py-20 sm:py-28 bg-surface border-y border-line">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
