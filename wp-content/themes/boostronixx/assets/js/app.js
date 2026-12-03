@@ -70,31 +70,48 @@ document.addEventListener("DOMContentLoaded", function () {
           io.observe(e);
         });
 
-        // count-up
+        // count-up — the server HTML already holds each counter's real value
+        // (crawlers and no-JS readers see it). Real visitors get the
+        // animation: reset to 0, then count up when the counter scrolls into
+        // view. Crawlers and reduced-motion users keep the real value.
+        var bxNoCountAnim =
+          /bot|crawl|spider|slurp|googlebot|bingbot|lighthouse|inspectiontool|headlesschrome|prerender/i.test(
+            navigator.userAgent || "",
+          ) ||
+          (window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        var countFmt = function (v, to) {
+          return to >= 1000 ? v.toLocaleString("en-IN") : String(v);
+        };
         var cio = new IntersectionObserver(
           function (es) {
             es.forEach(function (e) {
               if (!e.isIntersecting) return;
               var el = e.target,
-                to = +el.dataset.to,
+                to = parseFloat(el.dataset.to),
                 c = 0,
                 s = Math.max(1, Math.round(to / 45));
+              cio.unobserve(el);
               var t = setInterval(function () {
                 c += s;
                 if (c >= to) {
                   c = to;
                   clearInterval(t);
                 }
-                el.textContent = to >= 1000 ? c.toLocaleString("en-IN") : c;
+                el.textContent = countFmt(c, to);
               }, 20);
-              cio.unobserve(el);
             });
           },
           { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
         );
-        [].forEach.call(document.querySelectorAll(".count"), function (c) {
-          cio.observe(c);
-        });
+        if (!bxNoCountAnim) {
+          [].forEach.call(document.querySelectorAll(".count"), function (el) {
+            var to = parseFloat(el.dataset.to);
+            if (!isFinite(to)) return; // e.g. the live-updating #feedLikes
+            el.textContent = countFmt(0, to);
+            cio.observe(el);
+          });
+        }
 
         // heart beat when in view
         var hio = new IntersectionObserver(

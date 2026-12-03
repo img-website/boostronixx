@@ -39,9 +39,9 @@ get_header();
                 <a href="<?php echo esc_url( $smm_hero_cta2_url ); ?>" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"><iconify-icon icon="lucide:grid-2x2" class="relative z-10 shrink-0"></iconify-icon><span class="relative z-10"><?php echo esc_html( $smm_hero_cta2_label ); ?></span></a>
               </div>
               <div class="reveal flex flex-wrap items-center gap-x-6 gap-y-2 mt-8" data-delay="3">
-                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat1_number', false, '12480' ) ); ?>">0</span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat1_label', false, 'avg. likes / post' ) ); ?></p></div>
-                <div><p class="font-display text-3xl tt">+<span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat2_number', false, '64' ) ); ?>">0</span>%</p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat2_label', false, 'engagement lift' ) ); ?></p></div>
-                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat3_number', false, '4' ) ); ?>">0</span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat3_label', false, 'platforms' ) ); ?></p></div>
+                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat1_number', false, '12480' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat1_number', false, '12480' ) ) ); ?></span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat1_label', false, 'avg. likes / post' ) ); ?></p></div>
+                <div><p class="font-display text-3xl tt">+<span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat2_number', false, '64' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat2_number', false, '64' ) ) ); ?></span>%</p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat2_label', false, 'engagement lift' ) ); ?></p></div>
+                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat3_number', false, '4' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat3_number', false, '4' ) ) ); ?></span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat3_label', false, 'platforms' ) ); ?></p></div>
               </div>
             </div>
             <!-- PHONE FEED -->
@@ -137,8 +137,8 @@ get_header();
           </div>
           <div class="reveal" data-delay="1">
             <div class="rounded-xl2 bg-white/5 border border-white/10 p-7">
-              <div class="flex items-center justify-between"><span class="text-xs tracking-[.2em] uppercase text-paper/50">Followers</span><span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="218">0</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
-              <p class="font-display text-5xl tt mt-2"><span class="count" data-to="48">0</span>.6k</p>
+              <div class="flex items-center justify-between"><span class="text-xs tracking-[.2em] uppercase text-paper/50">Followers</span><span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="218">218</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
+              <p class="font-display text-5xl tt mt-2"><span class="count" data-to="48">48</span>.6k</p>
               <div class="flex items-end gap-2 h-28 mt-6">
                 <div class="flex-1 rounded-t-lg bg-white/15" style="height:26%"></div>
                 <div class="flex-1 rounded-t-lg bg-white/15" style="height:38%"></div>

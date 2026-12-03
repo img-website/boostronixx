@@ -44,11 +44,11 @@ get_header();
             <div class="lg:col-span-6 reveal" data-delay="1">
               <div class="rounded-xl2 bg-[#141414] border border-white/10 p-6 sm:p-8">
                 <div class="flex items-center justify-between"><span class="text-xs tracking-[.2em] uppercase text-white/50">Campaign · live</span><span class="inline-flex items-center gap-1.5 text-xs text-white/60"><span class="live inline-block h-2 w-2 rounded-full bg-accent"></span> optimising</span></div>
-                <div class="flex items-end gap-2 mt-5"><p class="font-display text-6xl sm:text-7xl tt text-accent"><span class="count" data-to="6">0</span>.<span class="count" data-to="4">0</span>x</p><p class="text-white/60 mb-3">ROAS</p></div>
+                <div class="flex items-end gap-2 mt-5"><p class="font-display text-6xl sm:text-7xl tt text-accent"><span class="count" data-to="6">6</span>.<span class="count" data-to="4">4</span>x</p><p class="text-white/60 mb-3">ROAS</p></div>
                 <div class="grid grid-cols-3 gap-3 mt-6">
-                  <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-white/50">CTR</p><p class="font-display text-xl tt"><span class="count" data-to="3">0</span>.2%</p></div>
-                  <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-white/50">Leads</p><p class="font-display text-xl tt"><span class="count" data-to="1240">0</span></p></div>
-                  <div class="rounded-xl bg-white/5 p-3"><p class="inline-flex items-center gap-0.5 text-[11px] text-white/50">CPL <iconify-icon icon="lucide:arrow-down" class="text-accent"></iconify-icon></p><p class="font-display text-xl tt">₹<span class="count" data-to="38">0</span></p></div>
+                  <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-white/50">CTR</p><p class="font-display text-xl tt"><span class="count" data-to="3">3</span>.2%</p></div>
+                  <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-white/50">Leads</p><p class="font-display text-xl tt"><span class="count" data-to="1240">1,240</span></p></div>
+                  <div class="rounded-xl bg-white/5 p-3"><p class="inline-flex items-center gap-0.5 text-[11px] text-white/50">CPL <iconify-icon icon="lucide:arrow-down" class="text-accent"></iconify-icon></p><p class="font-display text-xl tt">₹<span class="count" data-to="38">38</span></p></div>
                 </div>
                 <div class="flex items-end gap-2 h-16 mt-6">
                   <div class="bar" style="--h:40%;width:16%;background:linear-gradient(180deg,#fa5539,transparent)"></div>

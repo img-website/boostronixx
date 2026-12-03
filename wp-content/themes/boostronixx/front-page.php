@@ -93,7 +93,7 @@ get_header();
                 </div>
                 <div>
                   <p class="font-display text-6xl sm:text-7xl tt">
-                    <span class="count" data-to="<?php echo (int) bx_field( 'hero_stat_number', false, 35 ); ?>">0</span><?php echo esc_html( bx_field( 'hero_stat_suffix', false, '+' ) ); ?>
+                    <span class="count" data-to="<?php echo (int) bx_field( 'hero_stat_number', false, 35 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'hero_stat_number', false, 35 ) ) ); ?></span><?php echo esc_html( bx_field( 'hero_stat_suffix', false, '+' ) ); ?>
                   </p>
                   <p class="text-ink-soft mt-1">
                     <?php echo esc_html( bx_field( 'hero_stat_caption', false, 'happy clients & counting' ) ); ?>
@@ -455,7 +455,7 @@ get_header();
                     >Traffic</span
                   ><span
                     class="inline-flex items-center gap-1 text-sm font-semibold text-accent"
-                    >+<span class="count" data-to="128">0</span>%
+                    >+<span class="count" data-to="128">128</span>%
                     <iconify-icon
                       icon="lucide:trending-up"
                       class="text-sm"
@@ -463,7 +463,7 @@ get_header();
                   ></span>
                 </div>
                 <p class="font-display text-4xl tt">
-                  <span class="count" data-to="48">0</span>.2k
+                  <span class="count" data-to="48">48</span>.2k
                   <span class="text-base text-ink-soft font-normal"
                     >visits / mo</span
                   >
@@ -872,10 +872,10 @@ get_header();
                 </div>
                 <div class="flex items-end gap-2 mt-5">
                   <p class="font-display text-6xl sm:text-7xl tt text-accent">
-                    <span class="count" data-to="6">0</span>.<span
+                    <span class="count" data-to="6">6</span>.<span
                       class="count"
                       data-to="4"
-                      >0</span
+                      >4</span
                     >x
                   </p>
                   <p class="text-paper/60 mb-3">ROAS</p>
@@ -884,13 +884,13 @@ get_header();
                   <div class="rounded-xl bg-white/5 p-3">
                     <p class="text-[11px] text-paper/50">CTR</p>
                     <p class="font-display text-xl tt">
-                      <span class="count" data-to="3">0</span>.2%
+                      <span class="count" data-to="3">3</span>.2%
                     </p>
                   </div>
                   <div class="rounded-xl bg-white/5 p-3">
                     <p class="text-[11px] text-paper/50">Leads</p>
                     <p class="font-display text-xl tt">
-                      <span class="count" data-to="1240">0</span>
+                      <span class="count" data-to="1240">1,240</span>
                     </p>
                   </div>
                   <div class="rounded-xl bg-white/5 p-3">
@@ -900,7 +900,7 @@ get_header();
                       CPL <iconify-icon icon="lucide:arrow-down"></iconify-icon>
                     </p>
                     <p class="font-display text-xl tt">
-                      ₹<span class="count" data-to="38">0</span>
+                      ₹<span class="count" data-to="38">38</span>
                     </p>
                   </div>
                 </div>
@@ -1172,7 +1172,7 @@ get_header();
               </div>
               <div>
                 <p class="font-display text-6xl sm:text-7xl tt">
-                  <span class="count" data-to="<?php echo (int) bx_field( 'whyus_result_number', false, 65 ); ?>">0</span>%
+                  <span class="count" data-to="<?php echo (int) bx_field( 'whyus_result_number', false, 65 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_result_number', false, 65 ) ) ); ?></span>%
                 </p>
                 <p class="text-paper/70 mt-2 max-w-xs">
                   <?php echo esc_html( bx_field( 'whyus_result_text', false, 'average year-on-year sales growth reported by our clients across Jaipur and beyond.' ) ); ?>
@@ -1188,7 +1188,7 @@ get_header();
                 >In-house</span
               >
               <p class="font-display text-5xl tt">
-                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_exp_number', false, 100 ); ?>">0</span>%
+                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_exp_number', false, 100 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_exp_number', false, 100 ) ) ); ?></span>%
               </p>
             </div>
             <div
@@ -1200,7 +1200,7 @@ get_header();
                 >Clients</span
               >
               <p class="font-display text-5xl tt">
-                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_clients_number', false, 35 ); ?>">0</span>+
+                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_clients_number', false, 35 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_clients_number', false, 35 ) ) ); ?></span>+
               </p>
             </div>
             <div

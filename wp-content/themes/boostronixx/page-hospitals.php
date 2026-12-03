@@ -204,7 +204,7 @@ get_header();
               </div>
               <!-- main reading -->
               <div class="relative mt-4 flex items-end gap-2">
-                <p class="font-display text-6xl tt text-accent leading-none">+<span class="count" data-to="142">0</span>%</p>
+                <p class="font-display text-6xl tt text-accent leading-none">+<span class="count" data-to="142">142</span>%</p>
                 <p class="text-paper/60 mb-1.5">patient enquiries</p>
               </div>
               <svg viewBox="0 0 400 60" class="relative w-full h-12 mt-2" fill="none" preserveAspectRatio="none" aria-hidden="true">
@@ -212,9 +212,9 @@ get_header();
               </svg>
               <!-- secondary readings -->
               <div class="relative grid grid-cols-3 gap-3 mt-4">
-                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> Sat</p><p class="font-display text-xl tt"><span class="count" data-to="96">0</span>%</p><p class="text-[10px] text-paper/40">satisfaction</p></div>
-                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip d2 inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> CPL</p><p class="font-display text-xl tt">₹<span class="count" data-to="59">0</span></p><p class="text-[10px] text-paper/40">per enquiry</p></div>
-                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip d3 inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> Appt</p><p class="font-display text-xl tt"><span class="count" data-to="384">0</span></p><p class="text-[10px] text-paper/40">per month</p></div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> Sat</p><p class="font-display text-xl tt"><span class="count" data-to="96">96</span>%</p><p class="text-[10px] text-paper/40">satisfaction</p></div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip d2 inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> CPL</p><p class="font-display text-xl tt">₹<span class="count" data-to="59">59</span></p><p class="text-[10px] text-paper/40">per enquiry</p></div>
+                <div class="rounded-xl bg-white/5 border border-white/10 p-3"><p class="inline-flex items-center gap-1.5 text-[10px] text-paper/50 uppercase tracking-wide"><span class="blip d3 inline-block h-1.5 w-1.5 rounded-full bg-accent"></span> Appt</p><p class="font-display text-xl tt"><span class="count" data-to="384">384</span></p><p class="text-[10px] text-paper/40">per month</p></div>
               </div>
               <p class="relative text-[11px] text-paper/40 mt-4">Illustrative — results vary by speciality, location and reputation.</p>
             </div>

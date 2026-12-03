@@ -185,18 +185,18 @@ get_header();
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             <div class="pin reveal relative rounded-xl bg-paper border border-line p-6 rotate-[-2deg]">
               <span class="absolute left-1/2 -top-2 -translate-x-1/2 h-4 w-4 rounded-full bg-accent shadow" aria-hidden="true"></span>
-              <p class="font-display text-5xl tt text-accent">+<span class="count" data-to="96">0</span>%</p>
+              <p class="font-display text-5xl tt text-accent">+<span class="count" data-to="96">96</span>%</p>
               <p class="text-ink-soft text-sm mt-1">admission enquiries this season</p>
             </div>
             <div class="pin reveal relative rounded-xl bg-paper border border-line p-6 rotate-[1.5deg]" data-delay="1">
               <span class="absolute left-1/2 -top-2 -translate-x-1/2 h-4 w-4 rounded-full bg-ink shadow" aria-hidden="true"></span>
-              <p class="font-display text-5xl tt"><span class="count" data-to="82">0</span>%</p>
+              <p class="font-display text-5xl tt"><span class="count" data-to="82">82</span>%</p>
               <p class="text-ink-soft text-sm mt-1">of Grade 6 seats filled</p>
               <div class="mt-3 h-2 rounded-full bg-surface-2 overflow-hidden"><div class="seatbar h-full" style="--w:82%"></div></div>
             </div>
             <div class="pin reveal relative rounded-xl bg-paper border border-line p-6 rotate-[-1deg]" data-delay="2">
               <span class="absolute left-1/2 -top-2 -translate-x-1/2 h-4 w-4 rounded-full bg-accent shadow" aria-hidden="true"></span>
-              <p class="font-display text-5xl tt">₹<span class="count" data-to="64">0</span></p>
+              <p class="font-display text-5xl tt">₹<span class="count" data-to="64">64</span></p>
               <p class="text-ink-soft text-sm mt-1">cost per enquiry</p>
             </div>
             <!-- handwritten parent note -->

@@ -83,7 +83,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
                 <div class="absolute inset-0 grid-lines opacity-[0.08]" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between">
                   <span class="text-[11px] tracking-[.18em] uppercase text-paper/50">Site visits · 90d</span>
-                  <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="128">0</span>% <iconify-icon icon="lucide:trending-up" aria-hidden="true"></iconify-icon></span>
+                  <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="128">128</span>% <iconify-icon icon="lucide:trending-up" aria-hidden="true"></iconify-icon></span>
                 </div>
                 <!-- skyline -->
                 <div class="relative mt-auto flex items-end justify-center gap-2 h-28" aria-hidden="true">
@@ -119,7 +119,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
                     <circle class="ring2" cx="40" cy="40" r="32" fill="none" stroke="#fa5539" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" style="--c:201;--o:36" />
                   </svg>
                   <div><p class="font-display text-2xl tt">82%</p><p class="text-xs text-ink-soft">seats filled</p></div>
-                  <span class="ml-auto text-right"><span class="block font-display text-xl tt text-accent">+<span class="count" data-to="96">0</span>%</span><span class="block text-[11px] text-ink-soft">enquiries</span></span>
+                  <span class="ml-auto text-right"><span class="block font-display text-xl tt text-accent">+<span class="count" data-to="96">96</span>%</span><span class="block text-[11px] text-ink-soft">enquiries</span></span>
                 </div>
                 <div class="mt-4 space-y-2">
                   <div class="pop2 s1 flex items-center gap-2 rounded-lg bg-paper border border-line px-3 py-2 text-xs"><iconify-icon icon="lucide:check-circle" class="text-accent" aria-hidden="true"></iconify-icon> Enquiry received</div>
@@ -139,13 +139,13 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
                 <div class="rounded-xl bg-paper border border-line p-3">
                   <div class="pop2 s1 rounded-lg h-20 bg-gradient-to-br from-accent/30 via-[#ff8a5c]/20 to-surface-2 grid place-items-center" aria-hidden="true"><iconify-icon icon="lucide:package" class="text-3xl text-accent/70"></iconify-icon></div>
                   <div class="flex items-center justify-between mt-2.5">
-                    <div><p class="text-sm font-medium">Bestseller</p><p class="text-accent font-display tt">₹<span class="count" data-to="899">0</span></p></div>
+                    <div><p class="text-sm font-medium">Bestseller</p><p class="text-accent font-display tt">₹<span class="count" data-to="899">899</span></p></div>
                     <span class="pop2 s2 text-accent text-xs" aria-label="5 star rating">★★★★★</span>
                   </div>
                 </div>
                 <div class="mt-3 flex items-center gap-2">
                   <span class="flex-1 rounded-full bg-ink text-paper text-center text-xs font-medium py-2.5">Add to cart</span>
-                  <span class="relative grid place-items-center h-9 w-9 rounded-full bg-paper border border-line text-ink"><iconify-icon icon="lucide:shopping-cart" aria-hidden="true"></iconify-icon><span class="cartpulse absolute -top-1 -right-1 grid place-items-center h-5 w-5 rounded-full bg-accent text-paper text-[10px] font-bold"><span class="count" data-to="3">0</span></span></span>
+                  <span class="relative grid place-items-center h-9 w-9 rounded-full bg-paper border border-line text-ink"><iconify-icon icon="lucide:shopping-cart" aria-hidden="true"></iconify-icon><span class="cartpulse absolute -top-1 -right-1 grid place-items-center h-5 w-5 rounded-full bg-accent text-paper text-[10px] font-bold"><span class="count" data-to="3">3</span></span></span>
                 </div>
               </div>
               <span class="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 text-xs font-medium mt-5 w-fit"><iconify-icon icon="lucide:shopping-bag" class="text-accent" aria-hidden="true"></iconify-icon> D2C eCommerce</span>
@@ -160,7 +160,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
                 <div class="absolute inset-0 grid-lines opacity-[0.08]" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between">
                   <span class="text-[11px] tracking-[.18em] uppercase text-paper/50">Appointments · today</span>
-                  <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="142">0</span>%</span>
+                  <span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="142">142</span>%</span>
                 </div>
                 <svg viewBox="0 0 240 84" class="relative w-full mt-3 flex-1" fill="none" aria-hidden="true">
                   <polyline class="draw2" points="0,46 64,46 78,46 88,18 98,74 108,46 150,46 164,46 174,20 184,72 194,46 240,46" pathLength="1" stroke="#fa5539" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />

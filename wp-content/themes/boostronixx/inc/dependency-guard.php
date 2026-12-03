@@ -57,6 +57,34 @@ function bx_field( $selector, $post_id = false, $default = '' ) {
 }
 
 /**
+ * Text for an animated `.count` stat as it should read in the server HTML.
+ *
+ * Counters must ship their real value (crawlers and AI tools that don't run
+ * JavaScript otherwise read "0"); app.js resets them to 0 and counts up only
+ * for real visitors. Formatting matches app.js: toLocaleString('en-IN') from
+ * 1,000 up (1240 → "1,240", 123456 → "1,23,456"). Anything that is not a plain
+ * whole number is returned unchanged; escape at output.
+ *
+ * @param int|string $n Counter value (the element's data-to).
+ * @return string
+ */
+function bx_count_text( $n ) {
+	$s = trim( (string) $n );
+	if ( ! preg_match( '/^\d+$/', $s ) ) {
+		return $s;
+	}
+	$s = ltrim( $s, '0' );
+	if ( '' === $s ) {
+		return '0';
+	}
+	if ( strlen( $s ) <= 3 ) {
+		return $s;
+	}
+	$rest = preg_replace( '/\B(?=(\d{2})+(?!\d))/', ',', substr( $s, 0, -3 ) );
+	return $rest . ',' . substr( $s, -3 );
+}
+
+/**
  * Resolve an ACF image field to a usable URL, with a fallback.
  *
  * Handles every ACF image return format (array, attachment ID, URL string).

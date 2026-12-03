@@ -42,12 +42,12 @@ get_header();
             <!-- FUNNEL MOCK -->
             <div class="lg:col-span-6 reveal" data-delay="1">
               <div class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-6 sm:p-8">
-                <div class="flex items-center justify-between mb-5"><span class="text-xs tracking-[.2em] uppercase text-ink-soft">Your funnel · live</span><span class="text-xs text-accent inline-flex items-center gap-1">+<span class="count" data-to="128">0</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
+                <div class="flex items-center justify-between mb-5"><span class="text-xs tracking-[.2em] uppercase text-ink-soft">Your funnel · live</span><span class="text-xs text-accent inline-flex items-center gap-1">+<span class="count" data-to="128">128</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
                 <div class="space-y-2.5">
-                  <div class="fstage f1 rounded-xl bg-accent/15 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:100%"><span class="text-sm font-medium">Awareness · Traffic</span><span class="font-display tt"><span class="count" data-to="48">0</span>.2k</span></div>
-                  <div class="fstage f2 rounded-xl bg-accent/30 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:80%"><span class="text-sm font-medium">Interest · Engaged</span><span class="font-display tt"><span class="count" data-to="12">0</span>.4k</span></div>
-                  <div class="fstage f3 rounded-xl bg-accent/60 text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:60%"><span class="text-sm font-medium">Intent · Leads</span><span class="font-display tt"><span class="count" data-to="3">0</span>.1k</span></div>
-                  <div class="fstage f4 rounded-xl bg-accent text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:42%"><span class="text-sm font-medium">Action · Customers</span><span class="font-display tt"><span class="count" data-to="640">0</span></span></div>
+                  <div class="fstage f1 rounded-xl bg-accent/15 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:100%"><span class="text-sm font-medium">Awareness · Traffic</span><span class="font-display tt"><span class="count" data-to="48">48</span>.2k</span></div>
+                  <div class="fstage f2 rounded-xl bg-accent/30 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:80%"><span class="text-sm font-medium">Interest · Engaged</span><span class="font-display tt"><span class="count" data-to="12">12</span>.4k</span></div>
+                  <div class="fstage f3 rounded-xl bg-accent/60 text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:60%"><span class="text-sm font-medium">Intent · Leads</span><span class="font-display tt"><span class="count" data-to="3">3</span>.1k</span></div>
+                  <div class="fstage f4 rounded-xl bg-accent text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:42%"><span class="text-sm font-medium">Action · Customers</span><span class="font-display tt"><span class="count" data-to="640">640</span></span></div>
                 </div>
                 <p class="text-[11px] text-ink-soft mt-4 text-center">Illustrative funnel · awareness → conversion</p>
               </div>
@@ -98,16 +98,16 @@ get_header();
         <div class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
           <div class="reveal">
             <div class="rounded-xl2 bg-white/5 border border-white/10 p-7">
-              <div class="flex items-center justify-between mb-1"><span class="text-xs tracking-[.2em] uppercase text-paper/50">Traffic</span><span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="128">0</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
-              <p class="font-display text-4xl tt"><span class="count" data-to="48">0</span>.2k <span class="text-base text-paper/60 font-normal">visits / mo</span></p>
+              <div class="flex items-center justify-between mb-1"><span class="text-xs tracking-[.2em] uppercase text-paper/50">Traffic</span><span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="128">128</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
+              <p class="font-display text-4xl tt"><span class="count" data-to="48">48</span>.2k <span class="text-base text-paper/60 font-normal">visits / mo</span></p>
               <svg viewBox="0 0 320 130" class="w-full mt-4" fill="none">
                 <polyline class="area" points="0,120 0,90 50,96 100,70 150,78 200,46 260,40 320,16 320,120" fill="#fa5539" fill-opacity="0.12" />
                 <polyline class="draw" points="0,90 50,96 100,70 150,78 200,46 260,40 320,16" pathLength="1" stroke="#fa5539" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                 <circle cx="320" cy="16" r="4" fill="#fa5539" />
               </svg>
               <div class="grid grid-cols-3 gap-3 mt-3">
-                <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-paper/50">Leads</p><p class="font-display tt text-lg"><span class="count" data-to="3140">0</span></p></div>
-                <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-paper/50">CVR</p><p class="font-display tt text-lg"><span class="count" data-to="4">0</span>.2%</p></div>
+                <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-paper/50">Leads</p><p class="font-display tt text-lg"><span class="count" data-to="3140">3,140</span></p></div>
+                <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-paper/50">CVR</p><p class="font-display tt text-lg"><span class="count" data-to="4">4</span>.2%</p></div>
                 <div class="rounded-xl bg-white/5 p-3"><p class="text-[11px] text-paper/50">Revenue</p><p class="font-display tt text-lg text-accent">↑</p></div>
               </div>
             </div>

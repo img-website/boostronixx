@@ -220,18 +220,18 @@ get_header();
               <div class="flex items-center gap-4 mt-3 text-[11px] text-ink-soft">
                 <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-accent"></span> Sold</span>
                 <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded-sm bg-surface-2 border border-line"></span> Available</span>
-                <span class="ml-auto font-display text-ink tt text-base"><span class="count" data-to="85">0</span>% sold</span>
+                <span class="ml-auto font-display text-ink tt text-base"><span class="count" data-to="85">85</span>% sold</span>
               </div>
               <!-- KPIs -->
               <div class="grid grid-cols-2 gap-3 mt-6">
-                <div class="rounded-xl bg-surface p-4"><p class="font-display text-3xl tt text-accent">+<span class="count" data-to="128">0</span>%</p><p class="text-xs text-ink-soft mt-1">qualified leads</p></div>
+                <div class="rounded-xl bg-surface p-4"><p class="font-display text-3xl tt text-accent">+<span class="count" data-to="128">128</span>%</p><p class="text-xs text-ink-soft mt-1">qualified leads</p></div>
                 <div class="rounded-xl bg-surface p-4 text-center">
                   <svg viewBox="0 0 80 80" class="h-16 w-16 mx-auto -rotate-90" aria-hidden="true"><circle cx="40" cy="40" r="32" fill="none" stroke="#e6e1da" stroke-width="8" /><circle class="ring2" cx="40" cy="40" r="32" fill="none" stroke="#fa5539" stroke-width="8" stroke-linecap="round" stroke-dasharray="201" style="--c:201;--o:70" /></svg>
                   <p class="font-display text-lg tt -mt-11">65%</p>
                   <p class="text-[11px] text-ink-soft mt-7">visit show-up</p>
                 </div>
-                <div class="rounded-xl bg-surface p-4"><p class="font-display text-3xl tt">₹<span class="count" data-to="46">0</span></p><p class="text-xs text-ink-soft mt-1">cost per lead</p></div>
-                <div class="rounded-xl bg-ink text-paper p-4"><p class="font-display text-3xl tt text-accent"><span class="count" data-to="38">0</span></p><p class="text-xs text-paper/60 mt-1">bookings / month</p></div>
+                <div class="rounded-xl bg-surface p-4"><p class="font-display text-3xl tt">₹<span class="count" data-to="46">46</span></p><p class="text-xs text-ink-soft mt-1">cost per lead</p></div>
+                <div class="rounded-xl bg-ink text-paper p-4"><p class="font-display text-3xl tt text-accent"><span class="count" data-to="38">38</span></p><p class="text-xs text-paper/60 mt-1">bookings / month</p></div>
               </div>
               <p class="text-[11px] text-ink-soft mt-4">Illustrative — results vary by project, location and budget.</p>
             </div>

@@ -485,10 +485,11 @@ function bx_about_us_render_stats() {
 	foreach ( $items as $i => $s ) {
 		$delay = 0 === $i ? '' : ' data-delay="' . (int) $i . '"';
 		printf(
-			'<div class="reveal bg-surface p-6 sm:p-8"%s><p class="font-display text-4xl sm:text-5xl tt">%s<span class="count" data-to="%s">0</span>%s</p><p class="text-ink-soft text-sm mt-1">%s</p></div>',
+			'<div class="reveal bg-surface p-6 sm:p-8"%s><p class="font-display text-4xl sm:text-5xl tt">%s<span class="count" data-to="%s">%s</span>%s</p><p class="text-ink-soft text-sm mt-1">%s</p></div>',
 			$delay,
 			$s['prefix'], // Pre-escaped above / known-safe default markup.
 			$s['number'],
+			esc_html( bx_count_text( $s['number'] ) ),
 			$s['suffix'],
 			$s['label']
 		); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- values escaped above.

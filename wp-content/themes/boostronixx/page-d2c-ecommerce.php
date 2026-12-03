@@ -72,9 +72,9 @@ get_header();
                     <button class="addcart w-full mt-5 rounded-full bg-ink text-paper py-3 font-medium inline-flex items-center justify-center gap-2"><iconify-icon icon="lucide:shopping-cart" aria-hidden="true"></iconify-icon> Add to cart</button>
                     <!-- live store stats -->
                     <div class="grid grid-cols-3 gap-2 mt-5 text-center">
-                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt"><span class="count" data-to="4">0</span>.8x</p><p class="text-[10px] text-ink-soft">ROAS</p></div>
-                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt">₹<span class="count" data-to="1180">0</span></p><p class="text-[10px] text-ink-soft">AOV</p></div>
-                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt"><span class="count" data-to="42">0</span>%</p><p class="text-[10px] text-ink-soft">Repeat</p></div>
+                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt"><span class="count" data-to="4">4</span>.8x</p><p class="text-[10px] text-ink-soft">ROAS</p></div>
+                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt">₹<span class="count" data-to="1180">1,180</span></p><p class="text-[10px] text-ink-soft">AOV</p></div>
+                      <div class="rounded-xl bg-surface p-2.5"><p class="font-display text-lg tt"><span class="count" data-to="42">42</span>%</p><p class="text-[10px] text-ink-soft">Repeat</p></div>
                     </div>
                   </div>
                 </div>
@@ -194,10 +194,10 @@ get_header();
           </div>
           <!-- stat band -->
           <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-line bg-line" data-delay="1">
-            <div class="bg-paper p-6"><p class="font-display text-4xl tt text-accent">+<span class="count" data-to="156">0</span>%</p><p class="text-ink-soft text-sm mt-1">revenue</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl tt"><span class="count" data-to="4">0</span>.8x</p><p class="text-ink-soft text-sm mt-1">blended ROAS</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl tt">₹<span class="count" data-to="1180">0</span></p><p class="text-ink-soft text-sm mt-1">avg. order value</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl tt"><span class="count" data-to="42">0</span>%</p><p class="text-ink-soft text-sm mt-1">repeat rate</p></div>
+            <div class="bg-paper p-6"><p class="font-display text-4xl tt text-accent">+<span class="count" data-to="156">156</span>%</p><p class="text-ink-soft text-sm mt-1">revenue</p></div>
+            <div class="bg-paper p-6"><p class="font-display text-4xl tt"><span class="count" data-to="4">4</span>.8x</p><p class="text-ink-soft text-sm mt-1">blended ROAS</p></div>
+            <div class="bg-paper p-6"><p class="font-display text-4xl tt">₹<span class="count" data-to="1180">1,180</span></p><p class="text-ink-soft text-sm mt-1">avg. order value</p></div>
+            <div class="bg-paper p-6"><p class="font-display text-4xl tt"><span class="count" data-to="42">42</span>%</p><p class="text-ink-soft text-sm mt-1">repeat rate</p></div>
           </div>
           <p class="reveal text-[11px] text-ink-soft mt-5 text-center" data-delay="1">Illustrative — results vary by category, margins and pricing.</p>
         </div>

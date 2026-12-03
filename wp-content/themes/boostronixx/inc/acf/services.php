@@ -375,8 +375,9 @@ function bx_services_render_stats() {
 
 	foreach ( $items as $s ) {
 		printf(
-			'<div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="%d">0</span>%s</p><p class="text-ink-soft text-sm mt-1">%s</p></div>',
+			'<div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="%d">%s</span>%s</p><p class="text-ink-soft text-sm mt-1">%s</p></div>',
 			(int) $s['number'],
+			esc_html( bx_count_text( (int) $s['number'] ) ),
 			esc_html( $s['suffix'] ),
 			esc_html( $s['label'] )
 		);
