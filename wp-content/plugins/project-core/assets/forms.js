@@ -150,6 +150,51 @@
     [].forEach.call(tels, initPhone);
   }
 
+  /* intl-tel-input (~300 KB with libphonenumber), its flag sprite and the
+   * country lookup load only when a phone field is about to be used: when it
+   * comes near the viewport (e.g. the lead popup opens) or the visitor focuses
+   * or taps its form. Until then the field is a plain phone input, and form
+   * validation/submission fall back to the typed value. */
+  var itiLoading = null;
+  function loadIti() {
+    if (window.intlTelInput) return Promise.resolve();
+    if (itiLoading) return itiLoading;
+    var src = window.BX_FORMS && window.BX_FORMS.itiSrc;
+    if (!src) return Promise.reject(new Error('no intl-tel-input src'));
+    itiLoading = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { itiLoading = null; reject(new Error('intl-tel-input failed')); };
+      document.head.appendChild(s);
+    });
+    return itiLoading;
+  }
+
+  function lazyPhones(root) {
+    var tels = [].slice.call((root || document).querySelectorAll('input[type="tel"]'));
+    if (!tels.length) return;
+    if (window.intlTelInput) { tels.forEach(initPhone); return; }
+    function go(input) {
+      loadIti().then(function () { initPhone(input); }, function () {});
+    }
+    var io = ('IntersectionObserver' in window)
+      ? new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { io.unobserve(e.target); go(e.target); }
+          });
+        }, { rootMargin: '200px 0px' })
+      : null;
+    tels.forEach(function (input) {
+      if (io) io.observe(input); else go(input);
+      var host = input.form || input.closest('form') || input;
+      var trigger = function () { go(input); };
+      host.addEventListener('focusin', trigger, { once: true });
+      host.addEventListener('pointerdown', trigger, { once: true, passive: true });
+    });
+  }
+
   /* ============================================================
    * Inline validation
    * ========================================================== */
@@ -258,7 +303,7 @@
   /* ============================================================
    * Wire up
    * ========================================================== */
-  initAllPhones(document);
+  lazyPhones(document);
 
   Object.keys(SOURCES).forEach(function (id) {
     var form = document.getElementById(id);

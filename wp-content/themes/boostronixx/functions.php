@@ -20,6 +20,8 @@ require_once BX_DIR . '/inc/theme-support.php';
 require_once BX_DIR . '/inc/enqueue.php';
 require_once BX_DIR . '/inc/dependency-guard.php';
 require_once BX_DIR . '/inc/blog.php';
+require_once BX_DIR . '/inc/home-content.php';
+require_once BX_DIR . '/inc/home-seo.php';
 require_once BX_DIR . '/inc/acf-fields.php';
 require_once BX_DIR . '/inc/block-patterns.php';
 require_once BX_DIR . '/inc/site-options.php';
@@ -30,6 +32,7 @@ require_once BX_DIR . '/inc/page-schema.php';
 require_once BX_DIR . '/inc/maintenance.php';
 require_once BX_DIR . '/inc/editor-icons.php';
 require_once BX_DIR . '/inc/image-attributes.php';
+require_once BX_DIR . '/inc/inline-icons.php';
 require_once BX_DIR . '/inc/redirects.php';
 
 // Per-page ACF field groups (one file per page) for clean, scalable CMS editing.

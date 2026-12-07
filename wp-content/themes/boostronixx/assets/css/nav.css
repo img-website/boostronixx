@@ -175,3 +175,21 @@
 	border-left-color: var(--accent, #fa5539);
 	margin-bottom: .4rem;
 }
+
+/* Accessibility (Lighthouse):
+ * - accent buttons: a slightly deeper orange so white button text reaches 4.5:1 contrast;
+ * - testimonial slider dots: 24px tap targets (the visible dot stays the same size).
+ */
+.btn-glow-accent {
+	background-color: #d93a1b;
+}
+
+#tDots {
+	gap: 0;
+}
+
+.tdot {
+	box-sizing: content-box;
+	padding: 9px;
+	background-clip: content-box;
+}

@@ -14,254 +14,179 @@ get_header();
 <main id="top">
       <!-- ===================== HERO ===================== -->
       <?php
-      $bx_hero_words = bx_lines( bx_field( 'hero_rotating_words', false, "gets you found\nbrings leads\nconverts\nscales" ) );
-      $bx_hero_first = $bx_hero_words ? $bx_hero_words[0] : 'get noticed';
-      $bx_cta1       = function_exists( 'get_field' ) ? get_field( 'hero_cta_primary' ) : false;
-      $bx_cta2       = function_exists( 'get_field' ) ? get_field( 'hero_cta_secondary' ) : false;
-      $bx_cta1_url   = ( is_array( $bx_cta1 ) && ! empty( $bx_cta1['url'] ) ) ? $bx_cta1['url'] : '#contact';
-      $bx_cta1_txt   = ( is_array( $bx_cta1 ) && ! empty( $bx_cta1['title'] ) ) ? $bx_cta1['title'] : 'Free Strategy Call';
-      $bx_cta2_url   = ( is_array( $bx_cta2 ) && ! empty( $bx_cta2['url'] ) ) ? $bx_cta2['url'] : '#services';
-      $bx_cta2_txt   = ( is_array( $bx_cta2 ) && ! empty( $bx_cta2['title'] ) ) ? $bx_cta2['title'] : 'See what we do';
+      $bx_hero_words = array_map( 'bx_home_title_case', bx_lines( bx_home_text( 'hero_rotating_words' ) ) );
+      // Start on the longest word: later (shorter) words never repaint a larger
+      // text box, so the hero line can't become a late LCP candidate.
+      $bx_hero_first = '';
+      foreach ( $bx_hero_words as $bx_w ) {
+          if ( strlen( $bx_w ) > strlen( $bx_hero_first ) ) {
+              $bx_hero_first = $bx_w;
+          }
+      }
+      $bx_cta1      = bx_home_link( 'hero_cta_primary' );
+      $bx_cta2      = bx_home_link( 'hero_cta_secondary' );
+      $bx_cta2_wa   = false !== strpos( $bx_cta2['url'], 'wa.me' ) || false !== strpos( $bx_cta2['url'], 'whatsapp' );
+      $bx_stat_num  = (int) bx_field( 'hero_stat_number', false, 35 );
+      $bx_stat_suf  = bx_field( 'hero_stat_suffix', false, '+' );
+      $bx_stat_lbl  = strtolower( bx_field( 'hero_stat_eyebrow', false, 'Businesses grown' ) );
+      $bx_rv_rating = bx_home_text( 'reviews_rating' );
+      $bx_rv_count  = (int) bx_field( 'reviews_count', false, bx_home_default( 'reviews_count' ) );
+      $bx_clients   = bx_home_hero_clients();
+      $bx_first     = $bx_clients[0];
+      $bx_g_svg     = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
       ?>
-      <section class="relative pt-24 sm:pt-28 pb-12 grid-lines overflow-hidden">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div
-            class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft"
-          >
-            <span class="h-2 w-2 rounded-full bg-accent"></span> <?php echo esc_html( bx_field( 'hero_badge', false, 'Digital marketing agency · Jaipur, India' ) ); ?>
-          </div>
+      <section id="hero" class="hx-hero relative overflow-hidden">
+        <h1 class="hx-sr"><?php echo esc_html( bx_home_text( 'hero_h1' ) ); ?></h1>
+        <div class="hx-hero-bg" aria-hidden="true"><span class="hx-glow hx-glow-a"></span><span class="hx-glow hx-glow-b"></span><span class="hx-hero-grid-bg"></span></div>
 
-          <div class="grid lg:grid-cols-12 gap-8 items-end mt-6">
-            <div class="lg:col-span-8">
-              <h1
-                class="reveal font-display text-[2.9rem] leading-[0.95] sm:text-7xl lg:text-[5.4rem] tt"
-              >
-                <?php echo esc_html( bx_field( 'hero_heading', false, 'Digital marketing in Jaipur that' ) ); ?><br class="hidden sm:block" />
-                <span id="rotator" class="text-accent" data-words="<?php echo esc_attr( implode( '|', $bx_hero_words ) ); ?>"><?php echo esc_html( $bx_hero_first ); ?></span
-                ><span class="caret"></span>
-              </h1>
-            </div>
-            <div class="lg:col-span-4">
-              <p class="reveal text-ink-soft leading-relaxed" data-delay="1">
-                <?php echo esc_html( bx_field( 'hero_subheading', false, 'BoostronixX is a digital marketing agency in Jaipur — SEO, social media, performance ads and websites from one team, built to bring you customers, not vanity metrics.' ) ); ?>
-              </p>
-              <div
-                class="reveal flex flex-wrap items-center gap-3 mt-6"
-                data-delay="2"
-              >
-                <a
-                  href="<?php echo esc_url( $bx_cta1_url ); ?>"
-                  class="group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"
-                >
-                  <span class="relative z-10 sheen-text"
-                    ><?php echo esc_html( $bx_cta1_txt ); ?></span
-                  >
-                  <iconify-icon
-                    icon="lucide:arrow-right"
-                    class="relative z-10"
-                  ></iconify-icon>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="hx-hero-layout">
+            <!-- copy -->
+            <div class="hx-hero-copy">
+
+              <div class="hx-display font-display tt">
+                <?php echo bx_home_heading( bx_home_text( 'hero_heading' ) ); ?><br />
+                <span class="hx-rot"><span id="rotator" class="text-accent" data-words="<?php echo esc_attr( implode( '|', $bx_hero_words ) ); ?>"><?php echo esc_html( $bx_hero_first ); ?></span><svg class="hx-rot-line" viewBox="0 0 300 18" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M3 12C48 5 96 3 150 6s98 7 147 2" stroke="#fa5539" stroke-width="5" stroke-linecap="round"/></svg></span><span class="caret" aria-hidden="true"></span>
+              </div>
+
+              <p class="hx-lead"><?php echo esc_html( bx_home_text( 'hero_subheading' ) ); ?></p>
+
+              <div class="hx-ctas">
+                <a href="<?php echo esc_url( $bx_cta1['url'] ); ?>"<?php echo '_blank' === $bx_cta1['target'] ? ' target="_blank" rel="noopener"' : ''; ?> class="group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium">
+                  <span class="relative z-10 sheen-text"><?php echo esc_html( $bx_cta1['title'] ); ?></span>
+                  <iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon>
                 </a>
-                <a
-                  href="<?php echo esc_url( $bx_cta2_url ); ?>"
-                  class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"
-                >
-                  <iconify-icon
-                    icon="lucide:eye"
-                    class="relative z-10 shrink-0"
-                  ></iconify-icon>
-                  <span class="relative z-10 sheen-text-dark"
-                    ><?php echo esc_html( $bx_cta2_txt ); ?></span
-                  >
+                <a href="<?php echo esc_url( $bx_cta2['url'] ); ?>"<?php echo '_blank' === $bx_cta2['target'] ? ' target="_blank" rel="noopener"' : ''; ?> class="hx-wa-btn group inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium">
+                  <?php if ( $bx_cta2_wa ) : ?>
+                  <svg class="hx-wa-ic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.01 3 3.3 8.7 3.3 15.73c0 2.25.59 4.44 1.7 6.37L3.2 28.8l6.88-1.8a12.7 12.7 0 0 0 5.96 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3Zm0 23.35h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.62-5.6c0-5.85 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.62-10.56 10.62Zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58a9.6 9.6 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+                  <?php else : ?>
+                  <iconify-icon icon="lucide:eye" class="shrink-0" aria-hidden="true"></iconify-icon>
+                  <?php endif; ?>
+                  <span><?php echo esc_html( $bx_cta2['title'] ); ?></span>
                 </a>
               </div>
-            </div>
-          </div>
 
-          <!-- hero visual: live "agency desk" -->
-          <div class="reveal relative mt-12" data-delay="2">
-            <div class="grid lg:grid-cols-12 gap-4">
-              <!-- big stat / brand tile -->
-              <div
-                class="lg:col-span-5 bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-7 flex flex-col justify-between min-h-[260px]"
-              >
-                <div class="flex items-center justify-between">
-                  <span
-                    class="text-xs font-medium tracking-[.2em] uppercase text-ink-soft"
-                    ><?php echo esc_html( bx_field( 'hero_stat_eyebrow', false, 'Businesses grown' ) ); ?></span
-                  >
-                  <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
-                </div>
-                <div>
-                  <p class="font-display text-6xl sm:text-7xl tt">
-                    <span class="count" data-to="<?php echo (int) bx_field( 'hero_stat_number', false, 35 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'hero_stat_number', false, 35 ) ) ); ?></span><?php echo esc_html( bx_field( 'hero_stat_suffix', false, '+' ) ); ?>
-                  </p>
-                  <p class="text-ink-soft mt-1">
-                    <?php echo esc_html( bx_field( 'hero_stat_caption', false, 'happy clients & counting' ) ); ?>
-                  </p>
-                </div>
-                <div class="flex flex-wrap gap-2 mt-4 text-xs">
-                  <?php foreach ( bx_lines( bx_field( 'hero_stat_tags', false, "SEO\nSocial\nAds\nWeb" ) ) as $bx_tag ) : ?>
-                  <span class="rounded-full bg-surface px-3 py-1"><?php echo esc_html( $bx_tag ); ?></span>
-                  <?php endforeach; ?>
-                </div>
+              <div class="hx-proof">
+                <a class="hx-proof-g" href="<?php echo esc_url( bx_home_text( 'reviews_profile_url' ) ); ?>" target="_blank" rel="noopener">
+                  <span class="hx-proof-glogo"><?php echo $bx_g_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
+                  <span class="hx-proof-txt"><b><?php echo esc_html( $bx_rv_rating ); ?></b> <span class="hx-proof-stars" aria-hidden="true">★★★★★</span><br /><small><?php echo esc_html( sprintf( '%d Google reviews', $bx_rv_count ) ); ?></small></span>
+                </a>
+                <span class="hx-proof-sep" aria-hidden="true"></span>
+                <span class="hx-proof-n">
+                  <b><span class="count" data-to="<?php echo (int) $bx_stat_num; ?>"><?php echo esc_html( bx_count_text( $bx_stat_num ) ); ?></span><?php echo esc_html( $bx_stat_suf ); ?></b>
+                  <small><?php echo esc_html( $bx_stat_lbl ); ?></small>
+                </span>
               </div>
-              <!-- mini SERP -->
-              <div class="lg:col-span-4 bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-5 min-h-[260px]">
-                <div
-                  class="flex items-center gap-2 rounded-full border border-line px-3 py-2 text-sm text-ink-soft h-10"
-                >
-                  <iconify-icon
-                    icon="lucide:search"
-                    class="text-sm"
-                  ></iconify-icon>
-                  <span id="serpType2"></span><span class="caret"></span>
+            </div>
+
+            <!-- stage: live search + Instagram (illustrative, real clients) -->
+            <div class="hx-stage" id="hxStage" role="group" aria-label="Live example: Google search and Instagram ads for our clients">
+              <div class="hx-stage-inner">
+              <script type="application/json" id="hxHeroData"><?php echo wp_json_encode( $bx_clients ); ?></script>
+
+              <!-- browser: Google search -->
+              <div class="hx-browser">
+                <div class="hx-chrome">
+                  <span class="hx-dots"><i></i><i></i><i></i></span>
+                  <span class="hx-tab"><span class="hx-tab-g"><?php echo $bx_g_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><span id="hxTabTitle"><?php echo esc_html( $bx_first['kw'] ); ?> - Google Search</span></span>
                 </div>
-                <div
-                  id="serpCard2"
-                  class="mt-4 rounded-xl border border-line p-3 transition-opacity duration-500"
-                >
-                  <div class="flex items-center gap-2 text-xs text-ink-soft">
-                    <span
-                      class="h-4 w-4 rounded overflow-hidden grid place-items-center bg-surface shrink-0"
-                      ><img width="20" height="20"
-                        id="serpFav2"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
-                        alt=""
-                        class="h-full w-full object-contain"
-                    /></span>
-                    <span id="serpDomain2">www.msmsvidyalaya.in</span>
+                <div class="hx-addr"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1a3 3 0 0 0-3 3v2H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-1V4a3 3 0 0 0-3-3Zm-2 3a2 2 0 1 1 4 0v2H6V4Z"/></svg><span>google.com/search</span></div>
+                <div class="hx-gpage">
+                  <div class="hx-gbar">
+                    <span class="hx-gword"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>
+                    <span class="hx-gsearch"><span id="hxQuery"><?php echo esc_html( $bx_first['kw'] ); ?></span><i class="hx-qcaret"></i><svg class="hx-gmic" viewBox="0 0 24 24"><path fill="#4285f4" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path fill="#34a853" d="M17 12a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg><svg class="hx-glens" viewBox="0 0 24 24"><path fill="none" stroke="#4285f4" stroke-width="2.2" d="M10.5 18a7.5 7.5 0 1 1 5.3-2.2L21 21"/></svg></span>
                   </div>
-                  <p
-                    id="serpTitle2"
-                    class="font-display text-base tt mt-1 leading-snug"
-                  >
-                    Maharaja Sawai Man Singh Vidyalaya — Jaipur
-                  </p>
-                  <div
-                    id="serpRank2"
-                    class="inline-flex items-center gap-1 mt-2 rounded-full bg-accent/10 text-accent text-xs font-medium px-2 py-0.5"
-                  >
-                    Rank #1 <iconify-icon icon="lucide:check"></iconify-icon>
+                  <div class="hx-gtabs" role="tablist" aria-label="Search result views"><button type="button" role="tab" aria-selected="false" data-tab="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z" fill="currentColor"/></svg>Overview</button><button type="button" role="tab" aria-selected="true" data-tab="all" class="on">All</button><button type="button" role="tab" aria-selected="false" data-tab="maps">Maps</button><button type="button" role="tab" aria-selected="false" data-tab="images">Images</button><button type="button" role="tab" aria-selected="false" data-tab="news">News</button></div>
+                  <div class="hx-gpanels">
+                  <div class="hx-gpanel is-on" data-panel="all">
+                  <p class="hx-gmeta" id="hxMeta">Results near Jaipur, Rajasthan</p>
+                  <div class="hx-serp" id="hxSerp">
+                    <div class="hx-res hx-ghost" data-slot="1"><span class="hx-sk hx-sk-a"></span><span class="hx-sk hx-sk-t"></span><span class="hx-sk hx-sk-l"></span><span class="hx-sk hx-sk-s"></span></div>
+                    <div class="hx-res hx-ghost" data-slot="2"><span class="hx-sk hx-sk-a"></span><span class="hx-sk hx-sk-t"></span><span class="hx-sk hx-sk-l"></span><span class="hx-sk hx-sk-s"></span></div>
+                    <div class="hx-res hx-client is-top" data-slot="0">
+                      <div class="hx-res-site"><img id="hxFav" src="<?php echo esc_url( $bx_first['logo'] ); ?>" width="26" height="26" alt="" /><span><b id="hxSite"><?php echo esc_html( $bx_first['name'] ); ?></b><em id="hxCrumb">https://www.<?php echo esc_html( $bx_first['domain'] ); ?></em></span></div>
+                      <p class="hx-res-title" id="hxTitle"><?php echo esc_html( $bx_first['title'] ); ?></p>
+                      <p class="hx-res-snip" id="hxSnip"><?php echo esc_html( $bx_first['snippet'] ); ?></p>
+                      <span class="hx-rank" id="hxRank">#<b>1</b></span>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="hx-gpanel" data-panel="overview">
+                    <div class="hx-ov">
+                      <p class="hx-ov-head"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hxOvG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".5" stop-color="#a142f4"/><stop offset="1" stop-color="#ea4335"/></linearGradient></defs><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z" fill="url(#hxOvG)"/></svg>AI Overview</p>
+                      <p class="hx-ov-txt"><span id="hxOvTxt"><?php echo esc_html( $bx_first['snippet'] ); ?></span> <span class="hx-ov-cite">1</span></p>
+                      <span class="hx-ov-l"></span><span class="hx-ov-l w80"></span><span class="hx-ov-l w55"></span>
+                      <div class="hx-ov-src"><img id="hxOvFav" src="<?php echo esc_url( $bx_first['logo'] ); ?>" width="22" height="22" alt="" /><span><b id="hxOvName"><?php echo esc_html( $bx_first['name'] ); ?></b><em id="hxOvDom"><?php echo esc_html( $bx_first['domain'] ); ?></em></span><i>Cited</i></div>
+                    </div>
+                  </div>
+                  <div class="hx-gpanel" data-panel="maps">
+                    <div class="hx-gmap"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#eef1f4"/><rect x="250" y="12" width="110" height="52" rx="8" fill="#d8ebd2"/><rect x="30" y="92" width="80" height="44" rx="6" fill="#e3e6ea"/><rect x="290" y="96" width="90" height="40" rx="6" fill="#e3e6ea"/><path d="M-10 78H410M170-10V160M-10 20 230 150M300-10 260 160" stroke="#fff" stroke-width="12"/><path d="M-10 78H410M170-10V160" stroke="#f8d27a" stroke-width="3"/></svg><span class="hx-gpin p1"></span><span class="hx-gpin p2"></span><span class="hx-gpin main"><img id="hxMapFav" src="<?php echo esc_url( $bx_first['logo'] ); ?>" width="20" height="20" alt="" /></span></div>
+                    <div class="hx-gmapcard"><b id="hxMapName"><?php echo esc_html( $bx_first['name'] ); ?></b><em id="hxMapTag"><?php echo esc_html( $bx_first['tag'] . ( $bx_first['city'] ? ' · ' . $bx_first['city'] : '' ) ); ?></em><span class="hx-gmapbtns"><span>Directions</span><span>Call</span><span>Website</span></span></div>
+                  </div>
+                  <div class="hx-gpanel" data-panel="images"><div class="hx-gimgs" id="hxImgs"></div></div>
+                  <div class="hx-gpanel" data-panel="news"><div class="hx-gnews" id="hxNews"></div></div>
                   </div>
                 </div>
-                <div class="flex items-end gap-1.5 h-12 mt-4">
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 24%;
-                      width: 14%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 30%;
-                      width: 14%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 48%;
-                      width: 14%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar"
-                    style="
-                      height: 76%;
-                      width: 14%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar"
-                    style="
-                      height: 94%;
-                      width: 14%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                </div>
               </div>
-              <!-- mini social — auto-playing Instagram-style post carousel -->
-              <div
-                id="igCard"
-                class="lg:col-span-3 bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-4 min-h-[260px] flex flex-col"
-              >
-                <!-- header -->
-                <div class="flex items-center gap-2.5">
-                  <span
-                    class="h-9 w-9 rounded-full p-[1.5px] bg-gradient-to-tr from-accent via-[#ff8a5c] to-[#ffd0a8] shrink-0"
-                  >
-                    <img width="33" height="33"
-                      id="igAvatar"
-                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
-                      alt=""
-                      class="h-full w-full rounded-full object-cover bg-paper"
-                    />
-                  </span>
-                  <div class="leading-tight flex-1 min-w-0">
-                    <p id="igName" class="text-sm font-semibold truncate">
-                      Maharaja Sawai Man Singh Vidyalaya
-                    </p>
-                    <p class="text-[11px] text-ink-soft">Sponsored</p>
+
+              <!-- phone: Instagram -->
+              <div class="hx-phone">
+                <span class="hx-btn hx-btn-a"></span><span class="hx-btn hx-btn-b"></span><span class="hx-btn hx-btn-c"></span>
+                <div class="hx-screen">
+                  <div class="hx-status"><span class="hx-time">9:41</span><span class="hx-island"></span><span class="hx-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.4 5.8a8 8 0 0 1 11.2 0l-1.4 1.4a6 6 0 0 0-8.4 0ZM.9 4.3-.5 2.9a12 12 0 0 1 17 0l-1.4 1.4a10 10 0 0 0-14.2 0Z"/></svg><span class="hx-batt"><i></i></span></span></div>
+                  <div class="hx-igbar"><span class="hx-igword">Instagram</span><span class="hx-igicons"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.4-9.6-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.2 7.3C19.5 16.6 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.9"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span></div>
+                  <div class="hx-stories">
+                    <?php foreach ( array_slice( $bx_clients, 0, 5 ) as $bx_i => $bx_c ) : ?>
+                    <span class="hx-story<?php echo 0 === $bx_i ? ' is-on' : ''; ?>"><span class="hx-story-ring"><img src="<?php echo esc_url( $bx_c['logo'] ); ?>" width="34" height="34" alt="" loading="lazy" /></span><em><?php echo esc_html( strtok( $bx_c['name'], ' ' ) ); ?></em></span>
+                    <?php endforeach; ?>
                   </div>
-                  <iconify-icon
-                    icon="mdi:dots-horizontal"
-                    class="text-lg text-ink-soft shrink-0"
-                  ></iconify-icon>
-                </div>
-                <!-- post carousel -->
-                <div
-                  class="relative mt-3 rounded-xl overflow-hidden bg-surface flex-1 min-h-[150px]"
-                >
-                  <img width="262" height="154"
-                    id="igPostA"
-                    src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya.webp"
-                    alt=""
-                    class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
-                  />
-                  <img width="262" height="154"
-                    id="igPostB"
-                    src=""
-                    alt=""
-                    class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500"
-                  />
-                  <span
-                    id="igCount"
-                    class="absolute top-2 right-2 rounded-full bg-ink/70 text-paper text-[10px] font-medium px-2 py-0.5"
-                    >1/5</span
-                  >
-                </div>
-                <!-- carousel dots -->
-                <div
-                  id="igDots"
-                  class="flex justify-center items-center gap-1.5 mt-2.5"
-                ></div>
-                <!-- action row -->
-                <div class="flex items-center gap-3 mt-2 text-xl">
-                  <span class="heart text-accent inline-flex"
-                    ><iconify-icon icon="mdi:heart"></iconify-icon
-                  ></span>
-                  <iconify-icon icon="lucide:message-circle"></iconify-icon>
-                  <iconify-icon icon="lucide:send"></iconify-icon>
-                  <span class="ml-auto inline-flex"
-                    ><iconify-icon icon="lucide:bookmark"></iconify-icon
-                  ></span>
+                  <article class="hx-post">
+                    <header class="hx-post-head"><span class="hx-ring"><img id="hxIgAv" src="<?php echo esc_url( $bx_first['logo'] ); ?>" width="30" height="30" alt="" /></span><span class="hx-post-who"><b id="hxIgName"><?php echo esc_html( $bx_first['name'] ); ?></b><em>Sponsored</em></span><span class="hx-post-more">•••</span></header>
+                    <div class="hx-media">
+                      <div class="hx-track" id="hxTrack">
+                        <?php foreach ( $bx_clients as $bx_i => $bx_c ) : ?>
+                        <img src="<?php echo esc_url( $bx_c['post'] ); ?>" width="262" height="150" alt="" <?php echo $bx_i > 1 ? 'loading="lazy" ' : ''; ?>/>
+                        <?php endforeach; ?>
+                      </div>
+                      <span class="hx-count" id="hxCount">1/<?php echo count( $bx_clients ); ?></span>
+                      <span class="hx-burst" id="hxBurst"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.4-9.6-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.2 7.3C19.5 16.6 12 21 12 21Z"/></svg></span>
+                    </div>
+                    <div class="hx-learn"><span>Learn more</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+                    <div class="hx-acts">
+                      <button type="button" class="hx-like-btn" aria-label="Like this post"><svg class="hx-like" id="hxLike" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.4-9.6-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.2 7.3C19.5 16.6 12 21 12 21Z"/></svg></button>
+                      <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                      <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                      <span class="hx-dots-ig" id="hxIgDots"></span>
+                      <svg class="hx-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.6-6 4.6v-17Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                    </div>
+                    <p class="hx-cap"><b id="hxIgName2"><?php echo esc_html( $bx_first['name'] ); ?></b> <span id="hxIgCap"><?php echo esc_html( $bx_first['caption'] ); ?></span></p>
+                  </article>
+                  <div class="hx-next"><header class="hx-post-head"><span class="hx-ring"><img src="<?php echo esc_url( $bx_clients[1]['logo'] ); ?>" width="30" height="30" alt="" loading="lazy" /></span><span class="hx-post-who"><b><?php echo esc_html( $bx_clients[1]['name'] ); ?></b><em>Sponsored</em></span><span class="hx-post-more">•••</span></header><div class="hx-next-img"></div></div>
+                  <span class="hx-home-ind"></span>
                 </div>
               </div>
+
+              <!-- sticker -->
+              <div class="hx-sticker">
+                <svg viewBox="0 0 120 120"><defs><path id="hxCirc" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#hxCirc"><?php echo esc_html( strtoupper( $bx_stat_lbl ) ); ?> · JAIPUR · ONE TEAM ·</textPath></text></svg>
+                <b><?php echo esc_html( $bx_stat_num . $bx_stat_suf ); ?></b>
+              </div>
+
+              <!-- enquiry toast -->
+              <div class="hx-toast" id="hxToast">
+                <span class="hx-toast-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span class="hx-toast-txt"><b id="hxToastLead">New enquiry</b><em id="hxToastSrc">via Google Search · just now</em></span>
+              </div>
+              </div>
+              <script>/* Hero stage scale, set while the page parses so the first paint already has the right size, without forcing a layout. On phones, reading window.innerWidth here forces a full layout, so the guess uses values that are free to read: the window size on wide screens, and on phones the screen width, but only when a media query confirms it equals the viewport width. The ResizeObserver then sets the exact value from the real width right after layout, before paint. Resizes reuse that width and run at most once per frame. */(function(){var s=document.getElementById("hxStage");if(!s)return;var mm=window.matchMedia,lg=mm&&mm("(min-width:1024px)"),w=0,q=0,iw=0;function set(){var big=lg?lg.matches:window.innerWidth>=1024,k=Math.min(1,w/600,big?(window.innerHeight-100)/590:1);s.style.setProperty("--hx-s",Math.max(.48,k).toFixed(3));}if(lg&&lg.matches){iw=window.innerWidth;}else if(mm&&screen.width&&mm("(width:"+screen.width+"px)").matches){iw=screen.width;}if(iw){w=iw<640?iw-32:iw<1024?iw-48:(Math.min(iw,1280)-88)/2.02;set();}if(!("ResizeObserver" in window)){window.addEventListener("load",function(){w=s.clientWidth;set();});return;}new ResizeObserver(function(e){w=e[0].contentRect.width;set();}).observe(s);window.addEventListener("resize",function(){if(!q)q=requestAnimationFrame(function(){q=0;if(w)set();});});})();</script>
             </div>
           </div>
         </div>
       </section>
 
       <!-- ===================== CLIENT MARQUEE ===================== -->
-      <section class="py-6 border-y border-line bg-surface overflow-hidden">
-        <div class="marquee text-ink/30">
+      <section class="hx-marquee py-6 border-y border-line bg-surface overflow-hidden" aria-label="Clients we work with">
+        <div class="marquee">
           <div class="flex items-center gap-12 pr-12 font-display text-xl tt">
 <?php bx_home_marquee_row(); ?>
           </div>
@@ -275,135 +200,62 @@ get_header();
       </section>
 
       <!-- ===================== INDUSTRIES ===================== -->
-      <section id="industries" class="py-20 sm:py-28 bg-surface border-b border-line">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
-          >
-            <div class="max-w-2xl">
-              <p
-                class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-              >
-                <?php echo esc_html( bx_field( 'industries_eyebrow', false, 'Industries we empower' ) ); ?>
-              </p>
-              <h2
-                class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
-              >
-                <?php echo esc_html( bx_field( 'industries_heading', false, 'Growth strategy, tailored to your sector' ) ); ?>
-              </h2>
-            </div>
-            <?php
-            $bx_ind     = function_exists( 'get_field' ) ? get_field( 'industries_button' ) : false;
-            $bx_ind_url = ( is_array( $bx_ind ) && ! empty( $bx_ind['url'] ) ) ? $bx_ind['url'] : home_url( '/industries/' );
-            $bx_ind_txt = ( is_array( $bx_ind ) && ! empty( $bx_ind['title'] ) ) ? $bx_ind['title'] : 'View all industries';
-            ?>
+      <?php
+      $bx_ind     = function_exists( 'get_field' ) ? get_field( 'industries_button' ) : false;
+      $bx_ind_url = ( is_array( $bx_ind ) && ! empty( $bx_ind['url'] ) ) ? $bx_ind['url'] : home_url( '/industries/' );
+      $bx_ind_txt = ( is_array( $bx_ind ) && ! empty( $bx_ind['title'] ) ) ? $bx_ind['title'] : 'View all industries';
+      ?>
+      <section id="industries" class="hx-industries py-20 sm:py-28 bg-surface border-b border-line">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-14">
+          <header class="hx-sticky lg:col-span-4">
+            <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">
+              <?php echo esc_html( bx_home_text( 'industries_eyebrow' ) ); ?>
+            </p>
+            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">
+              <?php echo bx_home_heading( bx_home_text( 'industries_heading' ) ); ?>
+            </h2>
+            <p class="reveal text-ink-soft mt-5 leading-relaxed max-w-sm" data-delay="1">
+              <?php echo esc_html( bx_home_text( 'industries_intro' ) ); ?>
+            </p>
+            <svg class="hx-scribble reveal" data-delay="2" viewBox="0 0 220 60" fill="none" aria-hidden="true"><path class="draw" pathLength="1" d="M6 40c26-22 58-30 92-20 18 5 30 16 50 16 22 0 36-14 54-24" stroke="#fa5539" stroke-width="2.2" stroke-linecap="round"/><path class="draw" pathLength="1" d="M198 4l14 9-15 8" stroke="#fa5539" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <a
               href="<?php echo esc_url( $bx_ind_url ); ?>"
-              class="reveal group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium shrink-0"
-              data-delay="1"
+              class="reveal group btn-glow mt-7 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"
+              data-delay="2"
             >
               <span class="relative z-10 sheen-text"><?php echo esc_html( $bx_ind_txt ); ?></span>
-              <iconify-icon
-                icon="lucide:arrow-right"
-                class="relative z-10"
-              ></iconify-icon>
+              <iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon>
             </a>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Schools — graduation cap toss + sparkles -->
-            <a href="/industries/schools/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" aria-label="School marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#26473a] ring-[5px] ring-inset ring-[#6e4a29]">
-                <span class="absolute inset-0 opacity-[0.05]" style="background:radial-gradient(circle at 72% 28%, #fff, transparent 55%)" aria-hidden="true"></span>
-                <span class="absolute top-4 left-5 font-display tt text-[40px] leading-none text-white/90" aria-hidden="true">A+</span>
-                <iconify-icon icon="lucide:graduation-cap" class="ind-bob absolute top-4 right-5 text-4xl text-white/85" aria-hidden="true"></iconify-icon>
-                <div class="absolute left-5 right-5 top-1/2 -translate-y-1/2" aria-hidden="true">
-                  <p class="text-white/85 text-sm">Admissions <span class="text-accent font-semibold">↑ 96%</span></p>
-                  <svg class="w-28 h-3 mt-1" viewBox="0 0 120 12" fill="none" aria-hidden="true"><path class="chalk-draw" pathLength="1" d="M2,7 C30,2 60,11 92,5 C104,3 114,7 118,5" stroke="#ffffff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/></svg>
-                </div>
-                <div class="absolute bottom-0 inset-x-0 h-3.5 bg-[#6e4a29]" aria-hidden="true"></div>
-                <span class="ind-pop absolute bottom-1 left-6 h-1.5 w-6 rounded-full bg-white/85" aria-hidden="true"></span>
-                <span class="ind-pop p2 absolute bottom-1 left-14 h-1.5 w-4 rounded-full bg-accent/80" aria-hidden="true"></span>
-                <span class="ind-pop p3 absolute bottom-1 right-6 h-2.5 w-7 rounded-[3px] bg-[#caa06a]" aria-hidden="true"></span>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Schools</h3><p class="text-xs text-ink-soft truncate">Admission enquiries &amp; seats</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- Hospitals — beating heart + EKG trace -->
-            <a href="/industries/hospitals/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="1" aria-label="Hospital marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-[#0b1521]">
-                <span class="absolute inset-0" style="background-image:linear-gradient(rgba(250,85,57,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(250,85,57,.1) 1px,transparent 1px);background-size:18px 18px" aria-hidden="true"></span>
-                <div class="absolute top-3 left-4 flex items-center gap-1.5" aria-hidden="true"><iconify-icon icon="lucide:heart" class="ind-heart text-accent text-base"></iconify-icon><span class="font-display tt text-sm text-paper">72 <span class="text-[10px] text-paper/50">BPM</span></span></div>
-                <span class="mon-blip absolute top-4 right-4 h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
-                <svg class="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-16" viewBox="0 0 200 60" preserveAspectRatio="none" fill="none" aria-hidden="true"><polyline class="ind-ekg" points="0,30 50,30 60,30 68,9 78,52 86,30 130,30 140,30 148,11 158,50 166,30 200,30" stroke="#fa5539" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <div class="absolute bottom-3 inset-x-4 flex items-center justify-between text-[10px] text-paper/55" aria-hidden="true"><span class="inline-flex items-center gap-1"><span class="mon-blip block h-1.5 w-1.5 rounded-full bg-accent"></span> SpO₂ 98%</span><span class="inline-flex items-center gap-1"><span class="mon-blip b2 block h-1.5 w-1.5 rounded-full bg-accent"></span> BP 120/80</span></div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Hospitals</h3><p class="text-xs text-ink-soft truncate">Patients &amp; appointments</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- Real Estate — skyline + pulsing pin -->
-            <a href="/industries/real-estate/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="2" aria-label="Real estate marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-gradient-to-b from-[#243a55] via-[#162739] to-[#0b1521]">
-                <span class="ind-glow absolute top-4 right-5 h-9 w-9 rounded-full bg-[#ffe4bd]" aria-hidden="true"></span>
-                <div class="absolute left-1/2 -translate-x-1/2 top-[7%] z-10" aria-hidden="true"><span class="ind-bob grid place-items-center h-7 w-7 rounded-full bg-accent text-paper text-sm shadow-[0_6px_14px_-4px_rgba(250,85,57,.6)] ring-2 ring-[#0b1521]"><iconify-icon icon="lucide:map-pin"></iconify-icon></span></div>
-                <div class="absolute inset-x-0 bottom-0 h-full flex items-end justify-center gap-1.5 px-3" aria-hidden="true">
-                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:40%"></div>
-                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:60%"></div>
-                  <div class="skb w-10 rounded-t bg-accent win-lit" style="height:82%"></div>
-                  <div class="skb w-9 rounded-t bg-[#234567] win-dim" style="height:54%"></div>
-                  <div class="skb w-7 rounded-t bg-[#1c3a59] win-dim" style="height:44%"></div>
-                </div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">Real Estate</h3><p class="text-xs text-ink-soft truncate">Leads, site visits &amp; bookings</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
-            <!-- D2C eCommerce — shopping bag + cart badge + sale tag -->
-            <a href="/industries/d2c-ecommerce/" class="reveal group rounded-2xl bg-paper border border-line p-5 hover:border-accent hover:-translate-y-1 transition-all duration-300" data-delay="3" aria-label="D2C eCommerce marketing">
-              <div class="relative aspect-[5/4] rounded-xl overflow-hidden bg-paper border border-line flex flex-col">
-                <div class="relative flex-1 min-h-0 bg-gradient-to-br from-accent/25 via-[#ff8a5c]/15 to-surface-2 grid place-items-center overflow-hidden">
-                  <span class="absolute -top-6 -left-6 h-20 w-20 rounded-full bg-white/30 blur-md" aria-hidden="true"></span>
-                  <iconify-icon icon="lucide:shirt" class="ind-bob relative text-[72px] text-accent/80" aria-hidden="true"></iconify-icon>
-                  <span class="ind-tag absolute top-2.5 left-2.5 rounded-md bg-accent text-paper text-[10px] font-bold px-2 py-0.5 shadow" aria-hidden="true">−40%</span>
-                  <span class="absolute top-2.5 right-2.5 rounded-full bg-ink text-paper text-[9px] font-semibold px-2 py-0.5" aria-hidden="true">Bestseller</span>
-                </div>
-                <div class="p-3" aria-hidden="true">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0"><p class="text-[10px] text-accent leading-none">★★★★★ <span class="text-ink-soft">4.8</span></p><p class="font-display tt text-sm mt-1 truncate">Folkstreet Tee</p></div>
-                    <div class="text-right shrink-0"><p class="font-display tt text-accent text-base leading-none">₹899</p><p class="text-[9px] text-ink-soft line-through">₹1,499</p></div>
-                  </div>
-                  <div class="mt-2.5 flex items-center gap-2">
-                    <span class="flex-1 rounded-full bg-ink text-paper text-center text-[11px] font-medium py-2 inline-flex items-center justify-center gap-1.5"><iconify-icon icon="lucide:shopping-cart" class="text-xs"></iconify-icon> Add to cart</span>
-                    <span class="relative grid place-items-center h-8 w-8 rounded-full bg-accent text-paper shadow shrink-0"><iconify-icon icon="lucide:shopping-bag" class="text-sm"></iconify-icon><span class="ind-badge absolute -top-1 -right-1 grid place-items-center h-4 min-w-4 px-1 rounded-full bg-ink text-paper text-[9px] font-bold">3</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-4 flex items-center justify-between gap-2">
-                <div class="min-w-0"><h3 class="font-display text-lg tt group-hover:text-accent transition">D2C eCommerce</h3><p class="text-xs text-ink-soft truncate">Orders, ROAS &amp; repeat</p></div>
-                <span class="grid place-items-center h-8 w-8 rounded-full border border-line text-ink-soft shrink-0 group-hover:bg-accent group-hover:text-paper group-hover:border-accent transition" aria-hidden="true"><iconify-icon icon="lucide:arrow-up-right"></iconify-icon></span>
-              </div>
-            </a>
+          </header>
+          <div class="hx-ind-list lg:col-span-8">
+            <?php bx_home_render_industries(); ?>
           </div>
         </div>
       </section>
 
       <!-- ===================== SERVICES — VISUAL SHOWCASES ===================== -->
       <section id="services" class="pt-20 sm:pt-28">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 mb-14">
-          <p
-            class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-          >
-            <?php echo esc_html( bx_field( 'services_eyebrow', false, 'What we do — and how it looks' ) ); ?>
+        <div class="hx-svc-head relative mx-auto max-w-7xl px-4 sm:px-6 mb-14">
+        <div class="hx-orbit" aria-hidden="true">
+          <span class="hx-ob l1"><iconify-icon icon="logos:google-ads"></iconify-icon><span><b>Google Ads</b><em>Search &amp; Maps</em></span></span>
+          <span class="hx-ob l2"><iconify-icon icon="logos:meta-icon"></iconify-icon><span><b>Meta Ads</b><em>Lead forms</em></span></span>
+          <span class="hx-ob l3"><iconify-icon icon="skill-icons:instagram"></iconify-icon><span><b>Instagram</b><em>Reels &amp; posts</em></span></span>
+          <span class="hx-ob r1"><iconify-icon icon="logos:google-icon"></iconify-icon><span><b>SEO + AEO</b><em>Google &amp; AI search</em></span></span>
+          <span class="hx-ob r2"><iconify-icon icon="logos:whatsapp-icon"></iconify-icon><span><b>WhatsApp</b><em>Follow-ups</em></span></span>
+          <span class="hx-ob r3"><iconify-icon icon="logos:google-analytics"></iconify-icon><span><b>GA4</b><em>Every lead tracked</em></span></span>
+          <svg class="hx-orbit-lines" viewBox="0 0 1200 300" preserveAspectRatio="none" fill="none"><path d="M200 40C330 60 360 120 420 150M150 150H400M210 260C330 240 360 190 420 160M1000 40C870 60 840 120 780 150M1050 150H800M990 260C870 240 840 190 780 160" stroke="#fa5539" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="4 6"/></svg>
+        </div>
+        <div class="hx-center-head relative mx-auto max-w-3xl text-center">
+          <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">
+            <?php echo esc_html( bx_home_text( 'services_eyebrow' ) ); ?>
           </p>
-          <h2
-            class="reveal font-display text-3xl sm:text-5xl tt max-w-2xl leading-tight"
-          >
-            <?php echo esc_html( bx_field( 'services_heading', false, "Every service, shown the way we'd build it for you" ) ); ?>
+          <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">
+            <?php echo bx_home_heading( bx_home_text( 'services_heading' ) ); ?>
           </h2>
+          <p class="reveal text-ink-soft leading-relaxed mt-5 mx-auto max-w-2xl" data-delay="1">
+            <?php echo esc_html( bx_home_text( 'services_intro' ) ); ?>
+          </p>
+        </div>
         </div>
 
         <!-- 01 DIGITAL MARKETING -->
@@ -418,28 +270,19 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc1_title', false, 'Full-funnel growth you can actually measure' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc1_title' ) ); ?></h3>
               <p class="text-ink-soft mt-4 max-w-md">
-                SEO, content and social working together — with dashboards that
-                show exactly how traffic turns into customers.
+                <?php echo esc_html( bx_home_text( 'svc1_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Content Marketing</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Email</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Analytics</span
-                >
+                <?php bx_home_service_tags( 'svc1_tags' ); ?>
               </div>
               <a
                 href="/services/digital-marketing/"
                 class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text"
-                  >Explore Digital Marketing</span
+                  ><?php echo esc_html( bx_home_text( 'svc1_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -447,50 +290,60 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: analytics line chart -->
+            <!-- mock: GA4 reports snapshot -->
             <div class="reveal" data-delay="1">
-              <div class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-6 sm:p-8">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-xs tracking-[.2em] uppercase text-ink-soft"
-                    >Traffic</span
-                  ><span
-                    class="inline-flex items-center gap-1 text-sm font-semibold text-accent"
-                    >+<span class="count" data-to="128">128</span>%
-                    <iconify-icon
-                      icon="lucide:trending-up"
-                      class="text-sm"
-                    ></iconify-icon
-                  ></span>
+              <div class="hx-mock hx-ga hx-play" id="hxGa" data-fitw="560">
+                <div class="hx-ga-top">
+                  <svg class="hx-ga-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="15" y="2" width="6" height="20" rx="3" fill="#f9ab00"/><rect x="8.5" y="9" width="6" height="13" rx="3" fill="#e37400"/><circle cx="5" cy="19" r="3" fill="#e37400"/></svg>
+                  <span class="hx-ga-brand">Analytics</span>
+                  <span class="hx-ga-prop">All accounts › <b>yourbusiness.in</b><iconify-icon icon="lucide:chevron-down"></iconify-icon></span>
+                  <span class="hx-ga-search"><iconify-icon icon="lucide:search"></iconify-icon> Try searching “users by city”</span>
+                  <span class="hx-ga-av">Y</span>
                 </div>
-                <p class="font-display text-4xl tt">
-                  <span class="count" data-to="48">48</span>.2k
-                  <span class="text-base text-ink-soft font-normal"
-                    >visits / mo</span
-                  >
-                </p>
-                <svg viewBox="0 0 320 130" class="w-full mt-4" fill="none">
-                  <polyline
-                    class="area"
-                    points="0,120 0,90 50,96 100,70 150,78 200,46 260,40 320,16 320,120"
-                    fill="#fa5539"
-                    fill-opacity="0.08"
-                  />
-                  <polyline
-                    class="draw"
-                    points="0,90 50,96 100,70 150,78 200,46 260,40 320,16"
-                    pathLength="1"
-                    stroke="#fa5539"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <circle cx="320" cy="16" r="4" fill="#fa5539" />
-                </svg>
-                <div
-                  class="flex justify-between text-[11px] text-ink-soft mt-1"
-                >
-                  <span>Jan</span><span>Mar</span><span>May</span
-                  ><span>Jul</span>
+                <div class="hx-ga-body">
+                  <nav class="hx-ga-rail" aria-hidden="true"><iconify-icon icon="lucide:house"></iconify-icon><iconify-icon icon="lucide:chart-column" class="on"></iconify-icon><iconify-icon icon="lucide:compass"></iconify-icon><iconify-icon icon="lucide:target"></iconify-icon><iconify-icon icon="lucide:settings" class="hx-ga-set"></iconify-icon></nav>
+                  <div class="hx-ga-main">
+                    <div class="hx-ga-h"><b>Reports snapshot</b><span class="hx-ga-date"><iconify-icon icon="lucide:calendar"></iconify-icon> Last 28 days <iconify-icon icon="lucide:chevron-down"></iconify-icon></span></div>
+                    <div class="hx-ga-card">
+                      <div class="hx-ga-kpis">
+                        <div class="on"><em>Users</em><b><span class="count" data-to="48">48</span>.2K</b><i class="up">▲ <span class="count" data-to="128">128</span>.0%</i></div>
+                        <div><em>New users</em><b>39.6K</b><i class="up">▲ 112.4%</i></div>
+                        <div><em>Engagement rate</em><b>64.8%</b><i class="up">▲ 9.2%</i></div>
+                        <div><em>Key events</em><b><span class="count" data-to="1240">1,240</span></b><i class="up">▲ 86.1%</i></div>
+                      </div>
+                      <div class="hx-ga-chart">
+                        <span class="hx-ga-y" style="top:6%">60K</span><span class="hx-ga-y" style="top:36%">40K</span><span class="hx-ga-y" style="top:66%">20K</span><span class="hx-ga-y" style="top:94%">0</span>
+                        <svg viewBox="0 0 400 140" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                          <defs><linearGradient id="hxGaA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a73e8" stop-opacity=".22"/><stop offset="1" stop-color="#1a73e8" stop-opacity="0"/></linearGradient></defs>
+                          <path d="M0 8H400M0 50H400M0 92H400M0 132H400" stroke="#e8eaed"/>
+                          <polyline class="area" points="0,140 0,104 57,98 114,96 171,82 229,74 286,56 343,44 400,24 400,140" fill="url(#hxGaA)"/>
+                          <polyline points="0,118 57,116 114,112 171,110 229,104 286,100 343,96 400,92" stroke="#80868b" stroke-width="1.6" stroke-dasharray="4 4"/>
+                          <polyline class="draw" points="0,104 57,98 114,96 171,82 229,74 286,56 343,44 400,24" pathLength="1" stroke="#1a73e8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+                        </svg>
+                        <span class="hx-ga-vline" id="hxGaV"></span>
+                        <span class="hx-ga-pt" id="hxGaPt"></span>
+                        <span class="hx-ga-tip" id="hxGaTip"><em id="hxGaTipD">Jun 28</em><b><i></i>Users <span id="hxGaTipV">48,214</span></b><b class="prev"><i></i>Prev. period <span id="hxGaTipP">21,140</span></b></span>
+                      </div>
+                      <div class="hx-ga-x"><span>Jun 1</span><span>Jun 8</span><span>Jun 15</span><span>Jun 22</span><span>Jun 28</span></div>
+                    </div>
+                    <div class="hx-ga-row">
+                      <div class="hx-ga-sm">
+                        <p class="hx-ga-sml">Users in last 30 minutes</p>
+                        <b class="hx-ga-rtn" id="hxGaRt">37</b>
+                        <div class="hx-ga-rtbars" id="hxGaBars"></div>
+                        <p class="hx-ga-sml2">Top cities · <span>Jaipur</span> <span>Alwar</span> <span>Delhi</span></p>
+                      </div>
+                      <div class="hx-ga-sm">
+                        <p class="hx-ga-sml">Sessions by channel</p>
+                        <ul class="hx-ga-ch">
+                          <li><span>Organic Search</span><i style="--w:52%"></i><b>52%</b></li>
+                          <li><span>Paid Search</span><i style="--w:21%"></i><b>21%</b></li>
+                          <li><span>Organic Social</span><i style="--w:14%"></i><b>14%</b></li>
+                          <li><span>Direct</span><i style="--w:9%"></i><b>9%</b></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -509,12 +362,9 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc2_title', false, 'Rank on Google — and get cited by AI' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc2_title' ) ); ?></h3>
               <p class="text-ink-soft mt-4 max-w-md">
-                On-page, technical and local SEO that climbs you to page one —
-                plus <strong class="text-ink">AEO &amp; GEO</strong>, so answer
-                engines and AI search like ChatGPT, Perplexity and Google AI
-                Overviews recommend your brand by name.
+                <?php echo esc_html( bx_home_text( 'svc2_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
                 <span
@@ -547,7 +397,7 @@ get_header();
                 class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text"
-                  >Explore SEO Services</span
+                  ><?php echo esc_html( bx_home_text( 'svc2_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -555,136 +405,49 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: SERP + ranking climb -->
+            <!-- mock: Google results page + Search Console -->
             <div class="reveal lg:order-1" data-delay="1">
-              <div class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-6 sm:p-8">
-                <div
-                  class="flex items-center gap-2 rounded-full border border-line px-4 py-2.5 text-sm text-ink-soft h-11"
-                >
-                  <iconify-icon
-                    icon="lucide:search"
-                    class="text-base"
-                  ></iconify-icon>
-                  <span id="seoType"></span><span class="caret"></span>
-                </div>
-                <!-- AI Overview strip (AEO/GEO) -->
-                <div
-                  class="mt-4 rounded-2xl border border-accent/30 bg-accent/5 p-4"
-                >
-                  <div
-                    class="flex items-center gap-2 text-xs font-semibold text-accent"
-                  >
-                    <iconify-icon icon="lucide:sparkles"></iconify-icon> AI
-                    Overview
-                    <span
-                      class="ml-auto inline-flex items-center gap-1 rounded-full bg-accent text-paper font-medium px-2 py-0.5 text-[10px]"
-                      >Your brand · cited
-                      <iconify-icon icon="lucide:check"></iconify-icon
-                    ></span>
+              <div class="hx-mock hx-mbrowser hx-seo" data-fitw="560">
+                <div class="hx-mchrome"><span class="hx-dots"><i></i><i></i><i></i></span><span class="hx-murl"><iconify-icon icon="lucide:lock"></iconify-icon> google.com/search</span></div>
+                <div class="hx-mbody">
+                  <div class="hx-seo-top">
+                    <span class="hx-gword"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>
+                    <div class="hx-gsearch hx-gsearch-lg">
+                      <span id="seoType"></span><span class="caret"></span>
+                      <svg class="hx-gmic" viewBox="0 0 24 24"><path fill="#4285f4" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z"/><path fill="#34a853" d="M17 12a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+                      <iconify-icon icon="lucide:search" class="hx-gsrch"></iconify-icon>
+                    </div>
                   </div>
-                  <div class="mt-2.5 space-y-1.5" aria-hidden="true">
-                    <span class="block h-2 w-full rounded bg-ink/10"></span>
-                    <span class="block h-2 w-4/5 rounded bg-ink/10"></span>
-                    <span
-                      class="inline-flex items-center gap-1 mt-1 rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] text-ink-soft not-italic"
-                      ><iconify-icon
-                        icon="lucide:link"
-                        class="text-accent text-[10px]"
-                      ></iconify-icon>
-                      sourced from your site</span
-                    >
+                  <div class="hx-gtabs hx-gtabs-static"><span class="on">All</span><span>Images</span><span>Maps</span><span>News</span><span>Videos</span><span>More</span></div>
+                  <div class="hx-aio2">
+                    <p class="hx-ov-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Z" fill="#a142f4"/></svg>AI Overview <span class="hx-aio-cited">Your site · cited <iconify-icon icon="lucide:check"></iconify-icon></span></p>
+                    <span class="hx-ov-l"></span><span class="hx-ov-l w80"></span><span class="hx-ov-l w55"></span>
+                    <div class="hx-aio2-src"><span class="me"><iconify-icon icon="lucide:link"></iconify-icon> From your website</span><span class="sk"></span><span class="sk"></span></div>
                   </div>
-                </div>
-                <div
-                  id="serpCard"
-                  class="mt-3 rounded-2xl border border-line bg-paper p-4 transition-opacity duration-500"
-                >
-                  <div class="flex items-center gap-2 text-xs text-ink-soft">
-                    <span
-                      class="h-5 w-5 rounded overflow-hidden grid place-items-center bg-surface shrink-0"
-                      ><img width="20" height="20"
-                        id="serpFav"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp"
-                        alt=""
-                        class="h-full w-full object-contain"
-                    /></span>
-                    <span id="serpDomain">www.msmsvidyalaya.in</span>
+                  <div id="serpCard" class="hx-gres2 transition-opacity duration-500">
+                    <div class="hx-gres-site">
+                      <span class="hx-gres-fav"><img width="20" height="20" id="serpFav" src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/maharaja-sawai-man-singh-vidyalaya-logo.webp" alt="" /></span>
+                      <span id="serpDomain">www.msmsvidyalaya.in</span>
+                      <span id="serpRank" class="hx-gres-rank">Rank #1 <iconify-icon icon="lucide:check"></iconify-icon></span>
+                    </div>
+                    <p id="serpTitle" class="hx-gres-title">Maharaja Sawai Man Singh Vidyalaya — Jaipur</p>
+                    <p id="serpSnippet" class="hx-gres-snip">CBSE co-educational school in Jaipur fostering academic excellence and holistic growth.</p>
+                    <div class="hx-sitelinks"><span>Contact us</span><span>About</span><span>Services</span><span>Gallery</span></div>
                   </div>
-                  <p id="serpTitle" class="font-display text-lg tt mt-1.5">
-                    Maharaja Sawai Man Singh Vidyalaya — Jaipur
-                  </p>
-                  <p id="serpSnippet" class="text-sm text-ink-soft mt-1">
-                    CBSE co-educational school in Jaipur fostering academic
-                    excellence and holistic growth.
-                  </p>
-                  <div
-                    id="serpRank"
-                    class="inline-flex items-center gap-1 mt-3 rounded-full bg-accent/10 text-accent text-xs font-semibold px-2.5 py-1"
-                  >
-                    Rank #1 <iconify-icon icon="lucide:check"></iconify-icon>
+                  <div class="hx-paa"><p>People also ask</p><span><i></i><iconify-icon icon="lucide:chevron-down"></iconify-icon></span><span><i class="w70"></i><iconify-icon icon="lucide:chevron-down"></iconify-icon></span></div>
+                  <div class="hx-gsc">
+                    <div class="hx-gsc-h"><span><iconify-icon icon="logos:google-search-console"></iconify-icon> Search Console · Total clicks</span><em>Last 7 months</em></div>
+                    <div class="hx-rankchart">
+                      <div class="bar dark" style="height: 24%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar dark" style="height: 36%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar dark" style="height: 30%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar dark" style="height: 48%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar dark" style="height: 58%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar" style="height: 76%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                      <div class="bar" style="height: 94%; width: 11%; transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);"></div>
+                    </div>
                   </div>
                 </div>
-                <div class="flex items-end justify-between gap-2 h-24 mt-5">
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 24%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 36%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 30%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 48%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar dark"
-                    style="
-                      height: 58%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar"
-                    style="
-                      height: 76%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                  <div
-                    class="bar"
-                    style="
-                      height: 94%;
-                      width: 11%;
-                      transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
-                    "
-                  ></div>
-                </div>
-                <p class="text-[11px] text-ink-soft mt-2">
-                  Organic rankings · last 7 months
-                </p>
               </div>
             </div>
           </div>
@@ -702,28 +465,19 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc3_title', false, 'Feeds that turn followers into customers' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc3_title' ) ); ?></h3>
               <p class="text-ink-soft mt-4 max-w-md">
-                Platform-native content for Instagram, Facebook, LinkedIn and
-                YouTube — built to stop the scroll and drive action.
+                <?php echo esc_html( bx_home_text( 'svc3_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Content & Design</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Paid Social</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Community</span
-                >
+                <?php bx_home_service_tags( 'svc3_tags' ); ?>
               </div>
               <a
                 href="/services/social-media-marketing/"
                 class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text"
-                  >Explore Social Media</span
+                  ><?php echo esc_html( bx_home_text( 'svc3_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -731,84 +485,65 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: phone feed -->
+            <!-- mock: phone that flips between Instagram and Facebook -->
+            <?php
+            $bx_s3     = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/';
+            $bx_heart  = '<path d="M12 21s-7.5-4.4-9.6-9.2C.8 8.3 2.9 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.5.8-1.3 2.3-2.5 4.4-2.5 3.7 0 5.8 3.8 4.2 7.3C19.5 16.6 12 21 12 21Z"/>';
+            $bx_status = '<div class="hx-status"><span class="hx-time">9:41</span><span class="hx-island"></span><span class="hx-sys"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="hx-batt"><i></i></span></span></div>';
+            $bx_slides = '';
+            for ( $bx_n = 1; $bx_n <= 5; $bx_n++ ) {
+                $bx_slides .= '<img src="' . esc_url( $bx_s3 . 'mlzs-' . $bx_n . '.webp' ) . '" width="272" height="272" alt="MLZS Alwar social post ' . $bx_n . '" loading="lazy" />';
+            }
+            ?>
             <div class="reveal flex justify-center" data-delay="1">
-              <div
-                id="igCardSocial"
-                class="phone-frame rounded-[3rem] p-4 w-[306px]"
-              >
-                <div class="flex justify-center">
-                  <span class="h-1.5 w-16 rounded-full bg-ink/10"></span>
-                </div>
-                <div class="mt-4">
-                  <div class="flex items-center gap-2.5">
-                    <span
-                      class="h-9 w-9 rounded-full p-[1.5px] bg-gradient-to-tr from-accent via-[#ff8a5c] to-[#ffd0a8] shrink-0"
-                    >
-                      <img width="33" height="33"
-                        id="igAvatarSocial"
-                        src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/mlzs-favicon.webp"
-                        alt="MLZS Alwar"
-                        class="h-full w-full rounded-full object-cover bg-paper"
-                      />
-                    </span>
-                    <div class="leading-tight flex-1 min-w-0">
-                      <p
-                        id="igNameSocial"
-                        class="text-sm font-semibold truncate"
-                      >
-                        MLZS Alwar
-                      </p>
-                      <p class="text-[11px] text-ink-soft">Sponsored</p>
+              <div class="hx-flip hx-play" id="hxFlip">
+                <div class="hx-flip-lift">
+                <div class="hx-flip-inner">
+                  <span class="hx-edge r" aria-hidden="true"></span><span class="hx-edge l" aria-hidden="true"></span>
+                  <!-- Instagram -->
+                  <div class="hx-face hx-face-ig hx-mock hx-iphone">
+                    <span class="hx-btn hx-btn-a"></span><span class="hx-btn hx-btn-b"></span><span class="hx-btn hx-btn-c"></span>
+                    <div class="hx-screen">
+                      <?php echo $bx_status; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup. ?>
+                      <div class="hx-igbar"><span class="hx-igword">Instagram</span><span class="hx-igicons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><?php echo $bx_heart; // phpcs:ignore ?></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></span></div>
+                      <header class="hx-post-head"><span class="hx-ring"><img width="30" height="30" src="<?php echo esc_url( $bx_s3 . 'mlzs-favicon.webp' ); ?>" alt="" loading="lazy" /></span><span class="hx-post-who"><b>MLZS Alwar</b><em>Sponsored</em></span><span class="hx-follow">Follow</span></header>
+                      <div class="hx-media hx-sqm"><div class="hx-track"><?php echo $bx_slides; // phpcs:ignore ?></div><span class="hx-count">1/5</span><span class="hx-burst"><svg viewBox="0 0 24 24"><?php echo $bx_heart; // phpcs:ignore ?></svg></span></div>
+                      <div class="hx-learn"><span>Learn more</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+                      <div class="hx-acts">
+                        <button type="button" class="hx-like-btn" aria-label="Like this post"><svg class="hx-like" viewBox="0 0 24 24"><?php echo $bx_heart; // phpcs:ignore ?></svg></button>
+                        <svg viewBox="0 0 24 24"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.3 7.4L3.5 20.5l1.6-4.5A8.4 8.4 0 1 1 20.5 11.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                        <span class="hx-dots-ig"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+                        <svg class="hx-save" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4.6-6 4.6v-17Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                      </div>
+                      <p class="hx-cap"><b>MLZS Alwar</b> Swipe-worthy visuals with crisp school storytelling.</p>
+                      <p class="hx-cap hx-cap-muted">View all comments</p>
+                      <span class="hx-home-ind"></span>
                     </div>
-                    <span
-                      class="rounded-full bg-accent text-paper text-[11px] font-medium px-3 py-1"
-                      >Follow</span
-                    >
                   </div>
-                  <div
-                    class="relative mt-3 rounded-xl overflow-hidden bg-surface aspect-square"
-                  >
-                    <img width="272" height="272"
-                      id="igPostASocial"
-                      src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/mlzs-1.webp"
-                      alt="MLZS Alwar social feed"
-                      class="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-500"
-                    />
-                    <img width="272" height="272"
-                      id="igPostBSocial"
-                      src=""
-                      alt="MLZS Alwar social feed"
-                      class="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-opacity duration-500"
-                    />
-                    <span
-                      id="igCountSocial"
-                      class="absolute top-2 right-2 rounded-full bg-ink/70 text-paper text-[10px] font-medium px-2 py-0.5"
-                      >1/5</span
-                    >
+                  <!-- Facebook -->
+                  <div class="hx-face hx-face-fb hx-mock hx-iphone">
+                    <span class="hx-btn hx-btn-a"></span><span class="hx-btn hx-btn-b"></span><span class="hx-btn hx-btn-c"></span>
+                    <div class="hx-screen">
+                      <?php echo $bx_status; // phpcs:ignore ?>
+                      <div class="hx-fbbar"><span class="hx-fbword">facebook</span><span class="hx-fbicons"><iconify-icon icon="lucide:plus"></iconify-icon><iconify-icon icon="lucide:search"></iconify-icon><iconify-icon icon="mdi:facebook-messenger"></iconify-icon></span></div>
+                      <div class="hx-fbtabs"><iconify-icon icon="mdi:home" class="on"></iconify-icon><iconify-icon icon="mdi:play-box-outline"></iconify-icon><iconify-icon icon="mdi:storefront-outline"></iconify-icon><iconify-icon icon="mdi:bell-outline"></iconify-icon><iconify-icon icon="mdi:menu"></iconify-icon></div>
+                      <div class="hx-fbmind"><span class="hx-fbav">Y</span><span class="hx-fbin">What's on your mind?</span><iconify-icon icon="mdi:image-multiple" class="hx-fbimg"></iconify-icon></div>
+                      <article class="hx-fbpost">
+                        <header><img width="34" height="34" src="<?php echo esc_url( $bx_s3 . 'mlzs-favicon.webp' ); ?>" alt="" loading="lazy" /><span><b>MLZS Alwar</b><em>Sponsored · <iconify-icon icon="mdi:earth"></iconify-icon></em></span><span class="hx-post-more">•••</span></header>
+                        <p class="hx-fbtxt">Campus moments and achievements.</p>
+                        <div class="hx-media hx-sqm hx-fbm"><div class="hx-track"><?php echo $bx_slides; // phpcs:ignore ?></div><span class="hx-burst hx-burst-fb"><svg viewBox="0 0 24 24"><path d="M2 21h4V9H2v12Zm20-11a2 2 0 0 0-2-2h-6.3l1-4.6v-.3c0-.4-.2-.8-.4-1.1L13.2 1 6.6 7.6C6.2 7.9 6 8.4 6 9v10a2 2 0 0 0 2 2h9c.8 0 1.5-.5 1.8-1.2l3-7.1c.1-.2.2-.5.2-.7v-2Z"/></svg></span></div>
+                        <div class="hx-fbcta"><span><em>MLZSALWAR.AC.IN</em><b>Visit the school website</b></span><span class="hx-fbbtn">Learn more</span></div>
+                        <div class="hx-fbreact"><span class="r1"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0866ff"/><path d="M4 12h1.6V7.2H4V12Zm8-4.4a.8.8 0 0 0-.8-.8H8.7l.4-1.8v-.1c0-.2-.1-.3-.2-.4L8.5 4 6 6.6c-.1.1-.2.3-.2.5V11c0 .4.4.8.8.8h3.6c.3 0 .6-.2.7-.5l1.2-2.8V7.6Z" fill="#fff"/></svg></span><span class="r2"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#f33e58"/><path d="M8 12s-3.4-2-4.3-4.2C3.2 6.3 4.1 4.6 5.7 4.6c.9 0 1.6.5 2 1.1.4-.6 1.1-1.1 2-1.1 1.6 0 2.5 1.7 1.9 3.2C11.4 10 8 12 8 12Z" fill="#fff"/></svg></span><em class="hx-fbyou">You and others</em></div>
+                        <div class="hx-fbacts"><button type="button" class="hx-fblike" aria-label="Like this post"><iconify-icon icon="mdi:thumb-up-outline" class="o"></iconify-icon><iconify-icon icon="mdi:thumb-up" class="f"></iconify-icon> Like</button><span><iconify-icon icon="mdi:comment-outline"></iconify-icon> Comment</span><span><iconify-icon icon="mdi:share-outline"></iconify-icon> Share</span></div>
+                      </article>
+                      <span class="hx-home-ind"></span>
+                    </div>
                   </div>
-                  <div
-                    id="igDotsSocial"
-                    class="flex justify-center items-center gap-1.5 mt-2.5"
-                  ></div>
-                  <div class="flex items-center gap-3 mt-2 text-xl">
-                    <span class="heart text-accent inline-flex"
-                      ><iconify-icon icon="mdi:heart"></iconify-icon
-                    ></span>
-                    <iconify-icon icon="lucide:message-circle"></iconify-icon>
-                    <iconify-icon icon="lucide:send"></iconify-icon>
-                    <span class="ml-auto inline-flex"
-                      ><iconify-icon icon="lucide:bookmark"></iconify-icon
-                    ></span>
-                  </div>
-                  <p class="text-sm font-semibold mt-3">
-                    <span id="igLikesSocial">12,480</span> likes
-                  </p>
-                  <p id="igCaptionSocial" class="text-sm mt-1 text-ink-soft">
-                    Every frame built to stop the scroll, spark trust and drive
-                    action.
-                  </p>
                 </div>
+                </div>
+                <span class="hx-flip-shadow" aria-hidden="true"></span>
+                <div class="hx-flip-tag" role="tablist" aria-label="Show the Instagram or Facebook post"><button type="button" role="tab" aria-selected="true" class="ig on"><iconify-icon icon="skill-icons:instagram" aria-hidden="true"></iconify-icon> Instagram</button><button type="button" role="tab" aria-selected="false" class="fb"><iconify-icon icon="logos:facebook" aria-hidden="true"></iconify-icon> Facebook</button></div>
               </div>
             </div>
           </div>
@@ -827,28 +562,19 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc4_title', false, 'Every rupee tracked, optimised and accountable' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc4_title' ) ); ?></h3>
               <p class="text-paper/70 mt-4 max-w-md">
-                Meta & Google Ads run on data — A/B tested, audience-segmented
-                and aligned to the only metric that matters: ROI.
+                <?php echo esc_html( bx_home_text( 'svc4_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span class="rounded-full border border-paper/20 px-3 py-1.5"
-                  >Meta Ads</span
-                >
-                <span class="rounded-full border border-paper/20 px-3 py-1.5"
-                  >Google Ads</span
-                >
-                <span class="rounded-full border border-paper/20 px-3 py-1.5"
-                  >Lead Gen</span
-                >
+                <?php bx_home_service_tags( 'svc4_tags', true ); ?>
               </div>
               <a
                 href="/services/performance-marketing/"
                 class="group btn-glow-light mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text-dark"
-                  >Explore Performance Marketing</span
+                  ><?php echo esc_html( bx_home_text( 'svc4_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -856,76 +582,91 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: ROAS dashboard (dark) -->
+            <!-- mock: laptop; desktop ad views turn to dust and rebuild (Google Ads -> Instagram -> Facebook -> Google search ad) -->
+            <?php
+            $bx_th  = get_template_directory_uri() . '/assets/img/clients/';
+            $bx_s3i = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/';
+            $bx_gw  = '<span class="hx-gword"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>';
+            ?>
             <div class="reveal lg:order-1" data-delay="1">
-              <div
-                class="rounded-xl2 bg-[#141414] border border-white/10 p-6 sm:p-8"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="text-xs tracking-[.2em] uppercase text-paper/50"
-                    >Campaign · live</span
-                  ><span
-                    class="inline-flex items-center gap-1.5 text-xs text-paper/60"
-                    ><span class="h-2 w-2 rounded-full bg-accent"></span>
-                    optimising</span
-                  >
-                </div>
-                <div class="flex items-end gap-2 mt-5">
-                  <p class="font-display text-6xl sm:text-7xl tt text-accent">
-                    <span class="count" data-to="6">6</span>.<span
-                      class="count"
-                      data-to="4"
-                      >4</span
-                    >x
-                  </p>
-                  <p class="text-paper/60 mb-3">ROAS</p>
-                </div>
-                <div class="grid grid-cols-3 gap-3 mt-6">
-                  <div class="rounded-xl bg-white/5 p-3">
-                    <p class="text-[11px] text-paper/50">CTR</p>
-                    <p class="font-display text-xl tt">
-                      <span class="count" data-to="3">3</span>.2%
-                    </p>
+              <div class="hx-laptop" data-fitw="560">
+                <div class="hx-lap-screen">
+                  <span class="hx-lap-cam"></span>
+                  <div class="hx-lap-view hx-dust hx-play" data-hold="3000" data-dust>
+                    <!-- 1. Google Ads -->
+                    <div class="hx-dl is-on" data-palette="#1a73e8,#ea4335,#fbbc04,#34a853,#ffffff,#dadce0">
+                      <div class="hx-vw hx-vw-gads" data-fit="1000">
+                        <div class="hx-v-top"><svg class="hx-gads-logo" viewBox="0 0 24 24"><path d="M8.6 3.4 2.5 14a3.4 3.4 0 1 0 5.9 3.4l6.1-10.6a3.4 3.4 0 1 0-5.9-3.4Z" fill="#fbbc04"/><path d="M15.4 3.4a3.4 3.4 0 0 0-5.9 3.4l6.1 10.6a3.4 3.4 0 1 0 5.9-3.4L15.4 3.4Z" fill="#4285f4"/><circle cx="5.5" cy="18.5" r="3.4" fill="#34a853"/></svg><b>Google Ads</b><span class="hx-v-search"><iconify-icon icon="lucide:search"></iconify-icon> Search for a page or campaign</span><span class="hx-v-acc">yourbusiness.in</span><span class="hx-v-av">Y</span></div>
+                        <div class="hx-v-body">
+                          <nav class="hx-v-nav"><span><iconify-icon icon="lucide:house"></iconify-icon>Overview</span><span><iconify-icon icon="lucide:lightbulb"></iconify-icon>Recommendations</span><span><iconify-icon icon="lucide:sparkles"></iconify-icon>Insights</span><span class="on"><iconify-icon icon="lucide:megaphone"></iconify-icon>Campaigns</span><span><iconify-icon icon="lucide:target"></iconify-icon>Goals</span><span><iconify-icon icon="lucide:wrench"></iconify-icon>Tools</span></nav>
+                          <div class="hx-v-main">
+                            <div class="hx-v-h"><b>Campaigns overview</b><span class="hx-v-date">This month <iconify-icon icon="lucide:chevron-down"></iconify-icon></span></div>
+                            <div class="hx-v-cards"><div class="b"><em>Clicks</em><b>12.4K</b></div><div class="r"><em>Impressions</em><b>2.1L</b></div><div class="y"><em>Avg. CPC</em><b>₹18.40</b></div><div class="g"><em>Conversions</em><b><span class="count" data-to="1240">1,240</span></b></div></div>
+                            <svg class="hx-v-chart" viewBox="0 0 700 150" preserveAspectRatio="none" fill="none"><path d="M0 30H700M0 75H700M0 120H700" stroke="#ececec"/><polyline points="0,118 88,108 175,110 263,92 350,84 438,66 525,58 613,44 700,26" stroke="#4285f4" stroke-width="3"/><polyline points="0,96 88,94 175,98 263,86 350,80 438,76 525,72 613,66 700,60" stroke="#ea4335" stroke-width="2.4"/><polyline points="0,134 88,130 175,128 263,122 350,116 438,108 525,98 613,90 700,78" stroke="#34a853" stroke-width="2.4"/></svg>
+                            <div class="hx-v-table"><div class="h"><span>Campaign</span><span>Status</span><span>Clicks</span><span>Conv.</span><span>Cost / conv.</span></div><div><span><i class="hx-tg on"></i>Search · admissions</span><span class="ok">Eligible</span><span>6,840</span><span>612</span><span>₹38</span></div><div><span><i class="hx-tg on"></i>Performance Max · site visits</span><span class="ok">Eligible</span><span>4,120</span><span>428</span><span>₹46</span></div><div><span><i class="hx-tg"></i>Display · remarketing</span><span class="lr">Learning</span><span>1,460</span><span>200</span><span>₹31</span></div></div>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="hx-dl-tag"><iconify-icon icon="logos:google-ads"></iconify-icon> Google Ads</span>
+                    </div>
+                    <!-- 2. Instagram web -->
+                    <div class="hx-dl" data-palette="#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75,#ffffff">
+                      <div class="hx-vw hx-vw-ig" data-fit="1000">
+                        <nav class="hx-ig-side"><span class="hx-igword">Instagram</span><span class="on"><iconify-icon icon="mdi:home"></iconify-icon>Home</span><span><iconify-icon icon="lucide:search"></iconify-icon>Search</span><span><iconify-icon icon="lucide:compass"></iconify-icon>Explore</span><span><iconify-icon icon="lucide:clapperboard"></iconify-icon>Reels</span><span><iconify-icon icon="lucide:send"></iconify-icon>Messages</span><span><iconify-icon icon="lucide:heart"></iconify-icon>Notifications</span><span><iconify-icon icon="lucide:square-plus"></iconify-icon>Create</span></nav>
+                        <div class="hx-ig-feed">
+                          <div class="hx-ig-stories"><?php foreach ( array( 'maharaja-sawai-man-singh-vidyalaya-logo.webp', 'gupta-skin-and-dental-hospital-logo.webp', 'bynocs-logo.webp', 'the-sagar-school-logo.webp', 'silver-oak-school-logo.webp' ) as $bx_lg ) : ?><span class="hx-story-ring"><img src="<?php echo esc_url( $bx_s3i . $bx_lg ); ?>" width="44" height="44" alt="" loading="lazy" /></span><?php endforeach; ?></div>
+                          <article class="hx-ig-wpost">
+                            <header class="hx-post-head"><span class="hx-ring"><img src="<?php echo esc_url( $bx_th . 'manglam-group-logo.webp' ); ?>" width="30" height="30" alt="" loading="lazy" /></span><span class="hx-post-who"><b>Manglam Group</b><em>Sponsored</em></span><span class="hx-post-more">•••</span></header>
+                            <div class="hx-ig-wimg"><img src="<?php echo esc_url( $bx_th . 'manglam-group.webp' ); ?>" width="262" height="150" alt="" loading="lazy" /></div>
+                            <div class="hx-learn"><span>Book a site visit</span><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+                            <p class="hx-cap"><b>Manglam Group</b> 3 to 5 BHK homes in Jagatpura. Visit this weekend.</p>
+                          </article>
+                        </div>
+                        <aside class="hx-ig-right"><p>Suggested for you</p><?php foreach ( array( array( 'Chordia Group', $bx_th . 'chordia-builders-logo.webp' ), array( 'The Sagar School', $bx_s3i . 'the-sagar-school-logo.webp' ), array( 'Bynocs', $bx_s3i . 'bynocs-logo.webp' ) ) as $bx_sg ) : ?><span><img src="<?php echo esc_url( $bx_sg[1] ); ?>" width="30" height="30" alt="" loading="lazy" /><b><?php echo esc_html( $bx_sg[0] ); ?></b><em>Follow</em></span><?php endforeach; ?></aside>
+                      </div>
+                      <span class="hx-dl-tag"><iconify-icon icon="skill-icons:instagram"></iconify-icon> Instagram ad</span>
+                    </div>
+                    <!-- 3. Facebook web -->
+                    <div class="hx-dl" data-palette="#0866ff,#1877f2,#e4e6eb,#ffffff,#65676b">
+                      <div class="hx-vw hx-vw-fb" data-fit="1000">
+                        <div class="hx-fbw-top"><span class="hx-fbw-logo">f</span><span class="hx-fbw-search"><iconify-icon icon="lucide:search"></iconify-icon> Search Facebook</span><span class="hx-fbw-nav"><iconify-icon icon="mdi:home" class="on"></iconify-icon><iconify-icon icon="mdi:play-box-outline"></iconify-icon><iconify-icon icon="mdi:storefront-outline"></iconify-icon><iconify-icon icon="mdi:account-group-outline"></iconify-icon></span><span class="hx-fbw-r"><i></i><i></i><i></i></span></div>
+                        <div class="hx-fbw-body">
+                          <nav class="hx-fbw-left"><span><b class="hx-fbav">Y</b>Your profile</span><span><iconify-icon icon="mdi:account-multiple"></iconify-icon>Friends</span><span><iconify-icon icon="mdi:clock-outline"></iconify-icon>Memories</span><span><iconify-icon icon="mdi:bookmark"></iconify-icon>Saved</span><span><iconify-icon icon="mdi:storefront"></iconify-icon>Marketplace</span></nav>
+                          <div class="hx-fbw-feed">
+                            <div class="hx-fbmind"><span class="hx-fbav">Y</span><span class="hx-fbin">What's on your mind?</span></div>
+                            <article class="hx-fbw-post">
+                              <header class="hx-mini-fbh"><img src="<?php echo esc_url( $bx_s3i . 'gupta-skin-and-dental-hospital-logo.webp' ); ?>" width="34" height="34" alt="" loading="lazy" /><span><b>Gupta Skin &amp; Dental Hospital</b><em>Sponsored · <iconify-icon icon="mdi:earth"></iconify-icon></em></span></header>
+                              <p class="hx-fbtxt">Skin and dental care in Alwar. Book your consultation online.</p>
+                              <div class="hx-fbw-img"><img src="<?php echo esc_url( $bx_s3i . 'gupta-skin-and-dental-hospital.webp' ); ?>" width="262" height="150" alt="" loading="lazy" /></div>
+                              <div class="hx-fbcta"><span><em>GUPTASKINHOSPITAL.IN</em><b>Book an appointment</b></span><span class="hx-fbbtn">Book now</span></div>
+                              <div class="hx-fbacts"><span><iconify-icon icon="mdi:thumb-up-outline"></iconify-icon> Like</span><span><iconify-icon icon="mdi:comment-outline"></iconify-icon> Comment</span><span><iconify-icon icon="mdi:share-outline"></iconify-icon> Share</span></div>
+                            </article>
+                          </div>
+                          <aside class="hx-fbw-right"><p>Sponsored</p><span><i></i><b></b></span><span><i></i><b></b></span><p>Contacts</p><span class="c"><i></i><b></b></span><span class="c"><i></i><b></b></span><span class="c"><i></i><b></b></span></aside>
+                        </div>
+                      </div>
+                      <span class="hx-dl-tag"><iconify-icon icon="logos:facebook"></iconify-icon> Facebook ad</span>
+                    </div>
+                    <!-- 4. Google search ad -->
+                    <div class="hx-dl" data-palette="#1a0dab,#202124,#4285f4,#ffffff,#dadce0">
+                      <div class="hx-vw hx-vw-g" data-fit="1000">
+                        <div class="hx-gw-top"><?php echo $bx_gw; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="hx-gsearch">2 bhk flats in jaipur<iconify-icon icon="lucide:search" class="hx-gsrch"></iconify-icon></span><span class="hx-v-av">Y</span></div>
+                        <div class="hx-gtabs hx-gtabs-static hx-gw-tabs"><span class="on">All</span><span>Images</span><span>Maps</span><span>News</span><span>Shopping</span></div>
+                        <div class="hx-gw-res">
+                          <p class="hx-sp">Sponsored</p>
+                          <div class="hx-gres-site"><span class="hx-gres-fav"><img src="<?php echo esc_url( $bx_th . 'chordia-builders-logo.webp' ); ?>" width="18" height="18" alt="" loading="lazy" /></span><span>Chordia Builders<br /><em>www.chordiabuilders.com</em></span></div>
+                          <p class="hx-gres-title">Chordia Builders — 2 &amp; 3 BHK Apartments in Jaipur</p>
+                          <p class="hx-gres-snip">Luxury 2 and 3 BHK apartments and premium commercial spaces across Jaipur. Book a site visit today.</p>
+                          <div class="hx-sitelinks"><span>Floor plans</span><span>Site visit</span><span>Projects</span><span>Contact</span></div>
+                          <div class="hx-mini-org"><i></i><i class="w70"></i><i class="w50"></i><i></i><i class="w70"></i></div>
+                        </div>
+                      </div>
+                      <span class="hx-dl-tag"><iconify-icon icon="logos:google-icon"></iconify-icon> Google search ad</span>
+                    </div>
+                    <canvas class="hx-dust-c" aria-hidden="true"></canvas>
                   </div>
-                  <div class="rounded-xl bg-white/5 p-3">
-                    <p class="text-[11px] text-paper/50">Leads</p>
-                    <p class="font-display text-xl tt">
-                      <span class="count" data-to="1240">1,240</span>
-                    </p>
-                  </div>
-                  <div class="rounded-xl bg-white/5 p-3">
-                    <p
-                      class="inline-flex items-center gap-0.5 text-[11px] text-paper/50"
-                    >
-                      CPL <iconify-icon icon="lucide:arrow-down"></iconify-icon>
-                    </p>
-                    <p class="font-display text-xl tt">
-                      ₹<span class="count" data-to="38">38</span>
-                    </p>
-                  </div>
                 </div>
-                <div class="flex items-end gap-2 h-16 mt-6">
-                  <div
-                    class="bar"
-                    style="--h: 40%; width: 16%; transition-delay: 0.05s"
-                  ></div>
-                  <div
-                    class="bar"
-                    style="--h: 55%; width: 16%; transition-delay: 0.12s"
-                  ></div>
-                  <div
-                    class="bar"
-                    style="--h: 48%; width: 16%; transition-delay: 0.19s"
-                  ></div>
-                  <div
-                    class="bar"
-                    style="--h: 72%; width: 16%; transition-delay: 0.26s"
-                  ></div>
-                  <div
-                    class="bar"
-                    style="--h: 100%; width: 16%; transition-delay: 0.33s"
-                  ></div>
-                </div>
+                <div class="hx-lap-base"><i></i></div>
               </div>
             </div>
           </div>
@@ -943,28 +684,19 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc7_title', false, 'Fast, responsive sites that load and convert' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc7_title' ) ); ?></h3>
               <p class="text-ink-soft mt-4 max-w-md">
-                Custom, SEO-friendly websites and e-commerce builds — engineered
-                for speed, polished for brand, optimised to sell.
+                <?php echo esc_html( bx_home_text( 'svc7_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Custom Web</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >E-Commerce</span
-                >
-                <span class="rounded-full border border-line px-3 py-1.5"
-                  >Speed Optimised</span
-                >
+                <?php bx_home_service_tags( 'svc7_tags' ); ?>
               </div>
               <a
                 href="/services/website-design/"
                 class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text"
-                  >Explore Website Design</span
+                  ><?php echo esc_html( bx_home_text( 'svc7_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -972,83 +704,40 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: browser -->
+            <!-- mock: monitor with a drag-to-compare before / after slider -->
             <div class="reveal from-right" data-delay="1">
-              <div class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] overflow-hidden">
-                <div
-                  class="flex items-center gap-2 px-4 py-3 border-b border-line bg-surface"
-                >
-                  <span class="h-3 w-3 rounded-full bg-ink/15"></span
-                  ><span class="h-3 w-3 rounded-full bg-ink/15"></span
-                  ><span class="h-3 w-3 rounded-full bg-accent"></span>
-                  <span
-                    class="ml-3 flex-1 rounded-full bg-paper border border-line text-xs text-ink-soft px-3 py-1.5"
-                    >https://boostronixx.com</span
-                  >
-                </div>
-                <div class="p-5">
-                  <div class="flex items-center justify-between">
-                    <div
-                      class="blk h-5 w-24 rounded bg-ink"
-                      style="transition-delay: 0.05s"
-                    ></div>
-                    <div class="blk flex gap-2" style="transition-delay: 0.1s">
-                      <span class="h-3 w-10 rounded bg-surface-2"></span
-                      ><span class="h-3 w-10 rounded bg-surface-2"></span
-                      ><span class="h-6 w-16 rounded-full bg-accent"></span>
+              <div class="hx-monitor" data-fitw="560">
+                <div class="hx-mon-screen hx-cmp" id="hxCmp" style="--pos:50%">
+                  <div class="hx-cmp-layer hx-good">
+                    <div class="hx-good-nav"><span class="hx-site-logo"><i></i>Your business</span><span class="hx-site-links"><em>Services</em><em>Work</em><em>About</em><b>Enquire</b></span></div>
+                    <div class="hx-good-hero">
+                      <div><p class="hx-good-k">Jaipur · book online</p><p class="hx-good-h">Care your family can <span>trust</span></p><p class="hx-good-p">Book a visit online in under a minute.</p><span class="hx-good-cta">Book a visit</span><span class="hx-good-ghost">Call us</span></div>
+                      <div class="hx-site-img"><span class="hx-site-sun"></span><span class="hx-site-hill a"></span><span class="hx-site-hill b"></span></div>
                     </div>
+                    <div class="hx-good-trust"><span>★★★★★ Google reviews</span><span>Open Mon–Sat</span><span>Free parking</span></div><div class="hx-good-cards"><span><iconify-icon icon="lucide:calendar-check"></iconify-icon><b>Book online</b><i></i></span><span><iconify-icon icon="lucide:map-pin"></iconify-icon><b>Find us</b><i></i></span><span><iconify-icon icon="lucide:message-circle"></iconify-icon><b>Ask on WhatsApp</b><i></i></span></div>
+                    <span class="hx-psi good"><b><span class="count" data-to="100">100</span></b> PageSpeed · mobile</span>
                   </div>
-                  <div
-                    class="blk h-9 w-3/4 rounded bg-surface-2 mt-5"
-                    style="transition-delay: 0.18s"
-                  ></div>
-                  <div
-                    class="blk h-3 w-2/3 rounded bg-surface-2 mt-3"
-                    style="transition-delay: 0.24s"
-                  ></div>
-                  <div class="grid grid-cols-3 gap-3 mt-5">
-                    <div
-                      class="blk h-20 rounded-xl bg-surface"
-                      style="transition-delay: 0.3s"
-                    ></div>
-                    <div
-                      class="blk h-20 rounded-xl bg-surface"
-                      style="transition-delay: 0.36s"
-                    ></div>
-                    <div
-                      class="blk h-20 rounded-xl bg-surface"
-                      style="transition-delay: 0.42s"
-                    ></div>
-                  </div>
-                  <div class="flex items-center gap-3 mt-5">
-                    <svg viewBox="0 0 36 36" class="w-12 h-12 -rotate-90">
-                      <circle
-                        cx="18"
-                        cy="18"
-                        r="15"
-                        fill="none"
-                        stroke="#e6e1da"
-                        stroke-width="4"
-                      />
-                      <circle
-                        class="ring-fg"
-                        cx="18"
-                        cy="18"
-                        r="15"
-                        fill="none"
-                        stroke="#fa5539"
-                        stroke-width="4"
-                        stroke-linecap="round"
-                        stroke-dasharray="94.2"
-                        style="--c: 94.2; --o: 0"
-                      />
-                    </svg>
-                    <div>
-                      <p class="font-display text-xl tt">100</p>
-                      <p class="text-[11px] text-ink-soft">PageSpeed</p>
+                  <div class="hx-cmp-layer hx-bad" aria-hidden="true">
+                    <div class="hx-bw">
+                    <div class="hx-bad-top"><span class="hx-bad-logo">★ YOUR BUSINESS ★</span><span class="hx-bad-nav">Home | About Us | Our Services | Gallery | Downloads | Contact Us | Sitemap</span></div>
+                    <div class="hx-bad-marq"><span>!!! WELCOME TO OUR OFFICIAL WEBSITE !!! BEST SERVICES IN THE CITY !!! CALL NOW !!!</span></div>
+                    <div class="hx-bad-body">
+                      <div class="hx-bad-side"><b>LINKS</b><u>Click here</u><u>Click here</u><u>Click here</u><span class="hx-bad-count">Visitor No. 000123</span></div>
+                      <div class="hx-bad-main"><h5>Welcome To Our Website</h5><p>We are the leading and best company providing best quality services at best prices with best customer satisfaction...</p><span class="hx-bad-img">🖼 image.jpg</span><span class="hx-bad-btn">CLICK HERE TO KNOW MORE &gt;&gt;</span></div>
                     </div>
+                    </div>
+                    <span class="hx-psi bad"><b>34</b> PageSpeed · mobile</span>
+                  </div>
+                  <div class="hx-ba-clip before" aria-hidden="true"><span class="hx-ba before">Before</span></div>
+                  <div class="hx-ba-clip after" aria-hidden="true"><span class="hx-ba after">After</span></div>
+                  <div class="hx-cmp-handle" role="slider" tabindex="0" aria-label="Drag to compare the old and the new website" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                    <span class="hx-cmp-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   </div>
                 </div>
+                <div class="hx-mon-chin"><i></i></div>
+                <div class="hx-mon-neck"></div>
+                <div class="hx-mon-foot"></div>
+                <p class="hx-cmp-hint"><iconify-icon icon="lucide:move-horizontal" aria-hidden="true"></iconify-icon> Drag to compare</p>
               </div>
             </div>
           </div>
@@ -1066,31 +755,19 @@ get_header();
               </div>
               <h3
                 class="font-display text-3xl sm:text-4xl tt mt-4 leading-tight"
-              ><?php echo esc_html( bx_field( 'svc6_title', false, 'From rough wireframe to interface that converts' ) ); ?></h3>
+              ><?php echo bx_home_heading( bx_home_text( 'svc6_title' ) ); ?></h3>
               <p class="text-ink-soft mt-4 max-w-md">
-                UX research and product design for apps and websites — every
-                screen built for clarity, usability and brand feel.
+                <?php echo esc_html( bx_home_text( 'svc6_text' ) ); ?>
               </p>
               <div class="flex flex-wrap gap-2 mt-6 text-sm">
-                <span
-                  class="rounded-full border border-line bg-paper px-3 py-1.5"
-                  >UX Research</span
-                >
-                <span
-                  class="rounded-full border border-line bg-paper px-3 py-1.5"
-                  >Product Design</span
-                >
-                <span
-                  class="rounded-full border border-line bg-paper px-3 py-1.5"
-                  >Prototyping</span
-                >
+                <?php bx_home_service_tags( 'svc6_tags' ); ?>
               </div>
               <a
                 href="/services/ui-ux-design/"
                 class="group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"
               >
                 <span class="relative z-10 sheen-text"
-                  >Explore UI/UX Design</span
+                  ><?php echo esc_html( bx_home_text( 'svc6_link' ) ); ?></span
                 >
                 <iconify-icon
                   icon="lucide:arrow-right"
@@ -1098,43 +775,31 @@ get_header();
                 ></iconify-icon>
               </a>
             </div>
-            <!-- mock: wireframe -> hi-fi -->
+            <!-- mock: design canvas (wireframe -> UI) -->
             <div class="reveal lg:order-1" data-delay="1">
-              <div class="bg-paper border border-line rounded-xl2 shadow-[0_40px_80px_-50px_rgba(10,10,10,0.45)] p-4 relative">
-                <span
-                  class="absolute top-6 right-6 z-10 text-[11px] font-medium rounded-full bg-ink text-paper px-3 py-1 inline-flex items-center gap-1"
-                  >wireframe
-                  <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-                  design</span
-                >
-                <div class="relative h-[300px]">
-                  <!-- wireframe layer -->
-                  <div class="wf absolute inset-0 p-5">
-                    <div class="h-6 w-1/2 rounded bg-surface-2"></div>
-                    <div class="h-3 w-3/4 rounded bg-surface-2 mt-3"></div>
-                    <div class="h-3 w-2/3 rounded bg-surface-2 mt-2"></div>
-                    <div class="h-28 w-full rounded-xl bg-surface-2 mt-4"></div>
-                    <div class="h-9 w-32 rounded-full bg-surface-2 mt-4"></div>
+              <div class="hx-mock hx-figma hx-play" id="hxFigma" data-fitw="560">
+                <div class="hx-fg-bar">
+                  <span class="hx-fg-tools"><iconify-icon icon="lucide:mouse-pointer-2" class="on"></iconify-icon><iconify-icon icon="lucide:frame"></iconify-icon><iconify-icon icon="lucide:square"></iconify-icon><iconify-icon icon="lucide:pen-tool"></iconify-icon><iconify-icon icon="lucide:type"></iconify-icon></span>
+                  <span class="hx-fg-file">App · Admissions flow</span>
+                  <span class="hx-fg-share">Share</span>
+                </div>
+                <div class="hx-fg-canvas">
+                  <div class="hx-fg-frame hx-fg-wf">
+                    <span class="hx-fg-label">Wireframe</span>
+                    <div class="hx-fg-screen"><span class="g h"></span><span class="g p"></span><span class="g p s"></span><span class="g img"></span><span class="g btn"></span></div>
                   </div>
-                  <!-- hi-fi layer -->
-                  <div class="hf absolute inset-0 p-5">
-                    <p class="font-display text-2xl tt">
-                      Grow your <span class="text-accent">brand</span>
-                    </p>
-                    <p class="text-sm text-ink-soft mt-2">
-                      A clean, conversion-first interface designed around your
-                      customer's journey.
-                    </p>
-                    <div
-                      class="h-28 w-full rounded-xl bg-ink text-paper grid place-items-center mt-4 font-display tt"
-                    >
-                      App Preview
+                  <svg class="hx-fg-arrow" viewBox="0 0 60 24" fill="none"><path d="M2 14C18 2 38 2 54 12" stroke="#fa5539" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/><path d="m48 6 7 6-8 4" stroke="#fa5539" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div class="hx-fg-frame hx-fg-hf">
+                    <span class="hx-fg-label">Final UI</span>
+                    <div class="hx-fg-screen ui">
+                      <p class="hx-fg-h">Grow your <span>business</span></p>
+                      <p class="hx-fg-p">A clean, conversion-first interface built around your customer's journey.</p>
+                      <div class="hx-fg-img"><span></span></div>
+                      <span class="hx-fg-btn">Get started</span><span class="hx-fg-sel"></span>
                     </div>
-                    <span
-                      class="inline-flex mt-4 rounded-full bg-accent text-paper text-sm font-medium px-5 py-2.5"
-                      >Get started</span
-                    >
                   </div>
+                  <span class="hx-fg-cursor c1"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 13 2-5.5 5.5-2L1 1Z" fill="#7c3aed" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em style="background:#7c3aed">Designer</em></span><span class="hx-fg-cursor c2"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 13 2-5.5 5.5-2L1 1Z" fill="#0d99ff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em style="background:#0d99ff">Developer</em></span><span class="hx-fg-cursor c3"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 13 2-5.5 5.5-2L1 1Z" fill="#f97316" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em style="background:#f97316">Client</em></span><span class="hx-fg-me" id="hxFgMe"><svg viewBox="0 0 16 16"><path d="M1 1l5.5 13 2-5.5 5.5-2L1 1Z" fill="#14ae5c" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><em>You</em></span>
+                  <span class="hx-fg-comment"><b>R</b><span>Bigger CTA on mobile?</span></span>
                 </div>
               </div>
             </div>
@@ -1142,75 +807,30 @@ get_header();
         </div>
       </section>
 
-      <!-- ===================== WHY US (BENTO) ===================== -->
-      <section class="py-20 sm:py-28">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div class="max-w-2xl mb-12">
-            <p
-              class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-            >
-              <?php echo esc_html( bx_field( 'whyus_eyebrow', false, 'Why BoostronixX' ) ); ?>
+      <!-- ===================== WHY BOOSTRONIXX ===================== -->
+      <section id="why" class="hx-why py-20 sm:py-28">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div class="hx-sticky lg:col-span-5">
+            <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">
+              <?php echo esc_html( bx_home_text( 'whyus_eyebrow' ) ); ?>
             </p>
-            <h2
-              class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
-            >
-              <?php echo esc_html( bx_field( 'whyus_heading', false, 'Outcomes, not vanity metrics — from a digital marketing agency in Jaipur' ) ); ?>
+            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">
+              <?php echo bx_home_heading( bx_home_text( 'whyus_heading' ) ); ?>
             </h2>
+            <p class="reveal text-ink-soft mt-5 leading-relaxed max-w-md" data-delay="1">
+              <?php echo esc_html( bx_home_text( 'whyus_intro' ) ); ?>
+            </p>
+            <a
+              href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"
+              class="reveal group btn-glow mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"
+              data-delay="2"
+            >
+              <span class="relative z-10 sheen-text">Book your free audit</span>
+              <iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon>
+            </a>
           </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:auto-rows-[170px]">
-            <div
-              class="reveal relative overflow-hidden col-span-2 row-span-2 rounded-xl2 bg-ink text-paper p-7 flex flex-col justify-between"
-            >
-              <div class="md:absolute md:right-0 md:bottom-0 max-md:w-full max-md:order-last max-md:-mb-7">
-                <img width="300" height="253" src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/why-boostronixx.avif" alt="BoostronixX performance illustration" class="pointer-events-none z-0 md:max-w-[300px] md:w-[36vw] md:min-w-[160px] max-md:w-full rounded-[2rem] shadow-[0_25px_60px_-30px_rgba(0,0,0,.55)] object-cover" />
-              </div>
-              <div class="flex items-center justify-between">
-                <span
-                  class="text-xs font-medium tracking-[.2em] uppercase text-paper/50"
-                  ><?php echo esc_html( bx_field( 'whyus_result_label', false, 'Avg. client result' ) ); ?></span
-                ><span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
-              </div>
-              <div>
-                <p class="font-display text-6xl sm:text-7xl tt">
-                  <span class="count" data-to="<?php echo (int) bx_field( 'whyus_result_number', false, 65 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_result_number', false, 65 ) ) ); ?></span>%
-                </p>
-                <p class="text-paper/70 mt-2 max-w-xs">
-                  <?php echo esc_html( bx_field( 'whyus_result_text', false, 'average year-on-year sales growth reported by our clients across Jaipur and beyond.' ) ); ?>
-                </p>
-              </div>
-            </div>
-            <div
-              class="reveal rounded-xl2 border border-line p-6 flex flex-col justify-between"
-              data-delay="1"
-            >
-              <span
-                class="text-xs font-medium tracking-[.2em] uppercase text-ink-soft"
-                >In-house</span
-              >
-              <p class="font-display text-5xl tt">
-                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_exp_number', false, 100 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_exp_number', false, 100 ) ) ); ?></span>%
-              </p>
-            </div>
-            <div
-              class="reveal rounded-xl2 border border-line p-6 flex flex-col justify-between"
-              data-delay="2"
-            >
-              <span
-                class="text-xs font-medium tracking-[.2em] uppercase text-ink-soft"
-                >Clients</span
-              >
-              <p class="font-display text-5xl tt">
-                <span class="count" data-to="<?php echo (int) bx_field( 'whyus_clients_number', false, 35 ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'whyus_clients_number', false, 35 ) ) ); ?></span>+
-              </p>
-            </div>
-            <div
-              class="reveal col-span-2 rounded-xl2 bg-surface p-6 flex items-center"
-              data-delay="2"
-            >
-              <p class="font-display text-xl sm:text-2xl tt leading-snug">
-                "<?php echo esc_html( bx_field( 'whyus_quote', false, "They don't just deliver services — they become your growth partners." ) ); ?>"
-              </p>
-            </div>
+          <div class="hx-why-grid lg:col-span-7">
+            <?php bx_home_render_why_cards(); ?>
           </div>
         </div>
       </section>
@@ -1230,7 +850,7 @@ get_header();
               <h2
                 class="reveal font-display text-3xl sm:text-5xl tt max-w-xl leading-tight"
               >
-                <?php echo esc_html( bx_field( 'work_heading', false, 'Our latest projects' ) ); ?>
+                <?php echo bx_home_heading( bx_field( 'work_heading', false, 'Our latest projects' ) ); ?>
               </h2>
             </div>
             <?php
@@ -1258,189 +878,96 @@ get_header();
         </div>
       </section>
 
-      <!-- ===================== ABOUT ===================== -->
-      <section id="about" class="py-20 sm:py-28">
-        <div
-          class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center"
-        >
-          <div class="lg:col-span-5 reveal">
-            <div class="relative">
-              <figure class="imgph rounded-xl2 aspect-[4/5]">
-                <img
-                  src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/about-studio.avif"
-                  alt="Inside the BoostronixX studio in Jaipur, Rajasthan"
-                  width="880"
-                  height="1100"
-                  loading="lazy"
-                  onerror="this.remove()"
-                />
-                <figcaption class="lbl">
-                  <b>About · 880×1100</b
-                  ><span
-                    >Studio candid or curated flat-lay of deliverables. Bright,
-                    airy.</span
-                  >
-                </figcaption>
-              </figure>
-              <div
-                class="absolute right-2 top-2 sm:-right-4 sm:-top-4 h-24 w-24 spin"
-              >
-                <svg viewBox="0 0 100 100" class="w-full h-full">
-                  <defs>
-                    <path
-                      id="cir"
-                      d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"
-                    />
-                  </defs>
-                  <circle cx="50" cy="50" r="49" fill="#0a0a0a" />
-                  <text
-                    font-size="10.5"
-                    font-family="Bricolage Grotesque"
-                    fill="#fff"
-                    letter-spacing="2"
-                  >
-                    <textPath href="#cir">
-                      BOOSTRONIXX · CREATIVE · GROWTH ·
-                    </textPath>
-                  </text>
-                </svg>
-                <span
-                  class="absolute inset-0 grid place-items-center text-accent text-lg"
-                  ><iconify-icon icon="lucide:sparkles"></iconify-icon
-                ></span>
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-7">
-            <p
-              class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-            >
-              <?php echo esc_html( bx_field( 'about_eyebrow', false, 'Get to know us' ) ); ?>
+      <!-- ===================== OUR PROCESS ===================== -->
+      <section id="process" class="hx-process py-20 sm:py-28 bg-surface border-y border-line overflow-hidden">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="hx-center-head mx-auto max-w-3xl text-center mb-14">
+            <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">
+              <?php echo esc_html( bx_home_text( 'process_eyebrow' ) ); ?>
             </p>
-            <h2
-              class="reveal font-display text-3xl sm:text-5xl tt leading-tight max-w-xl"
-            >
-              <?php echo esc_html( bx_field( 'about_heading', false, 'A digital marketing team that thinks like your growth partner' ) ); ?>
+            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">
+              <?php echo bx_home_heading( bx_home_text( 'process_heading' ) ); ?>
             </h2>
-            <p
-              class="reveal text-ink-soft mt-6 max-w-xl leading-relaxed"
-              data-delay="1"
-            >
-              <?php echo esc_html( bx_field( 'about_text', false, "BoostronixX turns search, social and ads into steady enquiries. We combine strategy, creativity and performance marketing to deliver consistent results — whether you're a start-up finding your footing or an established business ready to scale." ) ); ?>
+            <p class="reveal text-ink-soft leading-relaxed mt-5 mx-auto max-w-2xl" data-delay="1">
+              <?php echo esc_html( bx_home_text( 'process_intro' ) ); ?>
             </p>
-            <ul
-              class="reveal grid sm:grid-cols-2 gap-3 mt-8 text-sm"
-              data-delay="2"
-            >
-              <?php foreach ( bx_lines( bx_field( 'about_points', false, "Strategy-first, creative-led\nTransparent, tracked ROI\nIn-house design & dev\nAI + data optimisation" ) ) as $bx_pt ) : ?>
-              <li class="flex items-center gap-3">
-                <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-                <?php echo esc_html( $bx_pt ); ?>
-              </li>
-              <?php endforeach; ?>
-            </ul>
-            <dl
-              class="reveal grid grid-cols-2 sm:grid-cols-4 gap-px mt-9 rounded-2xl overflow-hidden border border-line bg-line"
-              data-delay="2"
-            >
-              <?php
-              $bx_about_stats = array();
-              if ( function_exists( 'have_rows' ) && have_rows( 'about_stats' ) ) {
-                  while ( have_rows( 'about_stats' ) ) {
-                      the_row();
-                      $bx_about_stats[] = array( (string) get_sub_field( 'label' ), (string) get_sub_field( 'value' ) );
-                  }
-              }
-              if ( ! $bx_about_stats ) {
-                  $bx_about_stats = array(
-                      array( 'Founded', '2026' ),
-                      array( 'Based in', 'Jaipur' ),
-                      array( 'Brands served', '35+' ),
-                      array( 'Avg. reply', '<24h' ),
-                  );
-              }
-              foreach ( $bx_about_stats as $bx_st ) :
-                  ?>
-              <div class="bg-paper p-4">
-                <dt class="text-xs text-ink-soft"><?php echo esc_html( $bx_st[0] ); ?></dt>
-                <dd class="font-display text-2xl tt mt-1"><?php echo esc_html( $bx_st[1] ); ?></dd>
-              </div>
-              <?php endforeach; ?>
-            </dl>
-            <?php
-            $bx_ab     = function_exists( 'get_field' ) ? get_field( 'about_button' ) : false;
-            $bx_ab_url = ( is_array( $bx_ab ) && ! empty( $bx_ab['url'] ) ) ? $bx_ab['url'] : home_url( '/about-us/' );
-            $bx_ab_txt = ( is_array( $bx_ab ) && ! empty( $bx_ab['title'] ) ) ? $bx_ab['title'] : 'About BoostronixX';
-            ?>
-            <a
-              href="<?php echo esc_url( $bx_ab_url ); ?>"
-              class="reveal group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 mt-9 font-medium"
-              data-delay="2"
-            >
-              <span class="relative z-10 sheen-text"><?php echo esc_html( $bx_ab_txt ); ?></span>
-              <iconify-icon
-                icon="lucide:arrow-right"
-                class="relative z-10"
-              ></iconify-icon>
-            </a>
+          </div>
+          <div class="hx-steps-wrap">
+            <svg class="hx-path hx-road reveal" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44" stroke="#d8d0c3" stroke-width="30" stroke-linecap="round"/><path d="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44" stroke="#3a3936" stroke-width="23" stroke-linecap="round"/><path d="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44" stroke="#4a4844" stroke-width="13" stroke-linecap="round" opacity=".55"/><path d="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44" stroke="#f5f1ea" stroke-width="2" stroke-dasharray="14 12"/><g class="hx-veh"><animateMotion dur="24s" begin="0s" repeatCount="indefinite" rotate="auto" path="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44"/><rect x="-18" y="-7.5" width="36" height="13.5" rx="2.6" fill="#ffffff" stroke="#cfc7ba" stroke-width=".6"/><rect x="9" y="-6.3" width="8" height="6" rx="1.6" fill="#a9d6ff"/><rect x="-18" y="0.6" width="36" height="2.3" fill="#e53935"/><path d="M-7 -4.2h2.6v-2.4h2.8v2.4H1v2.8h-2.6V1H-4.4v-2.6H-7z" fill="#e53935"/><rect class="hx-siren" x="-3.5" y="-10" width="7" height="2.6" rx="1.2" fill="#1e88e5"/><circle cx="-10" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-10" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="10" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="10" cy="6.6" r="1" fill="#9a9a9a"/></g><g class="hx-veh"><animateMotion dur="24s" begin="-6s" repeatCount="indefinite" rotate="auto" path="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44"/><rect x="-22" y="-7.5" width="44" height="13.5" rx="3" fill="#fbbc04" stroke="#d99a00" stroke-width=".6"/><rect x="-19" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="-11" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="-3" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="5" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="13" y="-5.6" width="7" height="6" rx="1.4" fill="#bfe1ff"/><rect x="-22" y="0.4" width="44" height="1.4" fill="#222"/><text x="-12" y="4.6" font-size="3.2" font-family="Arial" font-weight="700" fill="#222">SCHOOL BUS</text><circle cx="-13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-13" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></g><g class="hx-veh"><animateMotion dur="24s" begin="-12s" repeatCount="indefinite" rotate="auto" path="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44"/><rect x="-22" y="-9" width="30" height="15" rx="1.8" fill="#f5f1ea" stroke="#cfc7ba" stroke-width=".6"/><path d="M-12.5 -5.5h9v8h-9z" fill="#c98a4b"/><path d="M-12.5 -5.5h9l-1.2 2.2h-6.6z" fill="#b5763a"/><path d="M-8 -5.5v8" stroke="#e8c79a" stroke-width=".8"/><path d="M8 -4h7.5l4.5 4.6V6H8z" fill="#fa5539"/><path d="M10 -2.6h5l3 3.2h-8z" fill="#ffd9cf"/><circle cx="-14" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-14" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="-6" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-6" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></g><g class="hx-veh"><animateMotion dur="24s" begin="-18s" repeatCount="indefinite" rotate="auto" path="M24 24 C 110 24, 180 80, 270 80 S 430 24, 515 24 S 675 80, 761 80 S 920 24, 1006 24 S 1150 56, 1196 44"/><rect x="-21" y="-3" width="36" height="9" rx="1.6" fill="#f59e0b" stroke="#c97a06" stroke-width=".6"/><path d="M-14 -3 L4 -16" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M-14 -3 L4 -16" stroke="#7a4d05" stroke-width=".6" stroke-dasharray="1.5 1.5"/><path d="M4 -16 V-9" stroke="#333" stroke-width=".7"/><rect x="2.6" y="-9.5" width="3" height="2" fill="#333"/><path d="M9 -8h7l4 5v9H9z" fill="#ffb020"/><path d="M11 -6.6h4.5l2.8 3.6H11z" fill="#d6ecff"/><path d="M-21 2h36" stroke="#222" stroke-width=".8" stroke-dasharray="2.5 2"/><circle cx="-14" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-14" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="-6" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-6" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></g></svg>
+            <div class="hx-mroad" aria-hidden="true"><span class="hx-mv v1"><svg viewBox="-24 -12 48 24"><rect x="-18" y="-7.5" width="36" height="13.5" rx="2.6" fill="#ffffff" stroke="#cfc7ba" stroke-width=".6"/><rect x="9" y="-6.3" width="8" height="6" rx="1.6" fill="#a9d6ff"/><rect x="-18" y="0.6" width="36" height="2.3" fill="#e53935"/><path d="M-7 -4.2h2.6v-2.4h2.8v2.4H1v2.8h-2.6V1H-4.4v-2.6H-7z" fill="#e53935"/><rect class="hx-siren" x="-3.5" y="-10" width="7" height="2.6" rx="1.2" fill="#1e88e5"/><circle cx="-10" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-10" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="10" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="10" cy="6.6" r="1" fill="#9a9a9a"/></svg></span><span class="hx-mv v2"><svg viewBox="-24 -12 48 24"><rect x="-22" y="-7.5" width="44" height="13.5" rx="3" fill="#fbbc04" stroke="#d99a00" stroke-width=".6"/><rect x="-19" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="-11" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="-3" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="5" y="-5.6" width="6" height="4.4" rx="1" fill="#d6ecff"/><rect x="13" y="-5.6" width="7" height="6" rx="1.4" fill="#bfe1ff"/><rect x="-22" y="0.4" width="44" height="1.4" fill="#222"/><text x="-12" y="4.6" font-size="3.2" font-family="Arial" font-weight="700" fill="#222">SCHOOL BUS</text><circle cx="-13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-13" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></svg></span><span class="hx-mv v3"><svg viewBox="-24 -12 48 24"><rect x="-22" y="-9" width="30" height="15" rx="1.8" fill="#f5f1ea" stroke="#cfc7ba" stroke-width=".6"/><path d="M-12.5 -5.5h9v8h-9z" fill="#c98a4b"/><path d="M-12.5 -5.5h9l-1.2 2.2h-6.6z" fill="#b5763a"/><path d="M-8 -5.5v8" stroke="#e8c79a" stroke-width=".8"/><path d="M8 -4h7.5l4.5 4.6V6H8z" fill="#fa5539"/><path d="M10 -2.6h5l3 3.2h-8z" fill="#ffd9cf"/><circle cx="-14" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-14" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="-6" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-6" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></svg></span><span class="hx-mv v4"><svg viewBox="-24 -12 48 24"><rect x="-21" y="-3" width="36" height="9" rx="1.6" fill="#f59e0b" stroke="#c97a06" stroke-width=".6"/><path d="M-14 -3 L4 -16" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/><path d="M-14 -3 L4 -16" stroke="#7a4d05" stroke-width=".6" stroke-dasharray="1.5 1.5"/><path d="M4 -16 V-9" stroke="#333" stroke-width=".7"/><rect x="2.6" y="-9.5" width="3" height="2" fill="#333"/><path d="M9 -8h7l4 5v9H9z" fill="#ffb020"/><path d="M11 -6.6h4.5l2.8 3.6H11z" fill="#d6ecff"/><path d="M-21 2h36" stroke="#222" stroke-width=".8" stroke-dasharray="2.5 2"/><circle cx="-14" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-14" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="-6" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="-6" cy="6.6" r="1" fill="#9a9a9a"/><circle cx="13" cy="6.6" r="2.7" fill="#1d1d1d"/><circle cx="13" cy="6.6" r="1" fill="#9a9a9a"/></svg></span></div>
+            <ol class="hx-steps">
+              <?php bx_home_render_process(); ?>
+            </ol>
           </div>
         </div>
       </section>
 
-      <!-- ===================== TESTIMONIALS (slider) ===================== -->
-      <section class="py-20 sm:py-28">
+      <!-- ===================== GOOGLE REVIEWS (slider) ===================== -->
+      <?php
+      $bx_rv_rating = bx_home_text( 'reviews_rating' );
+      $bx_rv_count  = (int) bx_field( 'reviews_count', false, bx_home_default( 'reviews_count' ) );
+      $bx_rv_full   = (int) floor( (float) $bx_rv_rating );
+      $bx_rv_half   = ( (float) $bx_rv_rating - $bx_rv_full ) >= 0.25;
+      ?>
+      <section id="reviews" class="hx-reviews py-20 sm:py-28 bg-ink text-paper">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div
-            class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12"
-          >
-            <div>
-              <p
-                class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"
-              >
-                <?php echo esc_html( bx_field( 'testimonials_eyebrow', false, 'Results clients trust' ) ); ?>
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12">
+            <div class="lg:col-span-7">
+              <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">
+                <?php echo esc_html( bx_home_text( 'reviews_eyebrow' ) ); ?>
               </p>
-              <h2
-                class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
-              >
-                <?php echo esc_html( bx_field( 'testimonials_heading', false, 'Businesses that grew with us' ) ); ?>
+              <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">
+                <?php echo bx_home_heading( bx_home_text( 'reviews_heading' ) ); ?>
               </h2>
             </div>
-            <div class="reveal flex items-center gap-3" data-delay="1">
-              <button
-                id="tPrev"
-                type="button"
-                aria-label="Previous"
-                class="btn-glow-light grid place-items-center h-12 w-12 rounded-full text-xl"
-              >
-                <iconify-icon
-                  icon="lucide:arrow-left"
-                  class="relative z-10"
-                ></iconify-icon>
-              </button>
-              <button
-                id="tNext"
-                type="button"
-                aria-label="Next"
-                class="btn-glow-light grid place-items-center h-12 w-12 rounded-full text-xl"
-              >
-                <iconify-icon
-                  icon="lucide:arrow-right"
-                  class="relative z-10"
-                ></iconify-icon>
-              </button>
+            <div class="reveal lg:col-span-5" data-delay="1">
+              <div class="hx-rv-sum">
+                <div class="hx-rv-sum-score">
+                  <span class="hx-rv-sum-num"><?php echo esc_html( $bx_rv_rating ); ?></span>
+                  <span class="hx-rv-sum-meta">
+                    <span class="hx-rv-stars" role="img" aria-label="<?php echo esc_attr( $bx_rv_rating ); ?> out of 5 stars">
+                      <?php
+                      for ( $bx_s = 1; $bx_s <= 5; $bx_s++ ) {
+                          if ( $bx_s <= $bx_rv_full ) {
+                              echo '<iconify-icon icon="material-symbols:star-rounded"></iconify-icon>';
+                          } elseif ( $bx_rv_half && $bx_s === $bx_rv_full + 1 ) {
+                              echo '<iconify-icon icon="material-symbols:star-half-rounded"></iconify-icon>';
+                          } else {
+                              echo '<iconify-icon icon="material-symbols:star-rounded" class="off"></iconify-icon>';
+                          }
+                      }
+                      ?>
+                    </span>
+                    <span class="hx-rv-sum-count"><?php echo esc_html( sprintf( 'Based on %d Google reviews', $bx_rv_count ) ); ?></span>
+                  </span>
+                </div>
+                <div class="hx-rv-sum-actions">
+                  <a href="<?php echo esc_url( bx_home_text( 'reviews_profile_url' ) ); ?>" target="_blank" rel="noopener" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium">
+                    <span class="relative z-10 sheen-text-dark">See all reviews on Google</span>
+                    <iconify-icon icon="lucide:arrow-up-right" class="relative z-10" aria-hidden="true"></iconify-icon>
+                  </a>
+                  <a href="<?php echo esc_url( bx_home_text( 'reviews_write_url' ) ); ?>" target="_blank" rel="noopener" class="hx-rv-write inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium">
+                    <iconify-icon icon="lucide:pen-line" aria-hidden="true"></iconify-icon> Write a review
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
           <div id="tViewport">
             <div id="tTrack">
-              <?php bx_home_render_testimonials(); ?>
+              <?php bx_home_render_reviews(); ?>
             </div>
           </div>
-          <div class="flex items-center justify-between mt-7">
+          <div class="flex items-center justify-between gap-4 mt-8">
             <div id="tDots" class="flex items-center gap-2"></div>
-            <p class="inline-flex items-center gap-1 text-xs text-ink-soft">
-              Drag, swipe or use arrows
-              <iconify-icon icon="lucide:arrow-right"></iconify-icon>
-            </p>
+            <div class="flex items-center gap-3">
+              <button id="tPrev" type="button" aria-label="Previous reviews" class="hx-rv-arrow grid place-items-center h-12 w-12 rounded-full text-xl">
+                <iconify-icon icon="lucide:arrow-left" aria-hidden="true"></iconify-icon>
+              </button>
+              <button id="tNext" type="button" aria-label="Next reviews" class="hx-rv-arrow grid place-items-center h-12 w-12 rounded-full text-xl">
+                <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1460,7 +987,7 @@ get_header();
               <h2
                 class="reveal font-display text-3xl sm:text-5xl tt max-w-xl leading-tight"
               >
-                <?php echo esc_html( bx_field( 'insights_heading', false, 'Ideas on digital marketing & growth' ) ); ?>
+                <?php echo bx_home_heading( bx_field( 'insights_heading', false, 'Ideas on digital marketing & growth' ) ); ?>
               </h2>
             </div>
             <a
@@ -1492,7 +1019,7 @@ get_header();
             <h2
               class="reveal font-display text-3xl sm:text-5xl tt leading-tight"
             >
-              <?php echo esc_html( bx_field( 'faq_heading', false, 'Questions, answered' ) ); ?>
+              <?php echo bx_home_heading( bx_field( 'faq_heading', false, 'Questions, answered' ) ); ?>
             </h2>
           </div>
           <div class="space-y-3">
@@ -1543,10 +1070,10 @@ get_header();
             <div class="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
               <div class="max-w-2xl py-16">
                 <h2 class="font-display text-3xl sm:text-6xl tt leading-[1.02]">
-                  <?php echo esc_html( bx_field( 'cta_heading', false, 'Ready to build something great together?' ) ); ?>
+                  <?php echo bx_home_heading( bx_field( 'cta_heading', false, 'Ready to build something great together?' ) ); ?>
                 </h2>
                 <p class="text-paper/70 mt-6 text-lg max-w-xl">
-                  <?php echo esc_html( bx_field( 'cta_text', false, 'Real estate, school, D2C or healthcare brand ready to scale — BoostronixX is your digital marketing partner in Jaipur, trusted as one of the best digital marketing agencies in Jaipur for ROI-driven, affordable growth. Book a free strategy call today.' ) ); ?>
+                  <?php echo esc_html( bx_home_text( 'cta_text' ) ); ?>
                 </p>
                 <div class="flex flex-wrap items-center gap-3 mt-9">
                   <a
@@ -1578,7 +1105,7 @@ get_header();
                     class="text-paper underline underline-offset-4 decoration-accent"
                     ><?php echo esc_html( $bx_cta_email ); ?></a
                   >
-                  · <?php echo esc_html( bx_field( 'cta_hours', false, 'Mon–Fri, 9 AM–7 PM IST' ) ); ?>
+                  · <?php echo esc_html( bx_field( 'cta_hours', false, 'Mon–Sat, 9:30 AM–7 PM IST' ) ); ?>
                 </p>
               </div>
               <div class="relative overflow-hidden">
@@ -1592,6 +1119,12 @@ get_header();
           </div>
         </div>
       </section>
+
+      <!-- floating WhatsApp (shown once the hero is scrolled past) -->
+      <a href="https://wa.me/918058212202" target="_blank" rel="noopener" class="hx-wa-float" id="hxWaFloat" aria-label="Chat on WhatsApp" tabindex="-1">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.01 3 3.3 8.7 3.3 15.73c0 2.25.59 4.44 1.7 6.37L3.2 28.8l6.88-1.8a12.7 12.7 0 0 0 5.96 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3Zm0 23.35h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.620-5.6c0-5.85 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.62-10.56 10.62Zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58a9.6 9.6 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.340-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>
+        <span class="hx-wa-tip">Chat on WhatsApp</span>
+      </a>
     </main>
 
 <?php

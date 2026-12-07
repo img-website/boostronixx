@@ -17,6 +17,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 const BXCORE_ITI_VER    = '29.1.2';
 const BXCORE_NOTIFY_ACT = 'bx_notify_lead';
 
+/**
+ * Plugin asset URL, preferring the .min copy when it exists and is at least as
+ * new as the source (an edited source is never shadowed by a stale .min file).
+ *
+ * @param string $rel Path relative to the plugin, e.g. 'assets/forms.js'.
+ * @return string
+ */
+function bxcore_asset_url( $rel ) {
+	$min = preg_replace( '/\.(js|css)$/', '.min.$1', $rel );
+	if ( $min !== $rel && file_exists( BXCORE_DIR . $min ) && ( ! file_exists( BXCORE_DIR . $rel ) || filemtime( BXCORE_DIR . $min ) >= filemtime( BXCORE_DIR . $rel ) ) ) {
+		$rel = $min;
+	}
+	return BXCORE_URL . $rel;
+}
+
 add_action( 'wp_enqueue_scripts', 'bxcore_enqueue_forms' );
 /**
  * Enqueue intl-tel-input + the form script, and pass the AJAX URL + nonce.
@@ -33,24 +48,17 @@ function bxcore_enqueue_forms() {
 	);
 	wp_enqueue_style(
 		'bx-forms',
-		BXCORE_URL . 'assets/forms.css',
+		bxcore_asset_url( 'assets/forms.css' ),
 		array( 'intl-tel-input' ),
 		BXCORE_VER
 	);
-	wp_enqueue_script(
-		'intl-tel-input',
-		BXCORE_URL . 'assets/intl-tel-input/js/intlTelInputWithUtils.min.js',
-		array(),
-		BXCORE_ITI_VER,
-		array(
-			'strategy'  => 'defer',
-			'in_footer' => true,
-		)
-	);
+	// The library itself is loaded by forms.js only when a phone field is about
+	// to be used (see lazyPhones()), so it is not on the critical path of every page.
+	$bx_iti_src = add_query_arg( 'ver', BXCORE_ITI_VER, BXCORE_URL . 'assets/intl-tel-input/js/intlTelInputWithUtils.min.js' );
 	wp_enqueue_script(
 		'bx-forms',
-		BXCORE_URL . 'assets/forms.js',
-		array( 'intl-tel-input' ),
+		bxcore_asset_url( 'assets/forms.js' ),
+		array(),
 		BXCORE_VER,
 		array(
 			'strategy'  => 'defer',
@@ -64,6 +72,7 @@ function bxcore_enqueue_forms() {
 			'ajaxUrl'  => admin_url( 'admin-ajax.php' ),
 			'nonce'    => wp_create_nonce( 'bx_lead' ),
 			'thankYou' => home_url( '/thank-you/' ),
+			'itiSrc'   => esc_url_raw( $bx_iti_src ),
 			/**
 			 * Country pre-selected when the IP lookup is unavailable or blocked.
 			 *

@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'BXCORE_VER', '1.8.0' );
+define( 'BXCORE_VER', '1.8.1' );
 define( 'BXCORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BXCORE_URL', plugin_dir_url( __FILE__ ) );
 

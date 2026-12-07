@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_filter( 'wp_resource_hints', 'bx_resource_hints', 10, 2 );
 /**
- * Preconnect to the font + icon CDNs.
+ * Preconnect to the icon CDN (and Google Fonts where an accent font loads).
  *
  * @param array  $hints    Hints for this relation.
  * @param string $relation Relation type.
@@ -24,14 +24,55 @@ add_filter( 'wp_resource_hints', 'bx_resource_hints', 10, 2 );
  */
 function bx_resource_hints( $hints, $relation ) {
 	if ( 'preconnect' === $relation ) {
-		$hints[] = 'https://fonts.googleapis.com';
-		$hints[] = array(
-			'href'        => 'https://fonts.gstatic.com',
-			'crossorigin' => 'anonymous',
-		);
+		// Google Fonts only serves the page-specific accent fonts now (the
+		// brand font is self-hosted), so connect to it only where used.
+		if ( is_page( array( 'schools', 'hospitals' ) ) ) {
+			$hints[] = 'https://fonts.googleapis.com';
+			$hints[] = array(
+				'href'        => 'https://fonts.gstatic.com',
+				'crossorigin' => 'anonymous',
+			);
+		}
 		$hints[] = 'https://cdn.jsdelivr.net';
 	}
 	return $hints;
+}
+
+add_action( 'wp_head', 'bx_brand_font_face', 1 );
+/**
+ * Self-hosted brand font (Bricolage Grotesque, variable opsz + wght 400–800).
+ *
+ * Inlined @font-face + a preload for the Latin file: the text can paint
+ * without waiting on a render-blocking third-party stylesheet (the old Google
+ * Fonts link cost ~1 s on mobile). Same files Google serves (OFL licence).
+ */
+function bx_brand_font_face() {
+	$base = BX_URI . '/assets/fonts/';
+	$ver  = '9';
+	printf(
+		'<link rel="preload" href="%1$s" as="font" type="font/woff2" crossorigin />' . "\n" .
+		'<style id="bx-brand-font">@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-stretch:100%%;font-display:swap;src:url(%1$s) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-stretch:100%%;font-display:swap;src:url(%2$s) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>' . "\n",
+		esc_url( $base . 'bricolage-grotesque-latin.woff2?v=' . $ver ),
+		esc_url( $base . 'bricolage-grotesque-latin-ext.woff2?v=' . $ver )
+	);
+}
+
+/**
+ * URL + version for a theme asset, preferring its .min copy when that copy
+ * exists and is at least as new as the source (so an edited source is never
+ * shadowed by a stale minified file).
+ *
+ * @param string $rel Path relative to the theme, e.g. 'assets/js/app.js'.
+ * @return array { 0: string URL, 1: int|string version }
+ */
+function bx_asset( $rel ) {
+	$src = BX_DIR . '/' . $rel;
+	$min = preg_replace( '/\.(js|css)$/', '.min.$1', $rel );
+	if ( $min !== $rel && file_exists( BX_DIR . '/' . $min ) && ( ! file_exists( $src ) || filemtime( BX_DIR . '/' . $min ) >= filemtime( $src ) ) ) {
+		$rel = $min;
+	}
+	$path = BX_DIR . '/' . $rel;
+	return array( BX_URI . '/' . $rel, file_exists( $path ) ? filemtime( $path ) : BX_VER );
 }
 
 add_action( 'wp_enqueue_scripts', 'bx_enqueue_assets' );
@@ -40,13 +81,7 @@ add_action( 'wp_enqueue_scripts', 'bx_enqueue_assets' );
  */
 function bx_enqueue_assets() {
 
-	// Brand font — used site-wide.
-	wp_enqueue_style(
-		'bx-font-bricolage',
-		'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap',
-		array(),
-		null
-	);
+	// Brand font: self-hosted, see bx_brand_font_face().
 
 	// Page-specific accent fonts (only where the design actually uses them).
 	if ( is_page( 'schools' ) ) {
@@ -61,19 +96,25 @@ function bx_enqueue_assets() {
 	wp_enqueue_style(
 		'bx-app',
 		BX_URI . '/assets/css/app.min.css',
-		array( 'bx-font-bricolage' ),
+		array(),
 		file_exists( $css_path ) ? filemtime( $css_path ) : BX_VER
 	);
 
 	// Header services dropdown + mobile accordion. Kept out of app.min.css
 	// because that file is rebuilt from the design HTML by build_css.py.
-	$nav_css_path = BX_DIR . '/assets/css/nav.css';
-	wp_enqueue_style(
-		'bx-nav',
-		BX_URI . '/assets/css/nav.css',
-		array( 'bx-app' ),
-		file_exists( $nav_css_path ) ? filemtime( $nav_css_path ) : BX_VER
-	);
+	list( $nav_css_url, $nav_css_ver ) = bx_asset( 'assets/css/nav.css' );
+	wp_enqueue_style( 'bx-nav', $nav_css_url, array( 'bx-app' ), $nav_css_ver );
+
+	// Home page v2 sections (hand-written; app.min.css has no build step here).
+	if ( is_front_page() ) {
+		list( $home_css_url, $home_css_ver ) = bx_asset( 'assets/css/home.css' );
+		wp_enqueue_style( 'bx-home', $home_css_url, array( 'bx-app' ), $home_css_ver );
+	}
+
+	if ( is_front_page() ) {
+		list( $home_js_url, $home_js_ver ) = bx_asset( 'assets/js/home.js' );
+		wp_enqueue_script( 'bx-home', $home_js_url, array(), $home_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 
 	// Contact page mobile source order (form right after the heading).
 	if ( is_page( 'contact' ) ) {
@@ -99,12 +140,12 @@ function bx_enqueue_assets() {
 	);
 
 	// Theme behaviour — deferred, footer.
-	$js_path = BX_DIR . '/assets/js/app.js';
+	list( $js_url, $js_ver ) = bx_asset( 'assets/js/app.js' );
 	wp_enqueue_script(
 		'bx-app',
-		BX_URI . '/assets/js/app.js',
+		$js_url,
 		array(),
-		file_exists( $js_path ) ? filemtime( $js_path ) : BX_VER,
+		$js_ver,
 		array(
 			'strategy'  => 'defer',
 			'in_footer' => true,
@@ -116,11 +157,29 @@ function bx_enqueue_assets() {
 	$data = array(
 		'img'     => 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/',
 		'isFront' => is_front_page(),
+		'theme'   => BX_URI,
 		'urls'    => array(
 			'thankYou' => home_url( '/thank-you/' ),
 		),
 	);
 	wp_add_inline_script( 'bx-app', 'window.BX = ' . wp_json_encode( $data ) . ';', 'before' );
+}
+
+add_filter( 'style_loader_tag', 'bx_defer_form_styles', 10, 2 );
+/**
+ * On the home page the form styles (lead popup only, nothing above the fold)
+ * load without blocking the first paint.
+ *
+ * @param string $tag    Stylesheet <link> tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function bx_defer_form_styles( $tag, $handle ) {
+	if ( ! is_front_page() || ! in_array( $handle, array( 'intl-tel-input', 'bx-forms' ), true ) ) {
+		return $tag;
+	}
+	$async = preg_replace( "/media=(['\"])all\\1/", "media='print' onload=\"this.media='all'\"", $tag, 1 );
+	return $async === $tag ? $tag : $async . '<noscript>' . $tag . '</noscript>';
 }
 
 add_action( 'enqueue_block_editor_assets', 'bx_enqueue_editor_assets' );

@@ -102,7 +102,7 @@ function bx_footer_links( $rows ) {
 	<div class="mx-auto max-w-7xl px-4 sm:px-6">
 		<div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10">
 			<div class="lg:col-span-5">
-				<img width="127" height="32" src="<?php echo esc_url( $bx_logo ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="h-8 w-auto" />
+				<img width="127" height="32" <?php echo bx_logo_img_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bx_logo_img_attrs(). ?> alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" class="h-8 w-auto" />
 				<p class="text-ink-soft mt-5 max-w-sm text-sm leading-relaxed"><?php echo esc_html( $bx_tagline ); ?></p>
 				<div class="flex items-center gap-3 mt-6 text-xs font-medium">
 					<?php
@@ -116,19 +116,19 @@ function bx_footer_links( $rows ) {
 				</div>
 			</div>
 			<div class="lg:col-span-2">
-				<h4 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col1_heading', 'Services' ) ); ?></h4>
+				<h3 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col1_heading', 'Services' ) ); ?></h3>
 				<ul class="space-y-3 text-sm text-ink-soft">
 					<?php bx_footer_links( $bx_col1 ); ?>
 				</ul>
 			</div>
 			<div class="lg:col-span-2">
-				<h4 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col2_heading', 'Company' ) ); ?></h4>
+				<h3 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col2_heading', 'Company' ) ); ?></h3>
 				<ul class="space-y-3 text-sm text-ink-soft">
 					<?php bx_footer_links( $bx_col2 ); ?>
 				</ul>
 			</div>
 			<div class="lg:col-span-3">
-				<h4 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col3_heading', 'Get in touch' ) ); ?></h4>
+				<h3 class="font-display text-sm mb-4"><?php echo esc_html( bx_option( 'footer_col3_heading', 'Get in touch' ) ); ?></h3>
 				<address class="not-italic space-y-3 text-sm text-ink-soft">
 					<?php if ( $bx_phone ) : ?><p><a href="tel:<?php echo esc_attr( $bx_phone_link ); ?>" class="hover:text-accent font-medium text-ink"><?php echo esc_html( $bx_phone ); ?></a></p><?php endif; ?>
 					<?php if ( $bx_email ) : ?><p><a href="mailto:<?php echo esc_attr( $bx_email ); ?>" class="hover:text-accent"><?php echo esc_html( $bx_email ); ?></a></p><?php endif; ?>
@@ -138,7 +138,7 @@ function bx_footer_links( $rows ) {
 			</div>
 		</div>
 		<div class="flex flex-col sm:flex-row items-center justify-between gap-3 mt-14 pt-6 border-t border-line text-xs text-ink-soft">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( bx_option( 'copyright_text', 'BoostronixX. All rights reserved.' ) ); ?><?php $bx_upd = function_exists( 'bx_last_updated_ts' ) ? bx_last_updated_ts() : 0; ?><?php if ( $bx_upd ) : ?> <span class="opacity-70">&middot; Updated <time datetime="<?php echo esc_attr( gmdate( 'Y-m-d', $bx_upd ) ); ?>"><?php echo esc_html( date_i18n( 'M j, Y', $bx_upd ) ); ?></time></span><?php endif; ?></p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( bx_option( 'copyright_text', 'BoostronixX. All rights reserved.' ) ); ?><?php $bx_upd = function_exists( 'bx_last_updated_ts' ) ? bx_last_updated_ts() : 0; ?><?php if ( $bx_upd ) : ?> <span>&middot; Updated <time datetime="<?php echo esc_attr( gmdate( 'Y-m-d', $bx_upd ) ); ?>"><?php echo esc_html( date_i18n( 'M j, Y', $bx_upd ) ); ?></time></span><?php endif; ?></p>
 			<div class="flex flex-wrap gap-5">
 				<?php
 				foreach ( $bx_legal as $bx_row ) :

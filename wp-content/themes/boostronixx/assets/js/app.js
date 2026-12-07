@@ -105,11 +105,19 @@ document.addEventListener("DOMContentLoaded", function () {
           { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
         );
         if (!bxNoCountAnim) {
-          [].forEach.call(document.querySelectorAll(".count"), function (el) {
-            var to = parseFloat(el.dataset.to);
-            if (!isFinite(to)) return; // e.g. the live-updating #feedLikes
-            el.textContent = countFmt(0, to);
-            cio.observe(el);
+          // Wait for the visitor's first scroll / tap / pointer move (home.js bxOnEngage).
+          // Counters already on screen then keep their real value; the rest count up
+          // when they scroll into view.
+          (window.bxOnEngage || function (f) { f(); })(function () {
+            var vh = window.innerHeight || document.documentElement.clientHeight;
+            [].forEach.call(document.querySelectorAll(".count"), function (el) {
+              var to = parseFloat(el.dataset.to);
+              if (!isFinite(to)) return; // e.g. the live-updating #feedLikes
+              var r = el.getBoundingClientRect();
+              if (window.bxOnEngage && r.bottom > 0 && r.top < vh) return;
+              el.textContent = countFmt(0, to);
+              cio.observe(el);
+            });
           });
         }
 
@@ -166,7 +174,7 @@ document.addEventListener("DOMContentLoaded", function () {
               bars: [28, 32, 46, 58, 70, 84, 100],
             },
             {
-              kw: "best boarding school near delhi ncr",
+              kw: "best boarding school alwar",
               domain: "www.thesagarschool.org",
               title: "The Sagar School — Co-Ed Boarding School",
               snippet:
@@ -174,6 +182,26 @@ document.addEventListener("DOMContentLoaded", function () {
               fav: (BXIMG + "the-sagar-school-logo.webp"),
               color: "#c58b2b",
               bars: [20, 36, 44, 50, 62, 78, 95],
+            },
+            {
+              kw: "manglam rambagh jaipur",
+              domain: "www.manglamgroup.com",
+              title: "Manglam Group — Rambagh, Jagatpura",
+              snippet:
+                "3 to 5 BHK apartments in Jagatpura, Jaipur with modern amenities and green surroundings.",
+              fav: ((window.BX && window.BX.theme) || "") + "/assets/img/clients/manglam-group-logo.webp",
+              color: "#2b4c9b",
+              bars: [22, 30, 44, 52, 66, 84, 97],
+            },
+            {
+              kw: "chordia builders jaipur",
+              domain: "www.chordiabuilders.com",
+              title: "Chordia Builders — Top Builder in Jaipur",
+              snippet:
+                "Luxury 2 and 3 BHK apartments and premium commercial spaces across Jaipur.",
+              fav: ((window.BX && window.BX.theme) || "") + "/assets/img/clients/chordia-builders-logo.webp",
+              color: "#8a6a2f",
+              bars: [26, 34, 40, 56, 70, 82, 96],
             },
             {
               kw: "top cbse school in alwar",
@@ -513,15 +541,20 @@ document.addEventListener("DOMContentLoaded", function () {
           var words = (rot.dataset.words
             ? rot.dataset.words.split("|").map(function (w) { return w.trim(); }).filter(Boolean)
             : ["get noticed", "convert", "stand out", "scale fast"]),
-            wi = 0;
-          setInterval(function () {
-            wi = (wi + 1) % words.length;
-            rot.style.opacity = 0;
-            setTimeout(function () {
-              rot.textContent = words[wi];
-              rot.style.opacity = 1;
-            }, 220);
-          }, 2200);
+            wi = Math.max(0, words.indexOf(rot.textContent.trim()));
+          // Starts on the visitor's first scroll / tap / pointer move (home.js bxOnEngage).
+          (window.bxOnEngage || function (f) { f(); })(function () {
+            setInterval(function () {
+              wi = (wi + 1) % words.length;
+              rot.style.opacity = 0;
+              if (rot.parentNode) rot.parentNode.classList.add("is-swap");
+              setTimeout(function () {
+                rot.textContent = words[wi];
+                rot.style.opacity = 1;
+                if (rot.parentNode) rot.parentNode.classList.remove("is-swap");
+              }, 220);
+            }, 2200);
+          });
           rot.style.transition = "opacity .25s ease";
         }
 
@@ -537,6 +570,16 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         // (section scroll-spy removed — header & bottom nav now use direct page links)
+
+        // Google review cards: expand / collapse long reviews.
+        [].forEach.call(document.querySelectorAll(".hx-rv-more"), function (b) {
+          b.addEventListener("click", function () {
+            var t = b.parentNode.querySelector(".hx-rv-text");
+            if (!t) return;
+            var open = t.classList.toggle("is-open");
+            b.textContent = open ? "Show less" : "Read more";
+          });
+        });
 
         // ===== TESTIMONIAL SLIDER =====
         var vp = document.getElementById("tViewport"),
@@ -576,7 +619,8 @@ document.addEventListener("DOMContentLoaded", function () {
           }
           function go(i) {
             index = Math.max(0, Math.min(i, maxI()));
-            apply(-index * slideW());
+            // Slide 0 needs no measurement (avoids a forced layout at page load).
+            apply(index ? -index * slideW() : 0);
             updateDots();
           }
           function next() {
@@ -827,11 +871,15 @@ document.addEventListener("DOMContentLoaded", function () {
   // copy link
   var cl = document.getElementById("copyLink");
   if (!cl) return;
+  // Icons are inline SVG (the Iconify script is no longer loaded where every icon is inlined).
+  var ico = function (name, d) {
+    return '<iconify-icon icon="lucide:' + name + '"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="' + d + '"/></svg></iconify-icon>';
+  };
   cl.addEventListener("click", function(){
     var url = (window.location.href.indexOf("http") === 0 ? window.location.href : "https://www.boostronixx.com/blog/branding-vs-marketing/");
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){
-      cl.innerHTML = '<iconify-icon icon="lucide:check"></iconify-icon>';
-      setTimeout(function(){ cl.innerHTML = '<iconify-icon icon="lucide:link"></iconify-icon>'; }, 1500);
+      cl.innerHTML = ico("check", "M20 6L9 17l-5-5");
+      setTimeout(function(){ cl.innerHTML = ico("link", "m11 6l1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13m-5 5l-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11m3 4l6-6"); }, 1500);
     }).catch(function(){});
   });
 })();

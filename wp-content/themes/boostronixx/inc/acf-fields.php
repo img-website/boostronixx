@@ -22,11 +22,235 @@ function bx_register_acf_fields() {
 		return;
 	}
 
+	$d   = bx_home_defaults();
+	$tab = function ( $key, $label ) {
+		return array( 'key' => $key, 'label' => $label, 'type' => 'tab' );
+	};
+	$txt = function ( $name, $label, $key = '', $extra = array() ) use ( $d ) {
+		return array_merge(
+			array(
+				'key'           => $key ? $key : 'f_' . $name,
+				'name'          => $name,
+				'label'         => $label,
+				'type'          => 'text',
+				'default_value' => isset( $d[ $name ] ) && is_string( $d[ $name ] ) ? $d[ $name ] : '',
+			),
+			$extra
+		);
+	};
+	$area = function ( $name, $label, $key = '', $rows = 4, $extra = array() ) use ( $d ) {
+		return array_merge(
+			array(
+				'key'           => $key ? $key : 'f_' . $name,
+				'name'          => $name,
+				'label'         => $label,
+				'type'          => 'textarea',
+				'rows'          => $rows,
+				'default_value' => isset( $d[ $name ] ) && is_string( $d[ $name ] ) ? $d[ $name ] : '',
+			),
+			$extra
+		);
+	};
+	$keep = 'Leave empty to keep the default rows shown on the site.';
+
+	$fields = array(
+		// ---------------- HERO ----------------
+		$tab( 'tab_hero', 'Hero' ),
+		$txt( 'hero_h1', 'H1 (main page heading for Google)', 'f_hero_h1', array( 'instructions' => 'The page\'s only H1. Hidden on screen (read by Google and screen readers); the big animated line below is the visible headline.' ) ),
+		$txt( 'hero_heading', 'Big animated line (text before the rotating word)', 'f_hero_heading', array( 'instructions' => 'Display text, not a heading tag.' ) ),
+		$area( 'hero_rotating_words', 'Rotating words', 'f_hero_words', 4, array( 'instructions' => 'One per line. They cycle after the big line.' ) ),
+		$area( 'hero_subheading', 'Intro paragraph', 'f_hero_sub' ),
+		array( 'key' => 'f_hero_cta1', 'name' => 'hero_cta_primary', 'label' => 'Primary button', 'type' => 'link', 'return_format' => 'array' ),
+		array( 'key' => 'f_hero_cta2', 'name' => 'hero_cta_secondary', 'label' => 'Secondary button', 'type' => 'link', 'return_format' => 'array' ),
+		array( 'key' => 'f_stat_eyebrow', 'name' => 'hero_stat_eyebrow', 'label' => 'Stat card — label', 'type' => 'text', 'default_value' => 'Businesses grown' ),
+		array( 'key' => 'f_stat_number', 'name' => 'hero_stat_number', 'label' => 'Stat card — number', 'type' => 'number', 'default_value' => 35 ),
+		array( 'key' => 'f_stat_suffix', 'name' => 'hero_stat_suffix', 'label' => 'Stat card — number suffix', 'type' => 'text', 'default_value' => '+' ),
+		array( 'key' => 'f_stat_caption', 'name' => 'hero_stat_caption', 'label' => 'Stat card — caption', 'type' => 'text', 'default_value' => 'happy clients & counting' ),
+		array( 'key' => 'f_stat_tags', 'name' => 'hero_stat_tags', 'label' => 'Stat card — tags', 'instructions' => 'One per line.', 'type' => 'textarea', 'rows' => 4, 'default_value' => "SEO\nSocial\nAds\nWeb" ),
+
+		// ---------------- CLIENT MARQUEE ----------------
+		$tab( 'tab_marquee', 'Client names strip' ),
+		$area( 'marquee_brands', 'Client names', 'f_marquee', 9, array( 'instructions' => 'One per line, in the order they should scroll.' ) ),
+
+		// ---------------- INDUSTRIES ----------------
+		$tab( 'tab_industries', 'Industries' ),
+		$txt( 'industries_eyebrow', 'Eyebrow', 'f_ind_eyebrow' ),
+		$txt( 'industries_heading', 'Heading (H2)', 'f_ind_heading' ),
+		$area( 'industries_intro', 'Intro line', 'f_industries_intro', 2 ),
+		array(
+			'key'          => 'f_industries_cards',
+			'name'         => 'industries_cards',
+			'label'        => 'Industries',
+			'instructions' => $keep . ' The small illustration follows the industry name (school, real estate, hospital, anything else = D2C).',
+			'type'         => 'repeater',
+			'layout'       => 'block',
+			'max'          => 6,
+			'button_label' => 'Add industry',
+			'sub_fields'   => array(
+				array( 'key' => 'f_indc_name', 'name' => 'name', 'label' => 'Industry (H3)', 'type' => 'text' ),
+				array( 'key' => 'f_indc_label', 'name' => 'label', 'label' => 'Outcome label', 'type' => 'text' ),
+				array( 'key' => 'f_indc_text', 'name' => 'text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 4 ),
+				array( 'key' => 'f_indc_lt', 'name' => 'link_text', 'label' => 'Link text', 'type' => 'text' ),
+				array( 'key' => 'f_indc_lu', 'name' => 'link_url', 'label' => 'Link URL', 'type' => 'text' ),
+			),
+		),
+		array( 'key' => 'f_ind_button', 'name' => 'industries_button', 'label' => 'Button', 'type' => 'link', 'return_format' => 'array' ),
+
+		// ---------------- SERVICES ----------------
+		$tab( 'tab_services', 'Services' ),
+		array( 'key' => 'f_svc_note', 'label' => 'Note', 'type' => 'message', 'message' => 'The animated preview next to each service is part of the design. Tags: one per line (the SEO tags are fixed in the design).' ),
+		$txt( 'services_eyebrow', 'Eyebrow', 'f_svc_eyebrow' ),
+		$txt( 'services_heading', 'Heading (H2)', 'f_svc_heading' ),
+		$area( 'services_intro', 'Intro paragraph', 'f_services_intro', 3 ),
+	);
+
+	$svcs = array(
+		array( 1, '01 · Digital Marketing', 'f_svc1', true ),
+		array( 2, '02 · SEO', 'f_svc2', false ),
+		array( 3, '03 · Social Media', 'f_svc3', true ),
+		array( 4, '04 · Performance', 'f_svc4', true ),
+		array( 7, '05 · Website', 'f_svc7', true ),
+		array( 6, '06 · UI/UX', 'f_svc6', true ),
+	);
+	foreach ( $svcs as $s ) {
+		list( $n, $label, $title_key, $has_tags ) = $s;
+		$fields[] = $txt( 'svc' . $n . '_title', $label . ' — headline (H3)', $title_key );
+		$fields[] = $area( 'svc' . $n . '_text', $label . ' — text', '', 4 );
+		if ( $has_tags ) {
+			$fields[] = $area( 'svc' . $n . '_tags', $label . ' — tags', '', 4 );
+		}
+		$fields[] = $txt( 'svc' . $n . '_link', $label . ' — link text' );
+	}
+
+	$fields = array_merge(
+		$fields,
+		array(
+			// ---------------- WHY US ----------------
+			$tab( 'tab_whyus', 'Why BoostronixX' ),
+			$txt( 'whyus_eyebrow', 'Eyebrow', 'f_wu_eyebrow' ),
+			$txt( 'whyus_heading', 'Heading (H2)', 'f_wu_heading' ),
+			$area( 'whyus_intro', 'Intro', 'f_whyus_intro', 3 ),
+			array(
+				'key'          => 'f_whyus_cards',
+				'name'         => 'whyus_cards',
+				'label'        => 'Reason cards',
+				'instructions' => $keep . ' If the link text appears in the card text, that phrase becomes the link.',
+				'type'         => 'repeater',
+				'layout'       => 'block',
+				'max'          => 4,
+				'button_label' => 'Add card',
+				'sub_fields'   => array(
+					array( 'key' => 'f_wuc_title', 'name' => 'title', 'label' => 'Title (H3)', 'type' => 'text' ),
+					array( 'key' => 'f_wuc_text', 'name' => 'text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 4 ),
+					array( 'key' => 'f_wuc_lt', 'name' => 'link_text', 'label' => 'Link text (optional)', 'type' => 'text' ),
+					array( 'key' => 'f_wuc_lu', 'name' => 'link_url', 'label' => 'Link URL (optional)', 'type' => 'text' ),
+				),
+			),
+
+			// ---------------- WORK ----------------
+			$tab( 'tab_work', 'Work' ),
+			array( 'key' => 'f_work_eyebrow', 'name' => 'work_eyebrow', 'label' => 'Eyebrow', 'type' => 'text', 'default_value' => 'Selected work' ),
+			array( 'key' => 'f_work_heading', 'name' => 'work_heading', 'label' => 'Heading', 'type' => 'text', 'default_value' => 'Our latest projects' ),
+			array( 'key' => 'f_work_button', 'name' => 'work_button', 'label' => 'Button', 'type' => 'link', 'return_format' => 'array' ),
+			array(
+				'key'          => 'f_work_items',
+				'name'         => 'work_projects',
+				'label'        => 'Projects',
+				'instructions' => 'Leave empty to keep the current defaults.',
+				'type'         => 'repeater',
+				'layout'       => 'block',
+				'button_label' => 'Add project',
+				'sub_fields'   => array(
+					array( 'key' => 'f_wk_title', 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
+					array( 'key' => 'f_wk_sub', 'name' => 'subtitle', 'label' => 'Subtitle', 'type' => 'text' ),
+					array( 'key' => 'f_wk_link', 'name' => 'link', 'label' => 'Link', 'type' => 'page_link', 'allow_null' => 1, 'allow_archives' => 0 ),
+					array( 'key' => 'f_wk_img', 'name' => 'image', 'label' => 'Image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'medium' ),
+				),
+			),
+
+			// ---------------- PROCESS ----------------
+			$tab( 'tab_process', 'Our process' ),
+			$txt( 'process_eyebrow', 'Eyebrow' ),
+			$txt( 'process_heading', 'Heading (H2)' ),
+			$area( 'process_intro', 'Intro', '', 3 ),
+			array(
+				'key'          => 'f_process_steps',
+				'name'         => 'process_steps',
+				'label'        => 'Steps',
+				'instructions' => $keep,
+				'type'         => 'repeater',
+				'layout'       => 'block',
+				'max'          => 6,
+				'button_label' => 'Add step',
+				'sub_fields'   => array(
+					array( 'key' => 'f_ps_title', 'name' => 'title', 'label' => 'Step title (H3)', 'type' => 'text' ),
+					array( 'key' => 'f_ps_text', 'name' => 'text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 3 ),
+				),
+			),
+
+			// ---------------- GOOGLE REVIEWS ----------------
+			$tab( 'tab_reviews', 'Google reviews' ),
+			$txt( 'reviews_eyebrow', 'Eyebrow' ),
+			$txt( 'reviews_heading', 'Heading (H2)' ),
+			$txt( 'reviews_rating', 'Overall rating (as on Google)', '', array( 'instructions' => 'For example 4.8' ) ),
+			array( 'key' => 'f_reviews_count', 'name' => 'reviews_count', 'label' => 'Number of Google reviews', 'type' => 'number', 'default_value' => $d['reviews_count'] ),
+			$txt( 'reviews_profile_url', 'Google profile link ("See all reviews")', '', array( 'type' => 'url' ) ),
+			$txt( 'reviews_write_url', '"Write a review" link', '', array( 'type' => 'url' ) ),
+			array(
+				'key'          => 'f_reviews',
+				'name'         => 'reviews',
+				'label'        => 'Reviews',
+				'instructions' => 'Copy reviews word for word from the Google Business Profile. ' . $keep,
+				'type'         => 'repeater',
+				'layout'       => 'block',
+				'button_label' => 'Add review',
+				'sub_fields'   => array(
+					array( 'key' => 'f_rv_name', 'name' => 'name', 'label' => 'Reviewer name', 'type' => 'text' ),
+					array( 'key' => 'f_rv_stars', 'name' => 'stars', 'label' => 'Stars', 'type' => 'number', 'min' => 1, 'max' => 5, 'default_value' => 5 ),
+					array( 'key' => 'f_rv_text', 'name' => 'text', 'label' => 'Review text', 'type' => 'textarea', 'rows' => 4 ),
+				),
+			),
+
+			// ---------------- INSIGHTS ----------------
+			$tab( 'tab_insights', 'Insights' ),
+			array( 'key' => 'f_ins_eyebrow', 'name' => 'insights_eyebrow', 'label' => 'Eyebrow', 'type' => 'text', 'default_value' => 'Insights' ),
+			array( 'key' => 'f_ins_heading', 'name' => 'insights_heading', 'label' => 'Heading', 'type' => 'text', 'default_value' => 'Ideas on digital marketing & growth' ),
+			array( 'key' => 'f_ins_note', 'label' => 'Articles', 'type' => 'message', 'message' => 'The 3 cards below the heading are pulled automatically from your latest blog posts — no editing needed here.' ),
+
+			// ---------------- FAQ ----------------
+			$tab( 'tab_faq', 'FAQ' ),
+			array( 'key' => 'f_faq_eyebrow', 'name' => 'faq_eyebrow', 'label' => 'Eyebrow', 'type' => 'text', 'default_value' => 'FAQ' ),
+			array( 'key' => 'f_faq_heading', 'name' => 'faq_heading', 'label' => 'Heading', 'type' => 'text', 'default_value' => 'Questions, answered' ),
+			array(
+				'key'          => 'f_faq_items',
+				'name'         => 'faq_items',
+				'label'        => 'FAQ items',
+				'instructions' => 'The FAQ schema for Google is built from these rows automatically. ' . $keep,
+				'type'         => 'repeater',
+				'layout'       => 'block',
+				'button_label' => 'Add FAQ',
+				'sub_fields'   => array(
+					array( 'key' => 'f_faq_q', 'name' => 'question', 'label' => 'Question', 'type' => 'text' ),
+					array( 'key' => 'f_faq_a', 'name' => 'answer', 'label' => 'Answer', 'type' => 'textarea', 'rows' => 3 ),
+				),
+			),
+
+			// ---------------- CTA ----------------
+			$tab( 'tab_cta', 'Call to action' ),
+			array( 'key' => 'f_cta_heading', 'name' => 'cta_heading', 'label' => 'Heading', 'type' => 'text', 'default_value' => 'Ready to build something great together?' ),
+			array( 'key' => 'f_cta_text', 'name' => 'cta_text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 4, 'default_value' => $d['cta_text'] ),
+			array( 'key' => 'f_cta_button', 'name' => 'cta_button', 'label' => 'Button', 'type' => 'link', 'return_format' => 'array' ),
+			array( 'key' => 'f_cta_phone', 'name' => 'cta_phone', 'label' => 'Phone (display)', 'type' => 'text', 'default_value' => '+91 80582 12202' ),
+			array( 'key' => 'f_cta_email', 'name' => 'cta_email', 'label' => 'Email', 'type' => 'email', 'default_value' => 'boostronixx@gmail.com' ),
+			array( 'key' => 'f_cta_hours', 'name' => 'cta_hours', 'label' => 'Hours line', 'type' => 'text', 'default_value' => 'Mon–Sat, 9:30 AM–7 PM IST' ),
+		)
+	);
+
 	acf_add_local_field_group(
 		array(
-			'key'      => 'group_home',
-			'title'    => 'Home Page Content',
-			'location' => array(
+			'key'        => 'group_home',
+			'title'      => 'Home Page Content',
+			'location'   => array(
 				array(
 					array(
 						'param'    => 'page_type',
@@ -38,538 +262,7 @@ function bx_register_acf_fields() {
 			'menu_order' => 0,
 			'position'   => 'normal',
 			'style'      => 'default',
-			'fields'     => array(
-
-				// ---------------- HERO TAB ----------------
-				array(
-					'key'   => 'tab_hero',
-					'label' => 'Hero',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_hero_badge',
-					'name'          => 'hero_badge',
-					'label'         => 'Badge text',
-					'type'          => 'text',
-					'default_value' => 'Digital marketing agency · Jaipur, India',
-				),
-				array(
-					'key'           => 'f_hero_heading',
-					'name'          => 'hero_heading',
-					'label'         => 'Heading (line before the animated word)',
-					'type'          => 'text',
-					'default_value' => 'Digital marketing in Jaipur that',
-				),
-				array(
-					'key'           => 'f_hero_words',
-					'name'          => 'hero_rotating_words',
-					'label'         => 'Rotating words',
-					'instructions'  => 'One per line. These cycle in the heading after "' . 'Digital marketing in Jaipur that".',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => "gets you found\nbrings leads\nconverts\nscales",
-				),
-				array(
-					'key'           => 'f_hero_sub',
-					'name'          => 'hero_subheading',
-					'label'         => 'Subheading',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => 'BoostronixX is a digital marketing agency in Jaipur — SEO, social media, performance ads and websites from one team, built to bring you customers, not vanity metrics.',
-				),
-				array(
-					'key'           => 'f_hero_cta1',
-					'name'          => 'hero_cta_primary',
-					'label'         => 'Primary button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-				array(
-					'key'           => 'f_hero_cta2',
-					'name'          => 'hero_cta_secondary',
-					'label'         => 'Secondary button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-				array(
-					'key'           => 'f_stat_eyebrow',
-					'name'          => 'hero_stat_eyebrow',
-					'label'         => 'Stat card — label',
-					'type'          => 'text',
-					'default_value' => 'Businesses grown',
-				),
-				array(
-					'key'           => 'f_stat_number',
-					'name'          => 'hero_stat_number',
-					'label'         => 'Stat card — number',
-					'type'          => 'number',
-					'default_value' => 35,
-				),
-				array(
-					'key'           => 'f_stat_suffix',
-					'name'          => 'hero_stat_suffix',
-					'label'         => 'Stat card — number suffix',
-					'type'          => 'text',
-					'default_value' => '+',
-				),
-				array(
-					'key'           => 'f_stat_caption',
-					'name'          => 'hero_stat_caption',
-					'label'         => 'Stat card — caption',
-					'type'          => 'text',
-					'default_value' => 'happy clients & counting',
-				),
-				array(
-					'key'           => 'f_stat_tags',
-					'name'          => 'hero_stat_tags',
-					'label'         => 'Stat card — tags',
-					'instructions'  => 'One per line.',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => "SEO\nSocial\nAds\nWeb",
-				),
-
-				// ---------------- FAQ TAB ----------------
-				array(
-					'key'   => 'tab_faq',
-					'label' => 'FAQ',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_faq_eyebrow',
-					'name'          => 'faq_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'FAQ',
-				),
-				array(
-					'key'           => 'f_faq_heading',
-					'name'          => 'faq_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Questions, answered',
-				),
-				array(
-					'key'          => 'f_faq_items',
-					'name'         => 'faq_items',
-					'label'        => 'FAQ items',
-					'instructions' => 'Leave empty to keep the current default questions.',
-					'type'         => 'repeater',
-					'layout'       => 'block',
-					'button_label' => 'Add FAQ',
-					'sub_fields'   => array(
-						array(
-							'key'   => 'f_faq_q',
-							'name'  => 'question',
-							'label' => 'Question',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'f_faq_a',
-							'name'  => 'answer',
-							'label' => 'Answer',
-							'type'  => 'textarea',
-							'rows'  => 3,
-						),
-					),
-				),
-
-				// ---------------- CTA TAB ----------------
-				array(
-					'key'   => 'tab_cta',
-					'label' => 'Call to action',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_cta_heading',
-					'name'          => 'cta_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Ready to build something great together?',
-				),
-				array(
-					'key'           => 'f_cta_text',
-					'name'          => 'cta_text',
-					'label'         => 'Text',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => 'Real estate, school, D2C or healthcare brand ready to scale — BoostronixX is your digital marketing partner in Jaipur, trusted as one of the best digital marketing agencies in Jaipur for ROI-driven, affordable growth. Book a free strategy call today.',
-				),
-				array(
-					'key'           => 'f_cta_button',
-					'name'          => 'cta_button',
-					'label'         => 'Button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-				array(
-					'key'           => 'f_cta_phone',
-					'name'          => 'cta_phone',
-					'label'         => 'Phone (display)',
-					'type'          => 'text',
-					'default_value' => '+91 80582 12202',
-				),
-				array(
-					'key'           => 'f_cta_email',
-					'name'          => 'cta_email',
-					'label'         => 'Email',
-					'type'          => 'email',
-					'default_value' => 'boostronixx@gmail.com',
-				),
-				array(
-					'key'           => 'f_cta_hours',
-					'name'          => 'cta_hours',
-					'label'         => 'Hours line',
-					'type'          => 'text',
-					'default_value' => 'Mon–Fri, 9 AM–7 PM IST',
-				),
-
-				// ---------------- INSIGHTS TAB ----------------
-				array(
-					'key'   => 'tab_insights',
-					'label' => 'Insights',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_ins_eyebrow',
-					'name'          => 'insights_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Insights',
-				),
-				array(
-					'key'           => 'f_ins_heading',
-					'name'          => 'insights_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Ideas on digital marketing & growth',
-				),
-				array(
-					'key'     => 'f_ins_note',
-					'label'   => 'Articles',
-					'type'    => 'message',
-					'message' => 'The 3 cards below the heading are pulled automatically from your latest blog posts — no editing needed here.',
-				),
-
-				// ---------------- TESTIMONIALS TAB ----------------
-				array(
-					'key'   => 'tab_testi',
-					'label' => 'Testimonials',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_testi_eyebrow',
-					'name'          => 'testimonials_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Results clients trust',
-				),
-				array(
-					'key'           => 'f_testi_heading',
-					'name'          => 'testimonials_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Businesses that grew with us',
-				),
-				array(
-					'key'          => 'f_testi_items',
-					'name'         => 'testimonials',
-					'label'        => 'Testimonials',
-					'instructions' => 'Leave empty to keep the current default testimonials.',
-					'type'         => 'repeater',
-					'layout'       => 'block',
-					'button_label' => 'Add testimonial',
-					'sub_fields'   => array(
-						array(
-							'key'   => 'f_t_quote',
-							'name'  => 'quote',
-							'label' => 'Quote',
-							'type'  => 'textarea',
-							'rows'  => 3,
-						),
-						array(
-							'key'   => 'f_t_name',
-							'name'  => 'name',
-							'label' => 'Name',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'f_t_role',
-							'name'  => 'role',
-							'label' => 'Role / company',
-							'type'  => 'text',
-						),
-						array(
-							'key'           => 'f_t_avatar',
-							'name'          => 'avatar',
-							'label'         => 'Avatar',
-							'type'          => 'image',
-							'return_format' => 'array',
-							'preview_size'  => 'thumbnail',
-						),
-					),
-				),
-
-				// ---------------- ABOUT TAB ----------------
-				array(
-					'key'   => 'tab_about',
-					'label' => 'About',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_ab_eyebrow',
-					'name'          => 'about_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Get to know us',
-				),
-				array(
-					'key'           => 'f_ab_heading',
-					'name'          => 'about_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'A digital marketing team that thinks like your growth partner',
-				),
-				array(
-					'key'           => 'f_ab_text',
-					'name'          => 'about_text',
-					'label'         => 'Text',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => "BoostronixX turns search, social and ads into steady enquiries. We combine strategy, creativity and performance marketing to deliver consistent results — whether you're a start-up finding your footing or an established business ready to scale.",
-				),
-				array(
-					'key'           => 'f_ab_points',
-					'name'          => 'about_points',
-					'label'         => 'Bullet points',
-					'instructions'  => 'One per line.',
-					'type'          => 'textarea',
-					'rows'          => 4,
-					'default_value' => "Strategy-first, creative-led\nTransparent, tracked ROI\nIn-house design & dev\nAI + data optimisation",
-				),
-				array(
-					'key'          => 'f_ab_stats',
-					'name'         => 'about_stats',
-					'label'        => 'Stats',
-					'instructions' => 'Leave empty to keep the current defaults.',
-					'type'         => 'repeater',
-					'layout'       => 'table',
-					'button_label' => 'Add stat',
-					'sub_fields'   => array(
-						array(
-							'key'   => 'f_ab_stat_label',
-							'name'  => 'label',
-							'label' => 'Label',
-							'type'  => 'text',
-						),
-						array(
-							'key'   => 'f_ab_stat_value',
-							'name'  => 'value',
-							'label' => 'Value',
-							'type'  => 'text',
-						),
-					),
-				),
-				array(
-					'key'           => 'f_ab_button',
-					'name'          => 'about_button',
-					'label'         => 'Button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-
-				// ---------------- WHY US TAB ----------------
-				array(
-					'key'   => 'tab_whyus',
-					'label' => 'Why us',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_wu_eyebrow',
-					'name'          => 'whyus_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Why BoostronixX',
-				),
-				array(
-					'key'           => 'f_wu_heading',
-					'name'          => 'whyus_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Outcomes, not vanity metrics — from a digital marketing agency in Jaipur',
-				),
-				array(
-					'key'           => 'f_wu_res_label',
-					'name'          => 'whyus_result_label',
-					'label'         => 'Big stat — label',
-					'type'          => 'text',
-					'default_value' => 'Avg. client result',
-				),
-				array(
-					'key'           => 'f_wu_res_num',
-					'name'          => 'whyus_result_number',
-					'label'         => 'Big stat — number (%)',
-					'type'          => 'number',
-					'default_value' => 65,
-				),
-				array(
-					'key'           => 'f_wu_res_text',
-					'name'          => 'whyus_result_text',
-					'label'         => 'Big stat — caption',
-					'type'          => 'textarea',
-					'rows'          => 3,
-					'default_value' => 'average year-on-year sales growth reported by our clients across Jaipur and beyond.',
-				),
-				array(
-					'key'           => 'f_wu_exp',
-					'name'          => 'whyus_exp_number',
-					'label'         => 'In-house (%) — shown under the "In-house" stat',
-					'type'          => 'number',
-					'default_value' => 100,
-				),
-				array(
-					'key'           => 'f_wu_clients',
-					'name'          => 'whyus_clients_number',
-					'label'         => 'Clients',
-					'type'          => 'number',
-					'default_value' => 35,
-				),
-				array(
-					'key'           => 'f_wu_quote',
-					'name'          => 'whyus_quote',
-					'label'         => 'Quote',
-					'type'          => 'text',
-					'default_value' => "They don't just deliver services — they become your growth partners.",
-				),
-
-				// ---------------- CLIENT MARQUEE TAB ----------------
-				array(
-					'key'   => 'tab_marquee',
-					'label' => 'Client marquee',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_marquee',
-					'name'          => 'marquee_brands',
-					'label'         => 'Brand names',
-					'instructions'  => 'One per line — they scroll in the strip under the hero.',
-					'type'          => 'textarea',
-					'rows'          => 8,
-					'default_value' => "UrbanCraft\nGreenLeaf\nTechFlow\nBella Vita\nAurum Realty\nSilhouette\nFinEdge\nNutriFresh",
-				),
-
-				// ---------------- WORK TAB ----------------
-				array(
-					'key'   => 'tab_work',
-					'label' => 'Work',
-					'type'  => 'tab',
-				),
-				array(
-					'key'           => 'f_work_eyebrow',
-					'name'          => 'work_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Selected work',
-				),
-				array(
-					'key'           => 'f_work_heading',
-					'name'          => 'work_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Our latest projects',
-				),
-				array(
-					'key'           => 'f_work_button',
-					'name'          => 'work_button',
-					'label'         => 'Button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-				array(
-					'key'          => 'f_work_items',
-					'name'         => 'work_projects',
-					'label'        => 'Projects',
-					'instructions' => 'Leave empty to keep the current defaults.',
-					'type'         => 'repeater',
-					'layout'       => 'block',
-					'button_label' => 'Add project',
-					'sub_fields'   => array(
-						array( 'key' => 'f_wk_title', 'name' => 'title', 'label' => 'Title', 'type' => 'text' ),
-						array( 'key' => 'f_wk_sub', 'name' => 'subtitle', 'label' => 'Subtitle', 'type' => 'text' ),
-						array( 'key' => 'f_wk_link', 'name' => 'link', 'label' => 'Link', 'type' => 'page_link', 'allow_null' => 1, 'allow_archives' => 0 ),
-						array( 'key' => 'f_wk_img', 'name' => 'image', 'label' => 'Image', 'type' => 'image', 'return_format' => 'array', 'preview_size' => 'medium' ),
-					),
-				),
-
-				// ---------------- INDUSTRIES TAB ----------------
-				array(
-					'key'   => 'tab_industries',
-					'label' => 'Industries',
-					'type'  => 'tab',
-				),
-				array(
-					'key'     => 'f_ind_note',
-					'label'   => 'Note',
-					'type'    => 'message',
-					'message' => 'The 4 animated industry cards are part of the design. Here you can edit the section heading and button.',
-				),
-				array(
-					'key'           => 'f_ind_eyebrow',
-					'name'          => 'industries_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'Industries we empower',
-				),
-				array(
-					'key'           => 'f_ind_heading',
-					'name'          => 'industries_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => 'Growth strategy, tailored to your sector',
-				),
-				array(
-					'key'           => 'f_ind_button',
-					'name'          => 'industries_button',
-					'label'         => 'Button',
-					'type'          => 'link',
-					'return_format' => 'array',
-				),
-
-				// ---------------- SERVICES SHOWCASE TAB ----------------
-				array(
-					'key'   => 'tab_services',
-					'label' => 'Services showcase',
-					'type'  => 'tab',
-				),
-				array(
-					'key'     => 'f_svc_note',
-					'label'   => 'Note',
-					'type'    => 'message',
-					'message' => 'Each service\'s animated preview and detailed copy live on its own service page. Here you can edit the section heading and the 6 service headlines.',
-				),
-				array(
-					'key'           => 'f_svc_eyebrow',
-					'name'          => 'services_eyebrow',
-					'label'         => 'Eyebrow',
-					'type'          => 'text',
-					'default_value' => 'What we do — and how it looks',
-				),
-				array(
-					'key'           => 'f_svc_heading',
-					'name'          => 'services_heading',
-					'label'         => 'Heading',
-					'type'          => 'text',
-					'default_value' => "Every service, shown the way we'd build it for you",
-				),
-				array( 'key' => 'f_svc1', 'name' => 'svc1_title', 'label' => '01 · Digital Marketing — headline', 'type' => 'text', 'default_value' => 'Full-funnel growth you can actually measure' ),
-				array( 'key' => 'f_svc2', 'name' => 'svc2_title', 'label' => '02 · SEO — headline', 'type' => 'text', 'default_value' => 'Rank on Google — and get cited by AI' ),
-				array( 'key' => 'f_svc3', 'name' => 'svc3_title', 'label' => '03 · Social — headline', 'type' => 'text', 'default_value' => 'Feeds that turn followers into customers' ),
-				array( 'key' => 'f_svc4', 'name' => 'svc4_title', 'label' => '04 · Performance — headline', 'type' => 'text', 'default_value' => 'Every rupee tracked, optimised and accountable' ),
-				// Showcase order: Website is shown 5th and UI/UX 6th. Field
-				// names stay with their blocks, so saved headlines follow the move.
-				array( 'key' => 'f_svc7', 'name' => 'svc7_title', 'label' => '05 · Website — headline', 'type' => 'text', 'default_value' => 'Fast, responsive sites that load and convert' ),
-				array( 'key' => 'f_svc6', 'name' => 'svc6_title', 'label' => '06 · UI/UX — headline', 'type' => 'text', 'default_value' => 'From rough wireframe to interface that converts' ),
-			),
+			'fields'     => $fields,
 		)
 	);
 }
@@ -585,42 +278,11 @@ function bx_lines( $value ) {
 }
 
 /**
- * Render the Home FAQ accordion items from ACF (faq_items repeater), falling
- * back to the original default questions when the repeater is empty / ACF off.
+ * Render the Home FAQ accordion items (ACF faq_items, else the v2 defaults —
+ * see bx_home_faq_items(); the FAQPage schema uses the same rows).
  */
 function bx_home_render_faqs() {
-	$items    = array();
-	$defaults = array(
-		array(
-			'q' => 'Which services does BoostronixX offer?',
-			'a' => 'Digital marketing, SEO, social media marketing, performance marketing, website design and UI/UX design — strategy through execution, all in-house.',
-		),
-		array(
-			'q' => 'Where is BoostronixX located?',
-			'a' => 'Jaipur, Rajasthan, India — working with clients across India and internationally.',
-		),
-		array(
-			'q' => 'Which industries do you specialise in?',
-			'a' => 'Real estate, schools, D2C eCommerce and healthcare — our framework adapts to most growth-stage businesses.',
-		),
-		array(
-			'q' => 'How do we get started?',
-			'a' => "Book a free strategy call. We'll review your goals, share quick wins and propose a roadmap — no obligation.",
-		),
-	);
-
-	if ( function_exists( 'have_rows' ) && have_rows( 'faq_items' ) ) {
-		while ( have_rows( 'faq_items' ) ) {
-			the_row();
-			$items[] = array(
-				'q' => (string) get_sub_field( 'question' ),
-				'a' => (string) get_sub_field( 'answer' ),
-			);
-		}
-	}
-	if ( ! $items ) {
-		$items = $defaults;
-	}
+	$items = bx_home_faq_items();
 
 	foreach ( $items as $i => $it ) {
 		printf(
@@ -679,63 +341,32 @@ function bx_home_render_insights() {
 }
 
 /**
- * Render the Home testimonial slides from ACF (testimonials repeater),
- * falling back to the original defaults when empty / ACF off.
- */
-function bx_home_render_testimonials() {
-	$boy      = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/boy-avatar.avif';
-	$girl     = 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/girl-avatar.avif';
-	$defaults = array(
-		array( 'quote' => '"Boostronixx completely transformed our brand identity."', 'name' => 'Arjun Khanna', 'role' => 'Founder, UrbanCraft', 'avatar' => $boy ),
-		array( 'quote' => '"They became our growth partners — translated our vision into a powerful brand strategy. Our customer recall improved significantly."', 'name' => 'Kavita Nair', 'role' => 'Director, GreenLeaf Organics', 'avatar' => $girl ),
-		array( 'quote' => '"Data-driven strategy with creative excellence."', 'name' => 'Rajesh Menon', 'role' => 'CEO, TechFlow Solutions', 'avatar' => $boy ),
-		array( 'quote' => '"From logo to website to social — everything was cohesive and on-brand."', 'name' => 'Vikram Rathore', 'role' => 'MD, Aurum Realty', 'avatar' => $boy ),
-		array( 'quote' => '"We approached them with a vague idea and got a concrete brand identity — delivered ahead of schedule."', 'name' => 'Anjali Deshmukh', 'role' => 'Founder, Silhouette Studio', 'avatar' => $girl ),
-		array( 'quote' => '"They understood our budget but never compromised on quality. The branding helped us pitch investors."', 'name' => 'Suresh Iyer', 'role' => 'Director, FinEdge Capital', 'avatar' => $boy ),
-	);
-
-	$items = array();
-	if ( function_exists( 'have_rows' ) && have_rows( 'testimonials' ) ) {
-		while ( have_rows( 'testimonials' ) ) {
-			the_row();
-			$av     = get_sub_field( 'avatar' );
-			$av_url = ( is_array( $av ) && ! empty( $av['url'] ) ) ? $av['url'] : ( is_string( $av ) && $av ? $av : $boy );
-			$items[] = array(
-				'quote'  => (string) get_sub_field( 'quote' ),
-				'name'   => (string) get_sub_field( 'name' ),
-				'role'   => (string) get_sub_field( 'role' ),
-				'avatar' => $av_url,
-			);
-		}
-	}
-	if ( ! $items ) {
-		$items = $defaults;
-	}
-
-	$stars = str_repeat( '<iconify-icon icon="material-symbols:star-rounded"></iconify-icon>', 5 );
-	foreach ( $items as $t ) {
-		printf(
-			'<div class="tslide pr-5"><figure class="h-full bg-surface border border-line rounded-xl2 p-7 flex flex-col"><div class="flex gap-0.5 text-accent text-lg" role="img" aria-label="5 out of 5 stars">%s</div><blockquote class="mt-5 text-lg leading-relaxed grow">%s</blockquote><figcaption class="flex items-center gap-3 mt-7"><img width="48" height="48" src="%s" alt="%s" class="h-12 w-12 rounded-full object-cover" /><span><span class="block font-display">%s</span><span class="block text-sm text-ink-soft">%s</span></span></figcaption></figure></div>',
-			$stars,
-			esc_html( $t['quote'] ),
-			esc_url( $t['avatar'] ),
-			esc_attr( $t['name'] ),
-			esc_html( $t['name'] ),
-			esc_html( $t['role'] )
-		);
-	}
-}
-
-/**
  * Output one marquee row of brand names (name • name • …) from ACF/defaults.
  */
 function bx_home_marquee_row() {
-	$brands = bx_lines( bx_field( 'marquee_brands', false, "UrbanCraft\nGreenLeaf\nTechFlow\nBella Vita\nAurum Realty\nSilhouette\nFinEdge\nNutriFresh" ) );
+	$brands = bx_lines( bx_home_text( 'marquee_brands' ) );
 	$out    = '';
 	foreach ( $brands as $b ) {
-		$out .= '<span>' . esc_html( $b ) . '</span><span>•</span>';
+		$out .= '<span>' . esc_html( $b ) . '</span><span class="hx-mq-sep" aria-hidden="true">✳</span>';
 	}
 	echo $out; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped per item above.
+}
+
+/**
+ * Drop branding items from a "Website · Branding · SEO" style subtitle
+ * (branding is no longer offered as a service).
+ *
+ * @param string $subtitle Raw subtitle.
+ * @return string
+ */
+function bx_home_clean_subtitle( $subtitle ) {
+	$parts = array_filter(
+		array_map( 'trim', preg_split( '/\s*(?:·|\||•)\s*/u', $subtitle ) ),
+		function ( $p ) {
+			return '' !== $p && ! preg_match( '/\bbrand/i', $p );
+		}
+	);
+	return implode( ' · ', $parts );
 }
 
 /**
@@ -754,7 +385,7 @@ function bx_home_render_work() {
 			$img   = get_sub_field( 'image' );
 			$items[] = array(
 				'title'    => (string) get_sub_field( 'title' ),
-				'subtitle' => (string) get_sub_field( 'subtitle' ),
+				'subtitle' => bx_home_clean_subtitle( (string) get_sub_field( 'subtitle' ) ),
 				'url'      => (string) get_sub_field( 'link' ),
 				'img'      => ( is_array( $img ) && ! empty( $img['url'] ) ) ? $img['url'] : '',
 				'alt'      => ( is_array( $img ) && ! empty( $img['alt'] ) ) ? $img['alt'] : '',

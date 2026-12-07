@@ -26,6 +26,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string Raw JSON, or '' when the page has none.
  */
 function bx_page_schema_raw( $page_id ) {
+	// The home page's schema lives in the theme (inc/schema/front-page.json) so
+	// it can be reviewed and versioned; it replaces the imported meta copy.
+	if ( (int) $page_id && (int) get_option( 'page_on_front' ) === (int) $page_id ) {
+		$front = __DIR__ . '/schema/front-page.json';
+		if ( is_readable( $front ) ) {
+			return (string) file_get_contents( $front );
+		}
+	}
 	$schema = get_post_meta( $page_id, '_bx_schema', true );
 	if ( $schema ) {
 		return (string) $schema;
@@ -63,6 +71,10 @@ function bx_output_page_schema() {
 			if ( '' !== $q ) {
 				$bx_faqs[] = array( 'q' => $q, 'a' => isset( $bx_row[ $bx_a ] ) ? (string) $bx_row[ $bx_a ] : '' );
 			}
+		}
+		// The home FAQ shows default rows when the repeater is empty: match them.
+		if ( '__front' === $bx_faq_key && function_exists( 'bx_home_faq_items' ) ) {
+			$bx_faqs = bx_home_faq_items();
 		}
 		$schema = bx_schema_replace_faqpage( $schema, $bx_faqs );
 		if ( '' === $schema ) {

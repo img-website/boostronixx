@@ -1,0 +1,187 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService", "LocalBusiness"],
+      "@id": "https://www.boostronixx.com/#organization",
+      "name": "BoostronixX",
+      "alternateName": "BoostronixX – Digital Marketing Agency in Jaipur",
+      "url": "https://www.boostronixx.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.boostronixx.com/#logo",
+        "url": "https://boostronixx.s3.ap-south-1.amazonaws.com/wp-content/uploads/2026/04/boostronixx-full-logo.webp",
+        "contentUrl": "https://boostronixx.s3.ap-south-1.amazonaws.com/wp-content/uploads/2026/04/boostronixx-full-logo.webp",
+        "caption": "BoostronixX"
+      },
+      "image": { "@id": "https://www.boostronixx.com/#primaryimage" },
+      "description": "BoostronixX is a digital marketing agency in Jaipur for schools, hospitals, real estate and D2C brands, handling SEO, Google and Meta ads, social media and websites with one in-house team and a monthly lead report.",
+      "slogan": "Growth partner in Jaipur that scales schools, real estate, hospitals and D2C brands.",
+      "foundingDate": "2026-03-26",
+      "email": "boostronixx@gmail.com",
+      "telephone": "+91-80582-12202",
+      "priceRange": "₹15,000 – ₹2,50,000 per month",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Bank Transfer, UPI, Card",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "880, Rani Sati Nagar, Gautam Marg, Nirman Nagar",
+        "addressLocality": "Jaipur",
+        "addressRegion": "Rajasthan",
+        "postalCode": "302019",
+        "addressCountry": "IN"
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": 26.8842268, "longitude": 75.7434236 },
+      "hasMap": "https://maps.google.com/?cid=8393166036343723367",
+      "areaServed": [
+        { "@type": "City", "name": "Jaipur" },
+        { "@type": "State", "name": "Rajasthan" },
+        { "@type": "Country", "name": "India" }
+      ],
+      "knowsAbout": [
+        "Digital marketing",
+        "Search engine optimisation",
+        "Answer engine optimisation",
+        "Generative engine optimisation",
+        "Google Ads",
+        "Meta Ads",
+        "Social media marketing",
+        "Website design",
+        "School admission marketing",
+        "Real estate lead generation",
+        "Healthcare marketing",
+        "D2C ecommerce marketing"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:30",
+          "closes": "19:00"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-80582-12202",
+          "email": "boostronixx@gmail.com",
+          "contactType": "customer service",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/company/boostronixx",
+        "https://www.instagram.com/boostronixx_/",
+        "https://www.youtube.com/@boostronixx",
+        "https://www.facebook.com/boostronixx"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Digital Marketing Services",
+        "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/digital-marketing/#service" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/seo-services/#service" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/social-media-marketing/#service" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/performance-marketing/#service" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/website-design/#service" } },
+          { "@type": "Offer", "itemOffered": { "@id": "https://www.boostronixx.com/services/ui-ux-design/#service" } }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.boostronixx.com/#website",
+      "url": "https://www.boostronixx.com/",
+      "name": "BoostronixX",
+      "publisher": { "@id": "https://www.boostronixx.com/#organization" },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.boostronixx.com/#webpage",
+      "url": "https://www.boostronixx.com/",
+      "name": "AI-Powered Marketing & Growth Solutions in Jaipur | BoostronixX",
+      "description": "AI-powered marketing agency in Jaipur by BoostronixX for schools, real estate, hospitals and D2C brands. Grow online, reach more customers. Contact us today!",
+      "isPartOf": { "@id": "https://www.boostronixx.com/#website" },
+      "about": { "@id": "https://www.boostronixx.com/#organization" },
+      "primaryImageOfPage": { "@id": "https://www.boostronixx.com/#primaryimage" },
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://www.boostronixx.com/#primaryimage",
+        "url": "https://boostronixx.s3.ap-south-1.amazonaws.com/images/boostronixx-ai-powered-marketing-growth-solutions-jaipur.jpg",
+        "contentUrl": "https://boostronixx.s3.ap-south-1.amazonaws.com/images/boostronixx-ai-powered-marketing-growth-solutions-jaipur.jpg",
+        "width": 1200,
+        "height": 630,
+        "caption": "BoostronixX – Digital Marketing Agency in Jaipur"
+      },
+      "inLanguage": "en-IN",
+      "datePublished": "2026-03-01",
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/digital-marketing/#service",
+      "name": "Digital Marketing Services in Jaipur",
+      "serviceType": "Digital marketing",
+      "url": "https://www.boostronixx.com/services/digital-marketing/",
+      "description": "Complete digital marketing covering SEO, Google Ads, Meta Ads, social media, email and WhatsApp marketing, planned around one business goal with a single monthly report.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/seo-services/#service",
+      "name": "SEO, AEO & GEO Services in Jaipur",
+      "serviceType": "Search engine optimisation",
+      "url": "https://www.boostronixx.com/services/seo-services/",
+      "description": "On-page, technical and local SEO planned around your goals, plus AEO and GEO so ChatGPT, Perplexity and Google AI Overviews can quote your content.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/social-media-marketing/#service",
+      "name": "Social Media Marketing Services in Jaipur",
+      "serviceType": "Social media marketing",
+      "url": "https://www.boostronixx.com/services/social-media-marketing/",
+      "description": "Content calendars, post and reel design, paid social campaigns and community replies on Instagram, Facebook, LinkedIn and YouTube.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/performance-marketing/#service",
+      "name": "Performance Marketing Services in Jaipur",
+      "serviceType": "Performance marketing",
+      "url": "https://www.boostronixx.com/services/performance-marketing/",
+      "description": "Google Ads and Meta Ads run against a target cost per lead or sale, with conversion tracking, ongoing A/B tests and budget changes reported monthly.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/website-design/#service",
+      "name": "Website Design & Development in Jaipur",
+      "serviceType": "Website design",
+      "url": "https://www.boostronixx.com/services/website-design/",
+      "description": "Custom business websites, landing pages and online stores with fast load times, mobile-first layouts and an SEO-ready structure.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.boostronixx.com/services/ui-ux-design/#service",
+      "name": "UI/UX Design Services in Jaipur",
+      "serviceType": "UI/UX design",
+      "url": "https://www.boostronixx.com/services/ui-ux-design/",
+      "description": "User flows, wireframes, interactive prototypes and final UI screens for websites, apps and dashboards, handed to developers with clear specs.",
+      "provider": { "@id": "https://www.boostronixx.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Jaipur" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": []
+    }
+  ]
+}
