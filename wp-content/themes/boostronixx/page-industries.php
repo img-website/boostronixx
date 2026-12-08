@@ -28,7 +28,7 @@ $bx_ind_cta2_url = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['url'] ) 
 $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] ) ) ? $bx_ind_cta2['title'] : 'See all services';
 ?>
 
-<main id="main">
+<main id="top">
       <!-- HERO -->
       <section class="relative pt-24 sm:pt-28 pb-12 grid-lines overflow-hidden">
         <span class="orb orb-a" style="width:300px;height:300px;background:#fa5539;top:-30px;left:-50px" aria-hidden="true"></span>
@@ -77,7 +77,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
 
           <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
             <!-- ============ REAL ESTATE (wide) — skyline + leads ============ -->
-            <a href="/industries/real-estate/" class="icard reveal group md:col-span-2 lg:col-span-3 rounded-xl2 border border-line bg-paper p-5 sm:p-6 grid sm:grid-cols-2 gap-6 items-center" aria-label="Real estate marketing">
+            <a href="/industries/real-estate/" class="icard reveal group md:col-span-2 lg:col-span-3 rounded-xl2 border border-line bg-paper p-5 sm:p-6 grid sm:grid-cols-2 gap-6 items-center">
               <!-- visual: skyline + leads stat -->
               <div class="relative rounded-2xl bg-ink text-paper p-5 overflow-hidden min-h-[210px] flex flex-col">
                 <div class="absolute inset-0 grid-lines opacity-[0.08]" aria-hidden="true"></div>
@@ -111,7 +111,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
             </a>
 
             <!-- ============ SCHOOLS — admissions ring ============ -->
-            <a href="/industries/schools/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col" aria-label="School and admissions marketing">
+            <a href="/industries/schools/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col">
               <div class="rounded-2xl bg-surface border border-line p-5 min-h-[200px] flex flex-col">
                 <div class="flex items-center gap-3">
                   <svg viewBox="0 0 80 80" class="h-16 w-16 -rotate-90 shrink-0" aria-hidden="true">
@@ -134,7 +134,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
             </a>
 
             <!-- ============ D2C — product card + cart ============ -->
-            <a href="/industries/d2c-ecommerce/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col" data-delay="1" aria-label="D2C eCommerce marketing">
+            <a href="/industries/d2c-ecommerce/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col" data-delay="1">
               <div class="rounded-2xl bg-surface border border-line p-5 min-h-[200px] flex flex-col">
                 <div class="rounded-xl bg-paper border border-line p-3">
                   <div class="pop2 s1 rounded-lg h-20 bg-gradient-to-br from-accent/30 via-[#ff8a5c]/20 to-surface-2 grid place-items-center" aria-hidden="true"><iconify-icon icon="lucide:package" class="text-3xl text-accent/70"></iconify-icon></div>
@@ -155,7 +155,7 @@ $bx_ind_cta2_txt = ( is_array( $bx_ind_cta2 ) && ! empty( $bx_ind_cta2['title'] 
             </a>
 
             <!-- ============ HOSPITALS — heartbeat + appointments ============ -->
-            <a href="/industries/hospitals/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col" data-delay="2" aria-label="Hospital and healthcare marketing">
+            <a href="/industries/hospitals/" class="icard reveal group rounded-xl2 border border-line bg-paper p-5 flex flex-col" data-delay="2">
               <div class="relative rounded-2xl bg-ink text-paper p-5 overflow-hidden min-h-[200px] flex flex-col">
                 <div class="absolute inset-0 grid-lines opacity-[0.08]" aria-hidden="true"></div>
                 <div class="relative flex items-center justify-between">

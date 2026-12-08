@@ -44,7 +44,7 @@ get_header();
       <!-- ===================== AT A GLANCE ===================== -->
       <section class="py-12 sm:py-16 bg-surface border-b border-line">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-6"><?php echo esc_html( bx_field( 'pp_glance_heading', false, 'Your privacy at a glance' ) ); ?></p>
+          <h2 class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-6"><?php echo esc_html( bx_field( 'pp_glance_heading', false, 'Your privacy at a glance' ) ); ?></h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <?php bx_pp_render_glance(); ?>
           </div>

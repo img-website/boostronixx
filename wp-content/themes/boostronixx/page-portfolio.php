@@ -58,7 +58,7 @@ get_header();
 
       <!-- ===================== CATEGORY MARQUEE ===================== -->
       <section class="py-5 border-y border-line bg-surface overflow-hidden">
-        <div class="marquee text-ink/25">
+        <div class="marquee text-ink/60">
           <div class="flex items-center gap-10 pr-10 font-display text-lg tt">
             <span>Brand Identity</span><span class="text-accent">✶</span><span>SaaS Product Design</span><span class="text-accent">✶</span><span>Mobile Apps</span><span class="text-accent">✶</span><span>UI / UX</span><span class="text-accent">✶</span><span>Web Design</span><span class="text-accent">✶</span><span>Digital Marketing</span><span class="text-accent">✶</span>
           </div>

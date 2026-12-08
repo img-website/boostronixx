@@ -68,7 +68,7 @@ $bx_services_whyus_img_alt = ( is_array( $bx_services_whyus_img ) && ! empty( $b
 
       <!-- ===================== TOOLS MARQUEE (authority) ===================== -->
       <section class="py-5 border-y border-line bg-surface overflow-hidden">
-        <div class="marquee text-ink/45">
+        <div class="marquee text-ink/60">
           <div class="flex items-center gap-10 pr-10 text-2xl">
             <span class="inline-flex items-center gap-2 text-sm font-medium"><iconify-icon icon="simple-icons:googleanalytics"></iconify-icon> Analytics</span>
             <span class="inline-flex items-center gap-2 text-sm font-medium"><iconify-icon icon="simple-icons:googlesearchconsole"></iconify-icon> Search Console</span>

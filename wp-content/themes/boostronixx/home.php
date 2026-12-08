@@ -29,7 +29,7 @@ $bx_featured = ( 1 === $bx_paged && $bx_posts ) ? array_shift( $bx_posts ) : nul
 $bx_cats     = bx_ordered_blog_categories();
 ?>
 
-<main id="main">
+<main id="top">
       <!-- HERO -->
       <section class="relative pt-24 sm:pt-28 pb-10 grid-lines overflow-hidden">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -77,7 +77,7 @@ $bx_cats     = bx_ordered_blog_categories();
             <h2 class="reveal font-display text-2xl sm:text-3xl tt">Latest digital marketing, SEO &amp; branding insights</h2>
             <div id="chips" class="reveal flex flex-wrap gap-2" role="group" aria-label="Filter by category" data-delay="1">
               <?php $bx_all = get_permalink( get_option( 'page_for_posts' ) ); $bx_all = $bx_all ? $bx_all : home_url( '/blog/' ); ?>
-              <a href="<?php echo esc_url( $bx_all ); ?>" class="chip active rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="all" aria-pressed="true">All</a>
+              <a href="<?php echo esc_url( $bx_all ); ?>" class="chip active rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="all" aria-current="page">All</a>
               <?php foreach ( $bx_cats as $bx_cat ) : ?>
               <a href="<?php echo esc_url( get_category_link( $bx_cat->term_id ) ); ?>" class="chip rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="<?php echo esc_attr( $bx_cat->slug ); ?>"><?php echo esc_html( $bx_cat->name ); ?></a>
               <?php endforeach; ?>
@@ -89,7 +89,7 @@ $bx_cats     = bx_ordered_blog_categories();
             if ( $bx_posts ) :
                 foreach ( $bx_posts as $i => $bx_p ) :
                     setup_postdata( $GLOBALS['post'] = $bx_p ); // phpcs:ignore
-                    get_template_part( 'template-parts/blog-card', null, array( 'grad' => bx_blog_gradient( $i ) ) );
+                    get_template_part( 'template-parts/blog-card', null, array( 'grad' => bx_blog_gradient( $i ), 'eager' => ! $bx_featured && 0 === $i ) );
                 endforeach;
                 wp_reset_postdata();
             elseif ( ! $bx_featured ) :

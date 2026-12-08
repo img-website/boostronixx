@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="article">
+<main id="top">
       <article>
         <!-- ARTICLE HERO -->
         <header class="pt-24 sm:pt-28 pb-8 grid-lines">

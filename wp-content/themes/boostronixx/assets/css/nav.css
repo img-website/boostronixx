@@ -193,3 +193,104 @@
 	padding: 9px;
 	background-clip: content-box;
 }
+
+/* ---------- Text contrast (WCAG AA: 4.5:1 for small text) ----------
+ * The brand orange #fa5539 reaches only 3.3:1 on white and 3:1 on the beige
+ * surfaces, so small orange text on light backgrounds uses a deeper shade, and
+ * orange fills behind white text use the same #d93a1b as the home page buttons.
+ * Large display type (which only needs 3:1) and text on dark sections keep the
+ * bright brand orange. This file loads after the Tailwind build, so these
+ * unlayered rules take precedence over its utilities. */
+:root {
+	--bx-accent-ink: #c4321a;
+	--bx-accent-fill: #d93a1b;
+	--bx-muted-ink: #6b645a;
+}
+
+.text-accent {
+	color: var(--bx-accent-ink);
+}
+
+.bg-accent {
+	background-color: var(--bx-accent-fill);
+}
+
+/* Large type keeps the bright orange. */
+:is(h1, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl, [class*="text-[2"], [class*="text-[3"], [class*="text-[4"], [class*="text-[5"]) .text-accent,
+.text-accent:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl, .text-7xl, .text-8xl, .text-9xl) {
+	color: var(--color-accent, #fa5539);
+}
+
+/* Dark sections keep the bright orange (it has about 6:1 on near-black)... */
+:where(.bg-ink, .bg-black, [class*="bg-[#0"], [class*="bg-[#1"], .bx-page-performance-marketing main) .text-accent {
+	color: var(--color-accent, #fa5539);
+}
+
+/* ...unless the text sits on a light card inside that dark section. */
+:where(.bg-ink, .bg-black, [class*="bg-[#0"], [class*="bg-[#1"], .bx-page-performance-marketing main) :where(.bg-paper, .bg-white, .bg-surface) .text-accent {
+	color: var(--bx-accent-ink);
+}
+
+/* Muted grey captions and form labels: #8a8276 was 3.8:1 on white. */
+.bx-page-blog-post .prose figcaption,
+.bx-page-blog-post .field label,
+.bx-page-contact-us .field label {
+	color: var(--bx-muted-ink);
+}
+
+.bx-page-blog-post .field input:focus ~ label,
+.bx-page-blog-post .field input:not(:placeholder-shown) ~ label,
+.bx-page-blog-post .field textarea:focus ~ label,
+.bx-page-blog-post .field textarea:not(:placeholder-shown) ~ label,
+.bx-page-contact-us .field input:focus ~ label,
+.bx-page-contact-us .field input:not(:placeholder-shown) ~ label,
+.bx-page-contact-us .field textarea:focus ~ label,
+.bx-page-contact-us .field textarea:not(:placeholder-shown) ~ label,
+.bx-page-contact-us .field.float label {
+	color: var(--bx-accent-ink);
+}
+
+/* The Performance Marketing page has a dark body; give the shared footer its
+ * usual white background there so its grey text stays readable. */
+body.bx-page-performance-marketing > footer,
+body.bx-page-performance-marketing footer.border-t {
+	background-color: #fff;
+	color: #0a0a0a;
+}
+
+/* Faded marquee text (services and portfolio strips): 60% ink reaches 5:1 on
+ * the beige surface. Not in the Tailwind build, so defined here. */
+.text-ink\/60 {
+	color: rgb(10 10 10 / 0.6);
+}
+
+/* ---------- Hero content shows at once ----------
+ * .reveal starts at opacity 0 until app.js adds .in, so hero headings, intro
+ * text and forms stayed blank until the script had loaded. Each template's
+ * hero is the one section padded below the fixed header (pt-24); content there
+ * now paints straight away. Sections further down keep their fade-in, and
+ * .reveal.in still triggers the charts and counters inside the hero. */
+.pt-24 .reveal,
+.reveal.pt-24 {
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+
+/* ---------- Brand font fallback ----------
+ * "Bricolage Fallback" (defined inline in <head>, see bx_brand_font_face()) is
+ * Arial resized to the brand font's proportions, so the page does not reflow
+ * when Bricolage Grotesque finishes loading. body[class] also covers the page
+ * templates that set their own --brand-font on <body>. */
+:root,
+body[class] {
+	--brand-font: "Bricolage Grotesque", "Bricolage Fallback", system-ui, sans-serif;
+}
+
+/* Phones get the fallback set tuned for their smaller headings. */
+@media (max-width: 639px) {
+	:root,
+	body[class] {
+		--brand-font: "Bricolage Grotesque", "Bricolage Fallback M", system-ui, sans-serif;
+	}
+}

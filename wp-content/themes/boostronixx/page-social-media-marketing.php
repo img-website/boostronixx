@@ -82,7 +82,7 @@ get_header();
       <!-- PLATFORMS -->
       <section class="py-16 sm:py-20 bg-surface border-y border-line">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-8"><?php echo esc_html( bx_field( 'social_media_marketing_platforms_eyebrow', false, 'Platforms we manage as your SMM company in Jaipur' ) ); ?></p>
+          <h2 class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-8"><?php echo esc_html( bx_field( 'social_media_marketing_platforms_eyebrow', false, 'Platforms we manage as your SMM company in Jaipur' ) ); ?></h2>
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <?php bx_social_media_marketing_render_platforms(); ?>
           </div>

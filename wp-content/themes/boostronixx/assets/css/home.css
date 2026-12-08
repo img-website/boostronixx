@@ -1634,3 +1634,26 @@ html:not(.bx-go) body *::after { animation-play-state: paused !important; }
 @keyframes hxDrive { from { top: -44px; } to { top: calc(100% + 44px); } }
 @media (max-width: 639px) { .hx-mroad { left: calc(1.35rem - 11px); } .hx-process .hx-steps::before { left: calc(1.35rem - 11px); } .hx-process .hx-steps::after { left: calc(1.35rem - 1px); } }
 @media (prefers-reduced-motion: reduce) { .hx-mv { animation: none; top: 12%; } .hx-mv.v2 { top: 37%; } .hx-mv.v3 { top: 62%; } .hx-mv.v4 { top: 87%; } }
+
+/* Sections from Services down are laid out and painted only as they come near the viewport,
+   so the first layout covers the hero and industries alone. contain-intrinsic-size reserves
+   roughly each section's real height (minus its padding) until it has rendered, then remembers the real height.
+   home.js sets up the widgets in these sections at the same moment (near()). :where() keeps
+   the general rule weak so the per-section heights below win. */
+.home main > section:where(:not(#hero):not(#industries)) { content-visibility: auto; contain-intrinsic-size: auto 740px; }
+.home #services { contain-intrinsic-size: auto 5290px; }
+.home #why { contain-intrinsic-size: auto 1840px; }
+.home #work { contain-intrinsic-size: auto 790px; }
+.home #process { contain-intrinsic-size: auto 990px; }
+.home #reviews { contain-intrinsic-size: auto 680px; }
+.home #insights { contain-intrinsic-size: auto 1940px; }
+@media (min-width: 1024px) {
+  .home main > section:where(:not(#hero):not(#industries)) { contain-intrinsic-size: auto 650px; }
+  .home #services { contain-intrinsic-size: auto 4215px; }
+  .home #why { contain-intrinsic-size: auto 1000px; }
+  .home #work { contain-intrinsic-size: auto 710px; }
+  .home #process { contain-intrinsic-size: auto 605px; }
+  .home #reviews { contain-intrinsic-size: auto 625px; }
+  .home #insights { contain-intrinsic-size: auto 815px; }
+}
+

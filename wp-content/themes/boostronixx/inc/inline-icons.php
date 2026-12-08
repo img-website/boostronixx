@@ -213,6 +213,8 @@ function bx_inline_icons_buffer( $html ) {
 	list( $html, $missing ) = bx_inline_icons_html( $html );
 	if ( ! $missing ) {
 		$html = preg_replace( '~<script\b[^>]*\bid=(["\'])bx-iconify-js\1[^>]*>\s*</script>\s*~i', '', $html, 1 );
+		// The icon CDN is no longer used on this page, so drop its connection hints too.
+		$html = preg_replace( '~<link\b[^>]*\brel=(["\'])(?:preconnect|dns-prefetch)\1[^>]*\bhref=(["\'])(?:https:)?//cdn\.jsdelivr\.net/?\2[^>]*>\s*~i', '', $html );
 	}
 	return $html;
 }

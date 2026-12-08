@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="main">
+<main id="top">
       <article>
       <!-- ===================== HERO — the live storefront ===================== -->
       <section class="relative pt-24 sm:pt-28 pb-12 grid-lines overflow-hidden">

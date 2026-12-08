@@ -34,6 +34,9 @@ function bx_resource_hints( $hints, $relation ) {
 			);
 		}
 		$hints[] = 'https://cdn.jsdelivr.net';
+		// Media (including the home page hero mock-ups) is served from this
+		// S3 bucket; opening the connection early saves the handshake.
+		$hints[] = 'https://boostronixx.s3.ap-south-1.amazonaws.com';
 	}
 	return $hints;
 }
@@ -55,6 +58,41 @@ function bx_brand_font_face() {
 		esc_url( $base . 'bricolage-grotesque-latin.woff2?v=' . $ver ),
 		esc_url( $base . 'bricolage-grotesque-latin-ext.woff2?v=' . $ver )
 	);
+
+	// Fallback faces sized to Bricolage Grotesque's proportions, so text takes
+	// about the same space before and after the web font arrives (no reflow or
+	// layout shift on the swap). Measured in page text against Arial (Liberation
+	// Sans is its metric twin). Bricolage has an optical-size axis, so its width
+	// relative to Arial depends on size: regular body text 104%, 500 weight
+	// 105.5%, 600 weight 99%, bold headings 94% at desktop hero sizes (60-80px)
+	// and 97.5% at phone hero sizes (38-43px). Hence two families: "Bricolage
+	// Fallback" (desktop) and "Bricolage Fallback M" (phones); nav.css picks
+	// one in --brand-font. Bricolage ascent 0.93 em, descent 0.27 em, no line
+	// gap; the overrides are divided by size-adjust because the browser scales
+	// them by it.
+	$reg  = 'src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Helvetica");';
+	$bold = 'src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");';
+	$face = static function ( $family, $src, $weights, $adjust ) {
+		return sprintf(
+			'@font-face{font-family:"%1$s";%2$sfont-weight:%3$s;size-adjust:%4$s%%;ascent-override:%5$s%%;descent-override:%6$s%%;line-gap-override:0%%}',
+			$family,
+			$src,
+			$weights,
+			$adjust,
+			round( 9300 / $adjust, 2 ),
+			round( 2700 / $adjust, 2 )
+		);
+	};
+	echo '<style id="bx-brand-font-fallback">'
+		. $face( 'Bricolage Fallback', $reg, '100 449', 104 )
+		. $face( 'Bricolage Fallback', $reg, '450 549', 105.5 )
+		. $face( 'Bricolage Fallback', $bold, '550 649', 99 )
+		. $face( 'Bricolage Fallback', $bold, '650 1000', 94 )
+		. $face( 'Bricolage Fallback M', $reg, '100 449', 104 )
+		. $face( 'Bricolage Fallback M', $reg, '450 549', 105.5 )
+		. $face( 'Bricolage Fallback M', $bold, '550 649', 99 )
+		. $face( 'Bricolage Fallback M', $bold, '650 1000', 97.5 )
+		. '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed CSS.
 }
 
 /**
@@ -79,6 +117,25 @@ add_action( 'wp_enqueue_scripts', 'bx_enqueue_assets' );
 /**
  * Register and enqueue theme styles and scripts.
  */
+add_filter( 'style_loader_tag', 'bx_async_accent_fonts', 10, 2 );
+/**
+ * The page accent fonts (Caveat on Schools, JetBrains Mono on Hospitals) are
+ * decorative, so their Google Fonts stylesheets load without blocking the
+ * first paint. That text shows in the fallback font and swaps in when the font
+ * arrives (display=swap). A noscript copy keeps the font for no-JS visitors.
+ *
+ * @param string $tag    The <link> tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function bx_async_accent_fonts( $tag, $handle ) {
+	if ( ! in_array( $handle, array( 'bx-font-caveat', 'bx-font-jetbrains' ), true ) ) {
+		return $tag;
+	}
+	$async = preg_replace( '/\smedia=([\'"])all\1/', ' media="print" onload="this.media=\'all\'"', $tag, 1 );
+	return $async . '<noscript>' . trim( $tag ) . '</noscript>' . "\n";
+}
+
 function bx_enqueue_assets() {
 
 	// Brand font: self-hosted, see bx_brand_font_face().

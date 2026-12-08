@@ -60,7 +60,7 @@ get_header();
               <div class="rounded-xl2 bg-[#0e1016] border border-white/10 p-3 shadow-[0_50px_100px_-50px_rgba(10,12,22,.6)] overflow-hidden">
                 <div class="flex items-center gap-1.5 px-2 py-2">
                   <span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span><span class="h-2.5 w-2.5 rounded-full bg-white/15"></span>
-                  <span class="ml-3 flex-1 rounded-full bg-white/6 px-3 py-1 text-[10px] text-paper/40 flex items-center gap-1.5"><iconify-icon icon="lucide:lock" class="text-indigo-400"></iconify-icon> mlzsalwar.ac.in</span>
+                  <span class="ml-3 flex-1 rounded-full bg-white/6 px-3 py-1 text-[10px] text-paper/60 flex items-center gap-1.5"><iconify-icon icon="lucide:lock" class="text-indigo-400"></iconify-icon> mlzsalwar.ac.in</span>
                 </div>
                 <?php bx_ph_figure( 'mlz_hero_image', 'aspect-[1280/635] !rounded-xl !bg-[#12141d]', 'Website homepage', 'Mount Litera Zee School Alwar website homepage designed by BoostronixX', 1280, 635 ); ?>
               </div>

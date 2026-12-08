@@ -57,7 +57,7 @@ get_header();
                   <div class="bar" style="--h:72%;width:16%;background:linear-gradient(180deg,#fa5539,transparent)"></div>
                   <div class="bar" style="--h:100%;width:16%;background:linear-gradient(180deg,#fa5539,transparent)"></div>
                 </div>
-                <p class="text-[11px] text-white/40 mt-2">Illustrative campaign performance</p>
+                <p class="text-[11px] text-white/60 mt-2">Illustrative campaign performance</p>
               </div>
             </div>
           </div>

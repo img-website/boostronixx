@@ -25,7 +25,7 @@ while ( have_posts() ) :
 	list( $bx_body_html, $bx_toc ) = bx_article_content( apply_filters( 'the_content', get_the_content() ) );
 	?>
 
-<main id="article">
+<main id="top">
       <!-- reading progress (fixed top bar) -->
       <div id="progressWrap"><div id="progressBar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
       <article>

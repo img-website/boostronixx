@@ -46,7 +46,7 @@ get_header();
                 <div class="space-y-2.5">
                   <div class="fstage f1 rounded-xl bg-accent/15 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:100%"><span class="text-sm font-medium">Awareness · Traffic</span><span class="font-display tt"><span class="count" data-to="48">48</span>.2k</span></div>
                   <div class="fstage f2 rounded-xl bg-accent/30 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:80%"><span class="text-sm font-medium">Interest · Engaged</span><span class="font-display tt"><span class="count" data-to="12">12</span>.4k</span></div>
-                  <div class="fstage f3 rounded-xl bg-accent/60 text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:60%"><span class="text-sm font-medium">Intent · Leads</span><span class="font-display tt"><span class="count" data-to="3">3</span>.1k</span></div>
+                  <div class="fstage f3 rounded-xl bg-accent/60 text-ink px-4 py-3 flex items-center justify-between mx-auto" style="width:60%"><span class="text-sm font-medium">Intent · Leads</span><span class="font-display tt"><span class="count" data-to="3">3</span>.1k</span></div>
                   <div class="fstage f4 rounded-xl bg-accent text-paper px-4 py-3 flex items-center justify-between mx-auto" style="width:42%"><span class="text-sm font-medium">Action · Customers</span><span class="font-display tt"><span class="count" data-to="640">640</span></span></div>
                 </div>
                 <p class="text-[11px] text-ink-soft mt-4 text-center">Illustrative funnel · awareness → conversion</p>

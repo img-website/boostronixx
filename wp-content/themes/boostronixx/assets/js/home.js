@@ -74,6 +74,29 @@
     else setTimeout(run, 200);
   }
 
+  /* Below-the-fold widgets set themselves up once their section comes within half a screen
+     of the viewport. Nothing measures or rebuilds sections a visitor has not reached, and
+     those sections stay unrendered until then (content-visibility in home.css). */
+  function near(el, fn) {
+    var box = el && el.closest ? el.closest("section") || el : el;
+    if (!box || !("IntersectionObserver" in window)) return later(fn);
+    var io = new IntersectionObserver(
+      function (es) {
+        for (var i = 0; i < es.length; i++) {
+          if (es[i].isIntersecting) {
+            io.disconnect();
+            try {
+              fn();
+            } catch (err) {}
+            return;
+          }
+        }
+      },
+      { rootMargin: "50% 0px 50% 0px" },
+    );
+    io.observe(box);
+  }
+
   /* ---------- floating WhatsApp: visible once the hero is out of view ---------- */
   (function () {
     var wa = $("hxWaFloat"),
@@ -199,7 +222,7 @@
   }
 
   /* ---------- GA4 mock: hover tooltip + realtime card ---------- */
-  later(function () {
+  near($("hxGa"), function () {
     var ga = $("hxGa");
     if (!ga) return;
     var chart = ga.querySelector(".hx-ga-chart"),
@@ -272,7 +295,7 @@
   });
 
   /* ---------- social phone: Instagram <-> Facebook flip every 5 s ---------- */
-  later(function () {
+  near($("hxFlip"), function () {
     var f = $("hxFlip");
     if (!f) return;
     var ig = f.querySelector(".hx-face-ig"),
@@ -367,9 +390,12 @@
   });
 
   /* ---------- proportional scaling: [data-fitw] keeps its desktop layout and shrinks with its column ---------- */
-  later(function () {
+  (function () {
     var els = [].slice.call(document.querySelectorAll("[data-fitw]"));
     if (!els.length) return;
+    // Each element joins `live` when its section comes near; resizes only touch those.
+    var live = [],
+      ro = "ResizeObserver" in window ? new ResizeObserver(all) : null;
     function apply(el) {
       var p = el.parentNode,
         w = Number(el.getAttribute("data-fitw")),
@@ -396,53 +422,59 @@
       queued = true;
       requestAnimationFrame(function () {
         queued = false;
-        els.forEach(apply);
+        live.forEach(apply);
       });
     }
-    els.forEach(apply);
     window.addEventListener("resize", all);
     window.addEventListener("load", all);
-    if ("ResizeObserver" in window) {
-      var ro = new ResizeObserver(all);
-      els.forEach(function (el) {
-        ro.observe(el);
+    els.forEach(function (el) {
+      near(el, function () {
+        live.push(el);
+        apply(el);
+        if (ro) ro.observe(el);
       });
-    }
-  });
+    });
+  })();
 
   /* ---------- scale fixed-size desktop views ([data-fit] = design width) to their frame ---------- */
-  later(function () {
-    var els = document.querySelectorAll("[data-fit]");
+  (function () {
+    var els = [].slice.call(document.querySelectorAll("[data-fit]"));
     if (!els.length) return;
+    var live = [],
+      ro = "ResizeObserver" in window ? new ResizeObserver(fit) : null;
+    function fitOne(el) {
+      var w = el.parentNode.clientWidth;
+      if (w) el.style.setProperty("--fit", (w / Number(el.getAttribute("data-fit"))).toFixed(4));
+    }
     function fit() {
-      [].forEach.call(els, function (el) {
-        var w = el.parentNode.clientWidth;
-        if (w) el.style.setProperty("--fit", (w / Number(el.getAttribute("data-fit"))).toFixed(4));
-      });
+      live.forEach(fitOne);
     }
-    fit();
     window.addEventListener("resize", fit);
-    if ("ResizeObserver" in window) {
-      var ro = new ResizeObserver(fit);
-      [].forEach.call(els, function (el) {
-        ro.observe(el.parentNode);
+    els.forEach(function (el) {
+      near(el, function () {
+        live.push(el);
+        fitOne(el);
+        if (ro) ro.observe(el.parentNode);
       });
-    }
-  });
+    });
+  })();
 
   /* ---------- dust transition: a layer crumbles into particles, the next one assembles ---------- */
-  later(function () {
+  (function () {
     var stages = document.querySelectorAll("[data-dust]");
     if (!stages.length) return;
     var ns = "http://www.w3.org/2000/svg",
-      defs = document.createElementNS(ns, "svg");
-    defs.setAttribute("width", "0");
-    defs.setAttribute("height", "0");
-    defs.setAttribute("aria-hidden", "true");
-    defs.style.position = "absolute";
-    document.body.appendChild(defs);
-    var fid = 0;
+      defs = null,
+      fid = 0;
     function makeFilter() {
+      if (!defs) {
+        defs = document.createElementNS(ns, "svg");
+        defs.setAttribute("width", "0");
+        defs.setAttribute("height", "0");
+        defs.setAttribute("aria-hidden", "true");
+        defs.style.position = "absolute";
+        document.body.appendChild(defs);
+      }
       var id = "hxDustF" + ++fid,
         f = document.createElementNS(ns, "filter"),
         t = document.createElementNS(ns, "feTurbulence"),
@@ -617,11 +649,15 @@
       onView(stage, loop);
     }
     if (reduce) return;
-    [].forEach.call(stages, run);
-  });
+    [].forEach.call(stages, function (stage) {
+      near(stage, function () {
+        run(stage);
+      });
+    });
+  })();
 
   /* ---------- UI/UX canvas: your own cursor joins the collaborators ---------- */
-  later(function () {
+  near($("hxFigma"), function () {
     var fg = $("hxFigma"),
       me = $("hxFgMe");
     if (!fg || !me) return;
@@ -659,7 +695,7 @@
   }
 
   /* ---------- website: drag-to-compare before / after ---------- */
-  later(function () {
+  near($("hxCmp"), function () {
     var cmp = $("hxCmp");
     if (!cmp) return;
     var handle = cmp.querySelector(".hx-cmp-handle"),

@@ -25,7 +25,7 @@ $bx_all    = get_permalink( get_option( 'page_for_posts' ) );
 $bx_all    = $bx_all ? $bx_all : home_url( '/blog/' );
 ?>
 
-<main id="main">
+<main id="top">
       <!-- HERO -->
       <section class="relative pt-24 sm:pt-28 pb-10 grid-lines overflow-hidden">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -64,9 +64,9 @@ $bx_all    = $bx_all ? $bx_all : home_url( '/blog/' );
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
             <h2 class="reveal font-display text-2xl sm:text-3xl tt">Latest digital marketing, SEO &amp; branding insights</h2>
             <div id="chips" class="reveal flex flex-wrap gap-2" role="group" aria-label="Filter by category" data-delay="1">
-              <a href="<?php echo esc_url( $bx_all ); ?>" class="chip<?php echo '' === $bx_active ? ' active' : ''; ?> rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="all" aria-pressed="<?php echo '' === $bx_active ? 'true' : 'false'; ?>">All</a>
+              <a href="<?php echo esc_url( $bx_all ); ?>" class="chip<?php echo '' === $bx_active ? ' active' : ''; ?> rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="all"<?php echo '' === $bx_active ? ' aria-current="page"' : ''; ?>>All</a>
               <?php foreach ( $bx_cats as $bx_cat ) : ?>
-              <a href="<?php echo esc_url( get_category_link( $bx_cat->term_id ) ); ?>" class="chip<?php echo $bx_active === $bx_cat->slug ? ' active' : ''; ?> rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="<?php echo esc_attr( $bx_cat->slug ); ?>" aria-pressed="<?php echo $bx_active === $bx_cat->slug ? 'true' : 'false'; ?>"><?php echo esc_html( $bx_cat->name ); ?></a>
+              <a href="<?php echo esc_url( get_category_link( $bx_cat->term_id ) ); ?>" class="chip<?php echo $bx_active === $bx_cat->slug ? ' active' : ''; ?> rounded-full border border-line px-4 py-2 text-sm font-medium" data-cat="<?php echo esc_attr( $bx_cat->slug ); ?>"<?php echo $bx_active === $bx_cat->slug ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $bx_cat->name ); ?></a>
               <?php endforeach; ?>
             </div>
           </div>
@@ -77,7 +77,7 @@ $bx_all    = $bx_all ? $bx_all : home_url( '/blog/' );
                 $bx_i = 0;
                 while ( have_posts() ) :
                     the_post();
-                    get_template_part( 'template-parts/blog-card', null, array( 'grad' => bx_blog_gradient( $bx_i ) ) );
+                    get_template_part( 'template-parts/blog-card', null, array( 'grad' => bx_blog_gradient( $bx_i ), 'eager' => 0 === $bx_i ) );
                     $bx_i++;
                 endwhile;
             else :

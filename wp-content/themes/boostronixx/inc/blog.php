@@ -175,7 +175,8 @@ function bx_pagination( $query = null ) {
 	echo '<nav class="mt-12 sm:mt-14 flex justify-center" aria-label="Blog pagination"><ul class="flex flex-wrap items-center gap-2">';
 
 	foreach ( $links as $link ) {
-		$is_prevnext = ( false !== strpos( $link, 'prev' ) || false !== strpos( $link, 'next' ) );
+		$is_prev     = false !== strpos( $link, 'prev' );
+		$is_prevnext = ( $is_prev || false !== strpos( $link, 'next' ) );
 		$shape       = $is_prevnext ? ' gap-1.5 px-4' : ' w-10';
 
 		if ( false !== strpos( $link, 'current' ) ) {
@@ -189,6 +190,11 @@ function bx_pagination( $query = null ) {
 		// Strip the default page-numbers class attribute, inject ours after the tag name.
 		$link = preg_replace( '/\sclass="[^"]*"/', '', $link, 1 );
 		$link = preg_replace( '/^(\s*<(?:a|span))\b/', '$1 class="' . $cls . '"', $link, 1 );
+		// On phones the Prev/Next words are hidden, leaving only the arrow, so name the link.
+		if ( $is_prevnext ) {
+			$label = $is_prev ? __( 'Previous page', 'boostronixx' ) : __( 'Next page', 'boostronixx' );
+			$link  = preg_replace( '/^(\s*<a)\b/', '$1 aria-label="' . esc_attr( $label ) . '"', $link, 1 );
+		}
 
 		echo '<li>' . $link . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup built from paginate_links + own classes.
 	}
@@ -263,4 +269,64 @@ function bx_sort_categories_by_priority( array $terms ) {
  */
 function bx_ordered_blog_categories() {
 	return bx_sort_categories_by_priority( get_categories( array( 'hide_empty' => true ) ) );
+}
+
+add_filter( 'render_block_core/table', 'bx_table_header_row' );
+/**
+ * Tables pasted into posts often put the column titles in an ordinary first
+ * row. When a table has no header cells at all, render that first row as the
+ * header (<thead> with <th scope="col">) so screen readers can tie each cell
+ * to its column. Tables that already have header cells are left alone.
+ *
+ * @param string $html Rendered table block.
+ * @return string
+ */
+function bx_table_header_row( $html ) {
+	if ( false !== stripos( $html, '<th' ) ) {
+		return $html; // Also matches <thead>.
+	}
+	return preg_replace_callback(
+		'~<tbody>\s*<tr>(.*?)</tr>~is',
+		static function ( $m ) {
+			$cells = preg_replace( '~<td(\b[^>]*)>(.*?)</td>~is', '<th scope="col"$1>$2</th>', $m[1] );
+			return '<thead><tr>' . $cells . '</tr></thead><tbody>';
+		},
+		$html,
+		1
+	);
+}
+
+add_action( 'wp_head', 'bx_preload_first_blog_image', 2 );
+/**
+ * Preload the first card image on the blog index and on category/tag
+ * archives. It is the largest element in the first screen, and without a hint
+ * the browser only finds it after parsing the hero. The URL matches what the
+ * card templates print (bx-blog-cover size of the post thumbnail).
+ */
+function bx_preload_first_blog_image() {
+	$post_id = 0;
+	if ( is_home() ) {
+		// Same order and page size as the query in home.php (12 per page).
+		$first   = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => 1,
+				'offset'              => ( bx_paged() - 1 ) * 12,
+				'ignore_sticky_posts' => true,
+				'fields'              => 'ids',
+			)
+		);
+		$post_id = $first ? (int) $first[0] : 0;
+	} elseif ( is_category() || is_tag() ) {
+		global $wp_query;
+		$post_id = ! empty( $wp_query->posts[0] ) ? (int) $wp_query->posts[0]->ID : 0;
+	}
+	if ( ! $post_id || ! has_post_thumbnail( $post_id ) ) {
+		return;
+	}
+	$url = get_the_post_thumbnail_url( $post_id, 'bx-blog-cover' );
+	if ( $url ) {
+		echo '<link rel="preload" as="image" href="' . esc_url( $url ) . '" fetchpriority="high" />' . "\n";
+	}
 }

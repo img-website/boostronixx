@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="main" class="pt-24 sm:pt-28 pb-20">
+<main id="top" class="pt-24 sm:pt-28 pb-20">
 	<div class="mx-auto max-w-5xl px-4 sm:px-6">
 		<?php if ( have_posts() ) : ?>
 			<div class="grid gap-10">

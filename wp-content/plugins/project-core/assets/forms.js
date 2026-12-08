@@ -143,6 +143,26 @@
     // Clear a stale error as soon as the visitor edits the field.
     input.addEventListener('input', function () { clearError(input); });
     input.addEventListener('countrychange', function () { clearError(input); });
+
+    // The country button shows "+91" but its label reads "...currently
+    // selected India (+91)". Lead the label with the visible dial code so
+    // screen readers (and the label-in-name check) start with what is on
+    // screen. The library rewrites the label on every country change, so
+    // re-apply it whenever the label or the dial code changes.
+    var itiWrap = input.closest('.iti');
+    var btn = itiWrap ? itiWrap.querySelector('.iti__selected-country') : null;
+    if (btn && 'MutationObserver' in window) {
+      var nameBtn = function () {
+        var code = btn.querySelector('.iti__selected-dial-code');
+        var dial = code ? code.textContent.trim() : '';
+        var label = btn.getAttribute('aria-label') || '';
+        if (dial && label.indexOf(dial + ', ') !== 0) {
+          btn.setAttribute('aria-label', dial + ', ' + label.replace(/^\+\d+,\s*/, ''));
+        }
+      };
+      nameBtn();
+      new MutationObserver(nameBtn).observe(btn, { attributes: true, attributeFilter: ['aria-label'], childList: true, subtree: true, characterData: true });
+    }
   }
 
   function initAllPhones(root) {

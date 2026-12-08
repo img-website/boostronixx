@@ -178,7 +178,7 @@ get_header();
                 <span class="hx-toast-txt"><b id="hxToastLead">New enquiry</b><em id="hxToastSrc">via Google Search · just now</em></span>
               </div>
               </div>
-              <script>/* Hero stage scale, set while the page parses so the first paint already has the right size, without forcing a layout. On phones, reading window.innerWidth here forces a full layout, so the guess uses values that are free to read: the window size on wide screens, and on phones the screen width, but only when a media query confirms it equals the viewport width. The ResizeObserver then sets the exact value from the real width right after layout, before paint. Resizes reuse that width and run at most once per frame. */(function(){var s=document.getElementById("hxStage");if(!s)return;var mm=window.matchMedia,lg=mm&&mm("(min-width:1024px)"),w=0,q=0,iw=0;function set(){var big=lg?lg.matches:window.innerWidth>=1024,k=Math.min(1,w/600,big?(window.innerHeight-100)/590:1);s.style.setProperty("--hx-s",Math.max(.48,k).toFixed(3));}if(lg&&lg.matches){iw=window.innerWidth;}else if(mm&&screen.width&&mm("(width:"+screen.width+"px)").matches){iw=screen.width;}if(iw){w=iw<640?iw-32:iw<1024?iw-48:(Math.min(iw,1280)-88)/2.02;set();}if(!("ResizeObserver" in window)){window.addEventListener("load",function(){w=s.clientWidth;set();});return;}new ResizeObserver(function(e){w=e[0].contentRect.width;set();}).observe(s);window.addEventListener("resize",function(){if(!q)q=requestAnimationFrame(function(){q=0;if(w)set();});});})();</script>
+              <script>/* Hero stage scale, set while the page parses so the first paint already has the right size, without forcing a layout. Reading window.innerWidth/innerHeight at this point forces a full layout (on phones and desktops alike), so the viewport size comes from a short binary search over min-width / min-height media queries, which never trigger layout. The ResizeObserver then sets the exact value from the real width right after layout, before paint, where reading the window size is free. Resizes reuse that width and run at most once per frame. */(function(){var s=document.getElementById("hxStage");if(!s)return;var mm=window.matchMedia,w=0,q=0;function size(f){var lo=0,hi=6000,m;while(lo<hi){m=(lo+hi+1)>>1;if(mm("(min-"+f+":"+m+"px)").matches)lo=m;else hi=m-1;}return lo;}function set(iw,ih){var k=Math.min(1,w/600,iw>=1024?(ih-100)/590:1);s.style.setProperty("--hx-s",Math.max(.48,k).toFixed(3));}function live(){set(window.innerWidth,window.innerHeight);}if(mm){var iw=size("width"),ih=size("height");if(iw){w=iw<640?iw-32:iw<1024?iw-48:(Math.min(iw,1280)-88)/2.02;set(iw,ih);}}if(!("ResizeObserver" in window)){window.addEventListener("load",function(){w=s.clientWidth;live();});return;}new ResizeObserver(function(e){w=e[0].contentRect.width;live();}).observe(s);window.addEventListener("resize",function(){if(!q)q=requestAnimationFrame(function(){q=0;if(w)live();});});})();</script>
             </div>
           </div>
         </div>
@@ -1109,7 +1109,7 @@ get_header();
                 </p>
               </div>
               <div class="relative overflow-hidden">
-                <img width="420" height="377"
+                <img width="420" height="377" loading="lazy" decoding="async"
                   src="https://boostronixx.s3.ap-south-1.amazonaws.com/images/cta1.avif"
                   alt="BoostronixX strategy call"
                   class="h-auto md:h-full w-full object-contain object-center"
