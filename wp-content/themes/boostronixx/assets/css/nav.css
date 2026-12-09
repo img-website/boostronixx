@@ -355,3 +355,8 @@ body[class] {
 @media (prefers-reduced-motion: reduce) {
 	.hx-wa-float::before { animation: none; }
 }
+
+/* ---------- Site logo: 20% larger than the old h-7 / sm:h-8 (Dec 2026) ---------- */
+.bx-logo, .bx-logo-sm { width: auto; height: 2.1rem; }
+.bx-logo-lg { width: auto; height: 2.4rem; }
+@media (min-width: 640px) { .bx-logo { height: 2.4rem; } }

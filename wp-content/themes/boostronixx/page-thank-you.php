@@ -2,6 +2,10 @@
 /**
  * Template Name: Thank You
  *
+ * Deploy note: cPanel's file save API (Fileman save_file_content) adds a charset
+ * meta tag after the first "head" tag it finds in a file, and it counts the
+ * header tag in the markup below. This comment takes that insert instead: <head>
+ *
  * @package BoostronixX
  */
 
@@ -15,7 +19,7 @@ get_header( 'blank' );
 <header class="absolute top-0 inset-x-0 z-50">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6">
 		<div class="mt-5 flex items-center justify-between">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2"><img width="127" height="32" <?php echo bx_logo_img_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bx_logo_img_attrs(). ?> alt="BoostronixX" class="h-7 sm:h-8 w-auto" /></a>
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center gap-2"><img width="127" height="32" <?php echo bx_logo_img_attrs(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bx_logo_img_attrs(). ?> alt="BoostronixX" class="bx-logo" /></a>
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="text-sm font-medium text-ink-soft hover:text-accent inline-flex items-center gap-1.5"><iconify-icon icon="lucide:arrow-left"></iconify-icon> Back to home</a>
 		</div>
 	</div>

@@ -43,7 +43,7 @@ function bx_logo_url() {
 
 /**
  * src (+ srcset) for the colour logo <img>. The default logo's original is
- * 1567px wide but shows at ~127px, so it is served from small 1x/2x copies in
+ * 1567px wide but shows at ~153px, so it is served from small 1x/2x copies in
  * the theme. A different logo chosen in Site Settings is used as-is.
  *
  * @return string Escaped attribute string.
@@ -51,8 +51,8 @@ function bx_logo_url() {
 function bx_logo_img_attrs() {
 	$url = bx_logo_url();
 	if ( false !== strpos( $url, '/boostronixx-full-logo.' ) ) {
-		$x1 = BX_URI . '/assets/img/boostronixx-logo-32.webp';
-		$x2 = BX_URI . '/assets/img/boostronixx-logo-64.webp';
+		$x1 = BX_URI . '/assets/img/boostronixx-logo-40.webp';
+		$x2 = BX_URI . '/assets/img/boostronixx-logo-80.webp';
 		return 'src="' . esc_url( $x1 ) . '" srcset="' . esc_url( $x1 ) . ' 1x, ' . esc_url( $x2 ) . ' 2x"';
 	}
 	return 'src="' . esc_url( $url ) . '"';
