@@ -97,22 +97,6 @@
     io.observe(box);
   }
 
-  /* ---------- floating WhatsApp: visible once the hero is out of view ---------- */
-  (function () {
-    var wa = $("hxWaFloat"),
-      hero = $("hero");
-    if (!wa || !hero || !("IntersectionObserver" in window)) return;
-    new IntersectionObserver(
-      function (es) {
-        var inView = es[0].isIntersecting;
-        wa.classList.toggle("is-on", !inView);
-        wa.tabIndex = inView ? -1 : 0;
-        wa.setAttribute("aria-hidden", inView ? "true" : "false");
-      },
-      { threshold: 0 },
-    ).observe(hero);
-  })();
-
   /* ---------- play CSS story loops only while visible ---------- */
   (function () {
     var els = document.querySelectorAll(".hx-sc, .hx-play");

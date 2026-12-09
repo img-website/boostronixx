@@ -1408,13 +1408,25 @@ function bx_dm_pt_icon( $service ) {
 }
 
 /**
- * Plans comparison table. A real <table> (desktop); on phones CSS shows one
- * plan at a time and the buttons above it switch plans (dm.js). The
- * recommended plan is highlighted and is the one phones show first.
+ * Digital Marketing plans comparison table (shared renderer below).
  */
 function bx_digital_marketing_render_pricing_table() {
-	$plans = bx_dm_pt_plans();
-	$rows  = bx_dm_pt_rows();
+	bx_svc_pricing_table( bx_dm_pt_plans(), bx_dm_pt_rows(), 'bx_dm_pt_icon', 'Digital marketing plans compared: what each plan includes' );
+}
+
+/**
+ * Plans comparison table, shared by the service pages (Digital Marketing,
+ * SEO). A real <table> (desktop); on phones CSS shows one plan at a time and
+ * the buttons above it switch plans (dm.js / seo.js). The recommended plan is
+ * highlighted and is the one phones show first. Styles: .dm-pt-* in dm.css
+ * and seo.css.
+ *
+ * @param array    $plans   Columns: name, price, recommended, button.
+ * @param array    $rows    Rows: service, plan_1..plan_3 ("—" = not included).
+ * @param callable $icon_cb Returns the row icon for a service name.
+ * @param string   $caption Screen-reader caption.
+ */
+function bx_svc_pricing_table( array $plans, array $rows, $icon_cb, $caption ) {
 	$rec   = 0;
 	foreach ( $plans as $i => $p ) {
 		if ( ! empty( $p['recommended'] ) ) {
@@ -1441,7 +1453,7 @@ function bx_digital_marketing_render_pricing_table() {
 	}
 	echo '</div>';
 
-	printf( '<div class="dm-pt reveal" data-sel="%d"><table class="dm-pt-table"><caption class="sr-only">Digital marketing plans compared: what each plan includes</caption><thead><tr><th scope="col" class="dm-pt-corner"><span class="dm-pt-corner-k">Services</span><span class="dm-pt-corner-t">What each plan includes</span></th>', (int) $rec );
+	printf( '<div class="dm-pt reveal" data-sel="%1$d"><table class="dm-pt-table"><caption class="sr-only">%2$s</caption><thead><tr><th scope="col" class="dm-pt-corner"><span class="dm-pt-corner-k">Services</span><span class="dm-pt-corner-t">What each plan includes</span></th>', (int) $rec, esc_html( $caption ) );
 	foreach ( $plans as $i => $p ) {
 		printf(
 			'<th scope="col" class="dm-pt-plan%1$s" data-p="%2$d">%3$s<span class="dm-pt-name">%4$s</span><span class="dm-pt-price">%5$s</span><span class="dm-pt-per">per month</span></th>',
@@ -1456,7 +1468,7 @@ function bx_digital_marketing_render_pricing_table() {
 	foreach ( $rows as $r ) {
 		printf(
 			'<tr><th scope="row"><span class="dm-pt-ic" aria-hidden="true"><iconify-icon icon="%1$s"></iconify-icon></span>%2$s</th>',
-			esc_attr( bx_dm_pt_icon( $r['service'] ) ),
+			esc_attr( call_user_func( $icon_cb, $r['service'] ) ),
 			esc_html( $r['service'] )
 		);
 		foreach ( array( 'plan_1', 'plan_2', 'plan_3' ) as $i => $k ) {

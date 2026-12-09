@@ -549,3 +549,64 @@ function bx_email_2026_12_run() {
 	update_option( 'bx_email_2026_12_backup', $backup, false );
 	return $log ? $log : array( 'nothing to change' );
 }
+
+/* ---------------------------------------------------------------------------
+ * SEO Services page (the "Seo" tab of the content doc, Dec 2026).
+ *
+ * The page copy itself needs no migration: the rebuilt template reads new
+ * seo_* fields whose defaults are the doc's copy. Only the Yoast fields are
+ * stored per page, so the first admin visit after deploy sets the doc's meta
+ * title and description, the shorter social title, and a social description
+ * that matches the meta description; then it saves the page (new modified
+ * date). Old values go to bx_seo_doc_2026_12_backup; the result is stored in
+ * bx_seo_doc_2026_12 so it never runs twice. The social image is set in the
+ * editor after its upload.
+ * ------------------------------------------------------------------------- */
+
+add_action( 'admin_init', 'bx_seo_doc_2026_12_maybe_run' );
+/**
+ * Run the SEO page update once, for an admin.
+ */
+function bx_seo_doc_2026_12_maybe_run() {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'bx_seo_doc_2026_12' ) ) {
+		return;
+	}
+	$log = bx_seo_doc_2026_12_run();
+	update_option( 'bx_seo_doc_2026_12', array( 'done' => current_time( 'mysql' ), 'log' => $log ), false );
+}
+
+/**
+ * Apply the SEO page update. Returns a log.
+ *
+ * @return array
+ */
+function bx_seo_doc_2026_12_run() {
+	$page = get_page_by_path( 'services/seo-services' );
+	if ( ! $page ) {
+		return array( 'page not found' );
+	}
+	$id    = (int) $page->ID;
+	$desc  = 'BoostronixX is an SEO service in Jaipur for schools, hospitals, real estate and D2C brands, with technical, local and AI search SEO.';
+	$meta  = array(
+		'_yoast_wpseo_title'                 => 'SEO Services in Jaipur | AEO & GEO | BoostronixX',
+		'_yoast_wpseo_metadesc'              => $desc,
+		'_yoast_wpseo_opengraph-title'       => 'SEO Services in Jaipur | AEO & GEO',
+		'_yoast_wpseo_twitter-title'         => 'SEO Services in Jaipur | AEO & GEO',
+		'_yoast_wpseo_opengraph-description' => $desc,
+		'_yoast_wpseo_twitter-description'   => $desc,
+	);
+	$backup = array();
+	foreach ( array_keys( $meta ) as $k ) {
+		$backup[ $k ] = get_post_meta( $id, $k, true );
+	}
+	update_option( 'bx_seo_doc_2026_12_backup', $backup, false );
+
+	$log = array();
+	foreach ( $meta as $k => $v ) {
+		update_post_meta( $id, $k, $v );
+		$log[] = $k;
+	}
+	wp_update_post( array( 'ID' => $id ) );
+	$log[] = 'modified date';
+	return $log;
+}

@@ -3,8 +3,9 @@
  * Head tags from the Dec 2026 technical SEO brief.
  *
  * - og:locale is en_IN site-wide (the business and its audience are in India).
- * - The home page drops article:publisher and article:modified_time (it is a
- *   website, not an article) and gets og:image:alt / twitter:image:alt.
+ * - Pages drop article:publisher and article:modified_time (a page is not an
+ *   article; blog posts keep them). Site-wide since the SEO page doc, Dec 2026.
+ * - The home page gets og:image:alt / twitter:image:alt.
  *
  * Titles, descriptions and the social image themselves live in Yoast's fields
  * on the home page (written once by bx_home_v2_migrate(), editable in wp-admin).
@@ -34,13 +35,14 @@ function bx_og_locale_india() {
 
 add_filter( 'wpseo_frontend_presenter_classes', 'bx_home_drop_article_presenters' );
 /**
- * Remove the article:* Open Graph tags on the home page.
+ * Remove the article:publisher / article:modified_time Open Graph tags
+ * everywhere except blog posts.
  *
  * @param array $classes Yoast presenter class names.
  * @return array
  */
 function bx_home_drop_article_presenters( $classes ) {
-	if ( ! is_front_page() || ! is_array( $classes ) ) {
+	if ( ! is_array( $classes ) || is_singular( 'post' ) ) {
 		return $classes;
 	}
 	$drop = array(

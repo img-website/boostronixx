@@ -1546,3 +1546,27 @@ document.addEventListener("DOMContentLoaded", function () {
     else img.addEventListener("load", hide);
   });
 })();
+
+/* Floating WhatsApp button (footer.php), every page: hidden while the hero
+ * (the page's first section, which has its own buttons) is on screen, then
+ * fades in. Pages without a hero section show it straight away. */
+(function () {
+  var wa = document.getElementById("hxWaFloat");
+  if (!wa) return;
+  var hero = document.getElementById("hero") || document.querySelector("main > section");
+  var set = function (show) {
+    wa.classList.toggle("is-on", show);
+    wa.tabIndex = show ? 0 : -1;
+    wa.setAttribute("aria-hidden", show ? "false" : "true");
+  };
+  if (!hero || !("IntersectionObserver" in window)) {
+    set(true);
+    return;
+  }
+  new IntersectionObserver(
+    function (es) {
+      set(!es[0].isIntersecting);
+    },
+    { threshold: 0 },
+  ).observe(hero);
+})();

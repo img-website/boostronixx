@@ -188,6 +188,14 @@ function bx_enqueue_assets() {
 		wp_enqueue_script( 'bx-dm', $dm_js_url, array(), $dm_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
+	// SEO Services page: results-page hero, service pictures, process track.
+	if ( is_page_template( 'page-seo-services.php' ) ) {
+		list( $seo_css_url, $seo_css_ver ) = bx_asset( 'assets/css/seo.css' );
+		wp_enqueue_style( 'bx-seo', $seo_css_url, array( 'bx-nav' ), $seo_css_ver );
+		list( $seo_js_url, $seo_js_ver ) = bx_asset( 'assets/js/seo.js' );
+		wp_enqueue_script( 'bx-seo', $seo_js_url, array(), $seo_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+
 	// Contact page mobile source order (form right after the heading).
 	if ( is_page( 'contact' ) ) {
 		$contact_css_path = BX_DIR . '/assets/css/contact.css';
