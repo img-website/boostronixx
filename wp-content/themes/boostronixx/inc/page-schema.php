@@ -80,6 +80,15 @@ function bx_output_page_schema() {
 		if ( 'seo-services' === $bx_faq_key && function_exists( 'bx_seo_faq_items' ) ) {
 			$bx_faqs = bx_seo_faq_items();
 		}
+		// And the SMM page (its answers may hold links: plain text for schema).
+		if ( 'social-media-marketing' === $bx_faq_key && function_exists( 'bx_smm_faq_items' ) ) {
+			$bx_faqs = array_map(
+				static function ( $f ) {
+					return array( 'q' => $f['q'], 'a' => wp_strip_all_tags( $f['a'] ) );
+				},
+				bx_smm_faq_items()
+			);
+		}
 		$schema = bx_schema_replace_faqpage( $schema, $bx_faqs );
 		if ( '' === $schema ) {
 			return;
@@ -114,7 +123,7 @@ function bx_schema_faq_map() {
 		'services'               => array( 'services_faq_items', 'question', 'answer' ),
 		'digital-marketing'      => array( 'digital_marketing_faq', 'digital_marketing_faq_question', 'digital_marketing_faq_answer' ),
 		'seo-services'           => array( 'seo_faq', 'question', 'answer' ),
-		'social-media-marketing' => array( 'social_media_marketing_faq_items', 'social_media_marketing_faq_question', 'social_media_marketing_faq_answer' ),
+		'social-media-marketing' => array( 'smm_faq', 'question', 'answer' ),
 		'performance-marketing'  => array( 'performance_marketing_faq', 'performance_marketing_faq_question', 'performance_marketing_faq_answer' ),
 		'website-design'         => array( 'website_design_faq_items', 'website_design_faq_question', 'website_design_faq_answer' ),
 		'ui-ux-design'           => array( 'ui_ux_design_faq_items', 'ui_ux_design_faq_question', 'ui_ux_design_faq_answer' ),

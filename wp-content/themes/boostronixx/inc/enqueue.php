@@ -196,6 +196,14 @@ function bx_enqueue_assets() {
 		wp_enqueue_script( 'bx-seo', $seo_js_url, array(), $seo_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
+	// Social Media Marketing page: reel phone hero, platform + format pictures.
+	if ( is_page_template( 'page-social-media-marketing.php' ) ) {
+		list( $smm_css_url, $smm_css_ver ) = bx_asset( 'assets/css/smm.css' );
+		wp_enqueue_style( 'bx-smm', $smm_css_url, array( 'bx-nav' ), $smm_css_ver );
+		list( $smm_js_url, $smm_js_ver ) = bx_asset( 'assets/js/smm.js' );
+		wp_enqueue_script( 'bx-smm', $smm_js_url, array(), $smm_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+
 	// Contact page mobile source order (form right after the heading).
 	if ( is_page( 'contact' ) ) {
 		$contact_css_path = BX_DIR . '/assets/css/contact.css';

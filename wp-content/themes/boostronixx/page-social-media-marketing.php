@@ -2,6 +2,11 @@
 /**
  * Template Name: Social Media Marketing
  *
+ * Rebuilt from the "smm" tab of the content doc (Dec 2026). Copy, defaults
+ * and renderers: inc/acf/social-media-marketing.php; animated pictures:
+ * inc/acf/social-media-marketing-visuals.php. Styles: smm.css, behaviour:
+ * smm.js (both enqueued for this template only).
+ *
  * @package BoostronixX
  */
 
@@ -10,144 +15,257 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 get_header();
+
+$smm_front    = (int) get_option( 'page_on_front' );
+$smm_rating   = bx_home_text( 'reviews_rating', $smm_front );
+$smm_reviews  = (int) bx_field( 'reviews_count', $smm_front, bx_home_default( 'reviews_count' ) );
+$smm_rv_url   = bx_home_text( 'reviews_profile_url', $smm_front );
+$smm_stat_num = (int) bx_field( 'hero_stat_number', $smm_front, 35 );
+$smm_stat_suf = (string) bx_field( 'hero_stat_suffix', $smm_front, '+' );
+$smm_stat_lbl = strtolower( (string) bx_field( 'hero_stat_eyebrow', $smm_front, 'Businesses grown' ) );
+$smm_wa_svg   = '<svg class="hx-wa-ic" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C9.01 3 3.3 8.7 3.3 15.73c0 2.25.59 4.44 1.7 6.37L3.2 28.8l6.88-1.8a12.7 12.7 0 0 0 5.96 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3Zm0 23.35h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.62-5.6c0-5.85 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.62-10.56 10.62Zm5.82-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58a9.6 9.6 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.65s1.14 3.08 1.3 3.29c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.46.21 2 .13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37Z"/></svg>';
+
+list( $smm_c1_url, $smm_c1_label ) = bx_seo_link( 'smm_hero_cta1', '/contact/', 'Plan my social media' );
+list( $smm_c2_url, $smm_c2_label ) = bx_seo_link( 'smm_hero_cta2', 'https://wa.me/918058212202', 'Chat on WhatsApp' );
+list( $smm_bd_url, $smm_bd_label ) = bx_seo_link( 'smm_band_button', '/contact/', 'Discuss my social media' );
+list( $smm_pr_url, $smm_pr_label ) = bx_seo_link( 'smm_price_button', '/contact/', 'Request a proposal' );
 ?>
 
-<main id="top">
-      <!-- HERO -->
-      <section class="relative pt-24 sm:pt-28 pb-14 grid-lines overflow-hidden">
+<main id="top" class="smm-page">
+      <!-- ===================== 1. HERO ===================== -->
+      <section class="smm-hero relative pt-24 sm:pt-28 grid-lines overflow-hidden">
+        <span class="orb orb-a" style="width:320px;height:320px;background:#fa5539;top:0;right:-60px" aria-hidden="true"></span>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="smm-hero-grid grid lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="lg:col-span-6">
+              <nav class="reveal flex items-center gap-2 text-xs text-ink-soft mb-6" aria-label="Breadcrumb">
+                <a href="/" class="hover:text-accent">Home</a>
+                <iconify-icon icon="lucide:chevron-right" class="text-sm" aria-hidden="true"></iconify-icon>
+                <a href="/services/" class="hover:text-accent">Services</a>
+                <iconify-icon icon="lucide:chevron-right" class="text-sm" aria-hidden="true"></iconify-icon>
+                <span class="text-ink font-medium">Social Media Marketing</span>
+              </nav>
+              <p class="reveal smm-hero-eye"><iconify-icon icon="lucide:heart" aria-hidden="true"></iconify-icon><?php echo esc_html( bx_smm_text( 'hero_eyebrow' ) ); ?></p>
+              <h1 class="reveal smm-h1 font-display tt"><?php echo esc_html( rtrim( bx_dm_tc( bx_smm_text( 'hero_h1' ) ) ) . ' ' ); ?><span class="text-accent"><?php echo esc_html( bx_dm_tc( bx_smm_text( 'hero_h1_accent' ) ) ); ?></span></h1>
+              <p class="reveal text-ink-soft mt-5 max-w-xl leading-relaxed" data-delay="1"><?php echo esc_html( bx_smm_text( 'hero_text' ) ); ?></p>
+              <div class="reveal smm-ctas" data-delay="2">
+                <a href="<?php echo esc_url( $smm_c1_url ); ?>" class="group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"><span class="relative z-10 sheen-text"><?php echo esc_html( $smm_c1_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>
+                <a href="<?php echo esc_url( $smm_c2_url ); ?>"<?php echo false !== strpos( $smm_c2_url, 'wa.me' ) ? ' target="_blank" rel="noopener"' : ''; ?> class="hx-wa-btn group inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"><?php echo $smm_wa_svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG copied from the home hero. ?><span class="relative z-10"><?php echo esc_html( $smm_c2_label ); ?></span></a>
+              </div>
+              <div class="dm-proof reveal" data-delay="3">
+                <a class="dm-proof-g" href="<?php echo esc_url( $smm_rv_url ); ?>" target="_blank" rel="noopener">
+                  <span class="dm-proof-glogo"><iconify-icon icon="logos:google-icon" aria-hidden="true"></iconify-icon></span>
+                  <span class="dm-proof-txt"><b><?php echo esc_html( $smm_rating ); ?></b> <span class="dm-proof-stars" aria-hidden="true">★★★★★</span><span class="sr-only"> out of 5 stars</span> <small><?php echo esc_html( sprintf( 'from %d Google reviews', $smm_reviews ) ); ?></small></span>
+                </a>
+                <span class="dm-proof-sep" aria-hidden="true"></span>
+                <span class="dm-proof-n"><b><span class="count" data-to="<?php echo (int) $smm_stat_num; ?>"><?php echo esc_html( bx_count_text( $smm_stat_num ) ); ?></span><?php echo esc_html( $smm_stat_suf ); ?></b><small><?php echo esc_html( $smm_stat_lbl ); ?></small></span>
+              </div>
+            </div>
+            <div class="lg:col-span-6 reveal" data-delay="1">
+              <?php bx_smm_hero_visual(); ?>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 2. PLATFORMS ===================== -->
+      <section id="platforms" class="smm-plats py-20 sm:py-28 bg-surface border-y border-line" aria-labelledby="smm-plat-h">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <nav class="reveal flex items-center gap-2 text-xs text-ink-soft mb-6" aria-label="Breadcrumb">
-            <a href="/" class="hover:text-accent">Home</a><iconify-icon icon="lucide:chevron-right" class="text-sm"></iconify-icon>
-            <a href="/services/" class="hover:text-accent">Services</a><iconify-icon icon="lucide:chevron-right" class="text-sm"></iconify-icon>
-            <span class="text-ink font-medium">Social Media Marketing</span>
-          </nav>
-          <div class="grid lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7">
-              <div class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft mb-5"><iconify-icon icon="lucide:heart" class="text-accent text-sm"></iconify-icon> <?php echo esc_html( bx_field( 'social_media_marketing_hero_badge', false, 'Content · Community · Paid social' ) ); ?></div>
-              <h1 class="reveal font-display text-[2.5rem] leading-[0.98] sm:text-6xl lg:text-7xl tt"><?php echo esc_html( bx_field( 'social_media_marketing_hero_heading', false, 'Feeds that turn followers into ' ) ); ?><span class="text-accent"><?php echo esc_html( bx_field( 'social_media_marketing_hero_heading_accent', false, 'customers' ) ); ?></span></h1>
-              <p class="reveal text-ink-soft mt-5 max-w-lg leading-relaxed" data-delay="1"><?php echo esc_html( bx_field( 'social_media_marketing_hero_text', false, 'As a social media marketing agency in Jaipur, we craft platform-native content for Instagram, Facebook, LinkedIn and YouTube — designed to stop the scroll, build trust and drive real action, not just likes.' ) ); ?></p>
+          <?php bx_smm_head( bx_smm_text( 'plat_eyebrow' ), bx_smm_text( 'plat_heading' ), bx_smm_text( 'plat_text' ), 'smm-plat-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <div class="smm-plat-grid">
+            <?php bx_smm_render_platforms(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 3. REELS ===================== -->
+      <section id="reels" class="smm-reels py-20 sm:py-28 bg-ink text-paper relative overflow-hidden" aria-labelledby="smm-reels-h">
+        <div class="absolute inset-0 grid-lines opacity-[0.06]" aria-hidden="true"></div>
+        <span class="smm-reels-glow" aria-hidden="true"></span>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'reels_eyebrow' ), bx_smm_text( 'reels_heading' ), bx_smm_text( 'reels_text' ), 'smm-reels-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <div class="smm-reel-row" data-reels>
+            <?php bx_smm_render_reels(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 4. CHALLENGES ===================== -->
+      <section class="smm-chals py-20 sm:py-28" aria-labelledby="smm-chal-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'chal_eyebrow' ), bx_smm_text( 'chal_heading' ), bx_smm_text( 'chal_text' ), 'smm-chal-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <?php bx_smm_render_challenges(); ?>
+        </div>
+      </section>
+
+      <!-- ===================== 5. CTA BAND ===================== -->
+      <section class="dm-band-wrap smm-band-wrap py-16 sm:py-24" aria-label="Free social media review">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="dm-band smm-band reveal">
+            <div class="dm-band-bg" aria-hidden="true"></div>
+            <div class="dm-band-copy">
+              <p class="dm-band-h"><?php echo esc_html( bx_smm_text( 'band_heading' ) ); ?></p>
+              <p class="dm-band-t"><?php echo esc_html( bx_smm_text( 'band_text' ) ); ?></p>
+              <div class="dm-band-btns">
+                <a href="<?php echo esc_url( $smm_bd_url ); ?>" class="group btn-glow-accent inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><span class="relative z-10 sheen-text-light"><?php echo esc_html( $smm_bd_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>
+              </div>
+            </div>
+            <div class="dm-band-art smm-band-art">
               <?php
-              $smm_hero_cta1 = get_field( 'social_media_marketing_hero_cta_primary' );
-              $smm_hero_cta1_url   = is_array( $smm_hero_cta1 ) && ! empty( $smm_hero_cta1['url'] ) ? $smm_hero_cta1['url'] : '/contact/';
-              $smm_hero_cta1_label = is_array( $smm_hero_cta1 ) && ! empty( $smm_hero_cta1['title'] ) ? $smm_hero_cta1['title'] : 'Grow my socials';
-              $smm_hero_cta2 = get_field( 'social_media_marketing_hero_cta_secondary' );
-              $smm_hero_cta2_url   = is_array( $smm_hero_cta2 ) && ! empty( $smm_hero_cta2['url'] ) ? $smm_hero_cta2['url'] : '#formats';
-              $smm_hero_cta2_label = is_array( $smm_hero_cta2 ) && ! empty( $smm_hero_cta2['title'] ) ? $smm_hero_cta2['title'] : 'See content we make';
-              ?>
-              <div class="reveal flex flex-wrap items-center gap-3 mt-7" data-delay="2">
-                <a href="<?php echo esc_url( $smm_hero_cta1_url ); ?>" class="group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"><span class="relative z-10 sheen-text"><?php echo esc_html( $smm_hero_cta1_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10"></iconify-icon></a>
-                <a href="<?php echo esc_url( $smm_hero_cta2_url ); ?>" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-medium"><iconify-icon icon="lucide:grid-2x2" class="relative z-10 shrink-0"></iconify-icon><span class="relative z-10"><?php echo esc_html( $smm_hero_cta2_label ); ?></span></a>
-              </div>
-              <div class="reveal flex flex-wrap items-center gap-x-6 gap-y-2 mt-8" data-delay="3">
-                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat1_number', false, '12480' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat1_number', false, '12480' ) ) ); ?></span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat1_label', false, 'avg. likes / post' ) ); ?></p></div>
-                <div><p class="font-display text-3xl tt">+<span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat2_number', false, '64' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat2_number', false, '64' ) ) ); ?></span>%</p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat2_label', false, 'engagement lift' ) ); ?></p></div>
-                <div><p class="font-display text-3xl tt"><span class="count" data-to="<?php echo esc_attr( bx_field( 'social_media_marketing_hero_stat3_number', false, '4' ) ); ?>"><?php echo esc_html( bx_count_text( bx_field( 'social_media_marketing_hero_stat3_number', false, '4' ) ) ); ?></span></p><p class="text-xs text-ink-soft"><?php echo esc_html( bx_field( 'social_media_marketing_hero_stat3_label', false, 'platforms' ) ); ?></p></div>
-              </div>
-            </div>
-            <!-- PHONE FEED -->
-            <div class="lg:col-span-5 reveal flex justify-center" data-delay="1">
-              <div class="phone-frame rounded-[3rem] p-4 w-[300px]">
-                <div class="flex justify-center mb-3"><span class="h-1.5 w-16 rounded-full bg-ink/10"></span></div>
-                <!-- stories -->
-                <div class="flex gap-3 px-1 mb-3 overflow-hidden">
-                  <span class="ring h-12 w-12 rounded-full p-[2px] shrink-0"><span class="grid place-items-center h-full w-full rounded-full bg-paper text-accent"><iconify-icon icon="lucide:plus"></iconify-icon></span></span>
-                  <span class="ring h-12 w-12 rounded-full p-[2px] shrink-0"><span class="block h-full w-full rounded-full bg-surface-2"></span></span>
-                  <span class="ring h-12 w-12 rounded-full p-[2px] shrink-0"><span class="block h-full w-full rounded-full bg-surface-2"></span></span>
-                  <span class="ring h-12 w-12 rounded-full p-[2px] shrink-0"><span class="block h-full w-full rounded-full bg-surface-2"></span></span>
-                </div>
-                <div class="flex items-center gap-2.5 px-1">
-                  <span class="h-8 w-8 rounded-full ring p-[1.5px]"><span class="grid place-items-center h-full w-full rounded-full bg-paper text-accent text-xs font-bold">B</span></span>
-                  <div class="leading-tight flex-1"><p class="text-sm font-semibold">boostronixx</p><p class="text-[10px] text-ink-soft">Sponsored</p></div>
-                  <iconify-icon icon="mdi:dots-horizontal" class="text-ink-soft"></iconify-icon>
-                </div>
-                <div class="relative mt-2.5 rounded-xl overflow-hidden bg-surface aspect-square">
-                  <div id="feedImg" class="absolute inset-0 grid place-items-center text-paper font-display tt text-2xl" style="background:linear-gradient(135deg,#fa5539,#ff8a5c)">Stop the scroll.</div>
-                  <div id="feedImgB" class="absolute inset-0 grid place-items-center text-paper font-display tt text-2xl opacity-0" style="background:linear-gradient(135deg,#0a0a0a,#3a3a3a)">Build the trust.</div>
-                  <span id="feedCount" class="absolute top-2 right-2 rounded-full bg-ink/70 text-paper text-[10px] font-medium px-2 py-0.5">1/3</span>
-                </div>
-                <div class="flex items-center gap-3 mt-2 text-xl px-1">
-                  <span class="heart text-accent inline-flex"><iconify-icon icon="mdi:heart"></iconify-icon></span>
-                  <iconify-icon icon="lucide:message-circle"></iconify-icon>
-                  <iconify-icon icon="lucide:send"></iconify-icon>
-                  <span class="ml-auto"><iconify-icon icon="lucide:bookmark"></iconify-icon></span>
-                </div>
-                <p class="text-sm font-semibold mt-2 px-1"><span id="feedLikes" class="count">12,480</span> likes</p>
-                <p class="text-xs text-ink-soft mt-1 px-1 pb-1">Every frame built to spark trust and drive action.</p>
-              </div>
+              $smm_band_img = function_exists( 'get_field' ) ? get_field( 'smm_band_image' ) : false;
+              $smm_band_alt = 'A phone showing a busy social media feed with likes, comments and new messages';
+              if ( is_array( $smm_band_img ) && ! empty( $smm_band_img['url'] ) ) :
+                  ?>
+              <img src="<?php echo esc_url( $smm_band_img['url'] ); ?>" alt="<?php echo esc_attr( ! empty( $smm_band_img['alt'] ) ? $smm_band_img['alt'] : $smm_band_alt ); ?>" width="1000" height="647" loading="lazy" decoding="async" />
+              <?php elseif ( file_exists( BX_DIR . '/assets/img/smm-cta-feed-1000.webp' ) ) : ?>
+              <picture>
+                <source type="image/avif" srcset="<?php echo esc_url( BX_URI . '/assets/img/smm-cta-feed-560.avif' ); ?> 560w, <?php echo esc_url( BX_URI . '/assets/img/smm-cta-feed-1000.avif' ); ?> 1000w" sizes="(min-width: 1024px) 520px, 90vw" />
+                <img src="<?php echo esc_url( BX_URI . '/assets/img/smm-cta-feed-560.webp' ); ?>" srcset="<?php echo esc_url( BX_URI . '/assets/img/smm-cta-feed-560.webp' ); ?> 560w, <?php echo esc_url( BX_URI . '/assets/img/smm-cta-feed-1000.webp' ); ?> 1000w" sizes="(min-width: 1024px) 520px, 90vw" alt="<?php echo esc_attr( $smm_band_alt ); ?>" width="1000" height="647" loading="lazy" decoding="async" />
+              </picture>
+              <?php endif; ?>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- PLATFORMS -->
-      <section class="py-16 sm:py-20 bg-surface border-y border-line">
+      <!-- ===================== 6. WHAT WE CREATE ===================== -->
+      <section id="formats" class="smm-create py-20 sm:py-28 bg-surface border-y border-line" aria-labelledby="smm-create-h">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <h2 class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-8"><?php echo esc_html( bx_field( 'social_media_marketing_platforms_eyebrow', false, 'Platforms we manage as your SMM company in Jaipur' ) ); ?></h2>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <?php bx_social_media_marketing_render_platforms(); ?>
+          <?php bx_smm_head( bx_smm_text( 'create_eyebrow' ), bx_smm_text( 'create_heading' ), bx_smm_text( 'create_text' ), 'smm-create-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <div class="smm-fmt-grid">
+            <?php bx_smm_render_create(); ?>
           </div>
         </div>
       </section>
 
-      <!-- CONTENT FORMATS -->
-      <section id="formats" class="py-20 sm:py-28">
+      <!-- ===================== 7. COST ===================== -->
+      <section id="pricing" class="dm-pricing smm-pricing py-20 sm:py-28" aria-labelledby="smm-price-h">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div class="max-w-2xl mb-12"><p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'social_media_marketing_formats_eyebrow', false, 'What we create' ) ); ?></p><h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_field( 'social_media_marketing_formats_heading', false, 'Scroll-stopping content from your social media marketing agency in Jaipur' ) ); ?></h2></div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden">
-              <div class="h-44 grid place-items-center text-paper font-display tt text-2xl relative" style="background:linear-gradient(135deg,#fa5539,#ff8a5c)"><span>Reels</span><span class="absolute bottom-3 left-3 inline-flex items-center gap-1 text-xs bg-black/30 rounded-full px-2 py-1"><iconify-icon icon="lucide:play"></iconify-icon> 0:15</span></div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format1_title', false, 'Short-form video' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format1_text', false, 'Hook-led Reels & Shorts built for reach.' ) ); ?></p></div>
-            </div>
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden" data-delay="1">
-              <div class="h-44 grid grid-cols-3 gap-1 p-3 bg-surface"><span class="rounded-lg bg-ink"></span><span class="rounded-lg bg-accent"></span><span class="rounded-lg bg-surface-2 border border-line"></span></div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format2_title', false, 'Carousels' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format2_text', false, 'Swipe-worthy stories that teach & sell.' ) ); ?></p></div>
-            </div>
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden" data-delay="2">
-              <div class="h-44 grid place-items-center bg-ink relative"><span class="ring h-24 w-16 rounded-2xl p-[3px]"><span class="grid place-items-center h-full w-full rounded-2xl bg-[#161616] text-paper text-xs">Story</span></span></div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format3_title', false, 'Stories & polls' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format3_text', false, 'Daily presence that builds community.' ) ); ?></p></div>
-            </div>
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden">
-              <div class="h-44 grid place-items-center text-paper font-display tt text-xl" style="background:linear-gradient(135deg,#0a0a0a,#3a3a3a)">Brand posts</div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format4_title', false, 'Static & brand' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format4_text', false, 'On-brand grid posts and announcements.' ) ); ?></p></div>
-            </div>
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden" data-delay="1">
-              <div class="h-44 grid place-items-center bg-surface"><span class="rounded-2xl bg-paper border border-line px-4 py-3 font-display tt text-lg">"Quote that lands"</span></div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format5_title', false, 'Quotes & tips' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format5_text', false, 'Save-worthy value that grows reach.' ) ); ?></p></div>
-            </div>
-            <div class="reveal ctype rounded-xl2 border border-line overflow-hidden" data-delay="2">
-              <div class="h-44 grid place-items-center bg-accent/10"><iconify-icon icon="lucide:megaphone" class="text-5xl text-accent"></iconify-icon></div>
-              <div class="p-5"><h3 class="font-display text-lg tt"><?php echo esc_html( bx_field( 'social_media_marketing_format6_title', false, 'Paid social' ) ); ?></h3><p class="text-ink-soft text-sm mt-1"><?php echo esc_html( bx_field( 'social_media_marketing_format6_text', false, 'Boosted & targeted campaigns that convert.' ) ); ?></p></div>
-            </div>
+          <?php bx_smm_head( bx_smm_text( 'price_eyebrow' ), bx_smm_text( 'price_heading' ), bx_smm_text( 'price_text' ), 'smm-price-h', 'smm-head-c dm-pricing-head max-w-3xl' ); ?>
+          <?php bx_svc_pricing_table( bx_smm_pt_plans(), bx_smm_pt_rows(), 'bx_smm_pt_icon', 'Social media marketing plans compared: what each plan includes' ); ?>
+          <div class="reveal smm-price-cta">
+            <a href="<?php echo esc_url( $smm_pr_url ); ?>" class="group btn-glow inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><span class="relative z-10 sheen-text"><?php echo esc_html( $smm_pr_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>
           </div>
         </div>
       </section>
 
-      <!-- GROWTH + IMAGE -->
-      <section class="py-20 sm:py-28 bg-ink text-paper">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'social_media_marketing_growth_eyebrow', false, 'It compounds' ) ); ?></p>
-            <h2 class="reveal font-display text-3xl sm:text-4xl tt leading-tight"><?php echo esc_html( bx_field( 'social_media_marketing_growth_heading', false, 'Consistency that grows an audience' ) ); ?></h2>
-            <p class="reveal text-paper/60 mt-5 max-w-md leading-relaxed" data-delay="1"><?php echo esc_html( bx_field( 'social_media_marketing_growth_text', false, "Our social media management in Jaipur runs on a content calendar, a recognisable style and a feedback loop on what's working — that's how followings turn into communities, and communities into customers." ) ); ?></p>
-            <!-- IMAGE PLACEHOLDER -->
-            <figure class="imgph rounded-xl2 aspect-[16/10] bg-white/[0.04] border border-white/10 mt-10 reveal" data-delay="1">
-              <img width="590" height="369" src="<?php echo esc_url( bx_img_url( 'social_media_marketing_growth_image', 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/social-grid.avif' ) ); ?>" alt="<?php echo esc_attr( bx_field( 'social_media_marketing_growth_image_alt', false, 'A curated Instagram grid of BoostronixX client content' ) ); ?>" loading="lazy" onerror="this.remove()" />
-              <figcaption class="lbl"><b><?php echo esc_html( bx_field( 'social_media_marketing_growth_image_caption_a', false, 'Feed grid · 1280×800' ) ); ?></b><span><?php echo esc_html( bx_field( 'social_media_marketing_growth_image_caption_b', false, '9-tile Instagram grid mockup of real client content showing a cohesive, on-brand aesthetic.' ) ); ?></span></figcaption>
-            </figure>
+      <!-- ===================== 8. OUR WORK ===================== -->
+      <section id="work" class="smm-works py-20 sm:py-28 bg-surface border-y border-line" aria-labelledby="smm-work-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'work_eyebrow' ), bx_smm_text( 'work_heading' ), bx_smm_text( 'work_text' ), 'smm-work-h', 'smm-head-c max-w-3xl mb-10' ); ?>
+          <div class="smm-work-grid">
+            <?php bx_smm_render_work(); ?>
           </div>
-          <div class="reveal" data-delay="1">
-            <div class="rounded-xl2 bg-white/5 border border-white/10 p-7">
-              <div class="flex items-center justify-between"><span class="text-xs tracking-[.2em] uppercase text-paper/50">Followers</span><span class="inline-flex items-center gap-1 text-sm font-semibold text-accent">+<span class="count" data-to="218">218</span>% <iconify-icon icon="lucide:trending-up"></iconify-icon></span></div>
-              <p class="font-display text-5xl tt mt-2"><span class="count" data-to="48">48</span>.6k</p>
-              <div class="flex items-end gap-2 h-28 mt-6">
-                <div class="flex-1 rounded-t-lg bg-white/15" style="height:26%"></div>
-                <div class="flex-1 rounded-t-lg bg-white/15" style="height:38%"></div>
-                <div class="flex-1 rounded-t-lg bg-white/15" style="height:34%"></div>
-                <div class="flex-1 rounded-t-lg bg-white/25" style="height:54%"></div>
-                <div class="flex-1 rounded-t-lg bg-accent/60" style="height:70%"></div>
-                <div class="flex-1 rounded-t-lg bg-accent" style="height:100%"></div>
+        </div>
+      </section>
+
+      <!-- ===================== 9. BUSINESS IMPACT ===================== -->
+      <section id="impact" class="smm-impact py-20 sm:py-28 bg-ink text-paper relative overflow-hidden" aria-labelledby="smm-impact-h">
+        <div class="absolute inset-0 grid-lines opacity-[0.06]" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'impact_eyebrow' ), bx_smm_text( 'impact_heading' ), bx_smm_text( 'impact_text' ), 'smm-impact-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <div class="smm-imp-wrap">
+            <span class="smm-imp-line" aria-hidden="true"><i></i></span>
+            <ol class="smm-imp-list">
+              <?php bx_smm_render_impact(); ?>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 10. INDUSTRIES ===================== -->
+      <section class="smm-inds py-20 sm:py-28 bg-surface border-b border-line" aria-labelledby="smm-ind-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'ind_eyebrow' ), bx_smm_text( 'ind_heading' ), bx_smm_text( 'ind_text' ), 'smm-ind-h', 'smm-head-c max-w-4xl mb-12' ); ?>
+          <div class="smm-ind-grid">
+            <?php bx_smm_render_industries(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 11. OTHER SERVICES ===================== -->
+      <section class="smm-rels py-20 sm:py-28" aria-labelledby="smm-rel-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'rel_eyebrow' ), bx_smm_text( 'rel_heading' ), bx_smm_text( 'rel_text' ), 'smm-rel-h', 'smm-head-c max-w-3xl mb-12' ); ?>
+          <div class="smm-rel-grid">
+            <?php bx_smm_render_related(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 12. WHY BOOSTRONIXX ===================== -->
+      <section class="smm-whys py-20 sm:py-28 bg-surface border-y border-line" aria-labelledby="smm-why-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'why_eyebrow' ), bx_smm_text( 'why_heading' ), '', 'smm-why-h', 'smm-head-c max-w-4xl mb-12' ); ?>
+          <div class="smm-why-grid">
+            <?php bx_smm_render_why(); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 13. PROCESS ===================== -->
+      <section id="process" class="smm-proc py-20 sm:py-28" aria-labelledby="smm-proc-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <?php bx_smm_head( bx_smm_text( 'proc_eyebrow' ), bx_smm_text( 'proc_heading' ), bx_smm_text( 'proc_text' ), 'smm-proc-h', 'smm-head-c max-w-3xl mb-14' ); ?>
+          <div class="smm-steps-wrap">
+            <span class="smm-steps-track" aria-hidden="true"><i></i></span>
+            <ol class="smm-steps">
+              <?php bx_smm_render_process(); ?>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 14. GOOGLE REVIEWS (home page reviews) ===================== -->
+      <?php
+      $smm_rv_full = (int) floor( (float) $smm_rating );
+      $smm_rv_half = ( (float) $smm_rating - $smm_rv_full ) >= 0.25;
+      ?>
+      <section id="reviews" class="hx-reviews py-20 sm:py-28 bg-ink text-paper">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-end mb-12">
+            <div class="lg:col-span-7">
+              <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_home_text( 'reviews_eyebrow', $smm_front ) ); ?></p>
+              <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo bx_home_heading( bx_home_text( 'reviews_heading', $smm_front ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in bx_home_heading(). ?></h2>
+            </div>
+            <div class="reveal lg:col-span-5" data-delay="1">
+              <div class="hx-rv-sum">
+                <div class="hx-rv-sum-score">
+                  <span class="hx-rv-sum-num"><?php echo esc_html( $smm_rating ); ?></span>
+                  <span class="hx-rv-sum-meta">
+                    <span class="hx-rv-stars" role="img" aria-label="<?php echo esc_attr( $smm_rating ); ?> out of 5 stars">
+                      <?php
+                      for ( $smm_s = 1; $smm_s <= 5; $smm_s++ ) {
+                          if ( $smm_s <= $smm_rv_full ) {
+                              echo '<iconify-icon icon="material-symbols:star-rounded"></iconify-icon>';
+                          } elseif ( $smm_rv_half && $smm_s === $smm_rv_full + 1 ) {
+                              echo '<iconify-icon icon="material-symbols:star-half-rounded"></iconify-icon>';
+                          } else {
+                              echo '<iconify-icon icon="material-symbols:star-rounded" class="off"></iconify-icon>';
+                          }
+                      }
+                      ?>
+                    </span>
+                    <span class="hx-rv-sum-count"><?php echo esc_html( sprintf( 'Based on %d Google reviews', $smm_reviews ) ); ?></span>
+                  </span>
+                </div>
+                <div class="hx-rv-sum-actions">
+                  <a href="<?php echo esc_url( $smm_rv_url ); ?>" target="_blank" rel="noopener" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"><span class="relative z-10 sheen-text-dark">See all reviews on Google</span><iconify-icon icon="lucide:arrow-up-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>
+                  <a href="<?php echo esc_url( bx_home_text( 'reviews_write_url', $smm_front ) ); ?>" target="_blank" rel="noopener" class="hx-rv-write inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium"><iconify-icon icon="lucide:pen-line" aria-hidden="true"></iconify-icon> Write a review</a>
+                </div>
               </div>
-              <p class="text-[11px] text-paper/40 mt-2">Illustrative growth · 6 months</p>
+            </div>
+          </div>
+          <div id="tViewport">
+            <div id="tTrack">
+              <?php bx_home_render_reviews( $smm_front ); ?>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-4 mt-8">
+            <div id="tDots" class="flex items-center gap-2"></div>
+            <div class="flex items-center gap-3">
+              <button id="tPrev" type="button" aria-label="Previous reviews" class="hx-rv-arrow grid place-items-center h-12 w-12 rounded-full text-xl"><iconify-icon icon="lucide:arrow-left" aria-hidden="true"></iconify-icon></button>
+              <button id="tNext" type="button" aria-label="Next reviews" class="hx-rv-arrow grid place-items-center h-12 w-12 rounded-full text-xl"><iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></button>
             </div>
           </div>
         </div>
@@ -155,45 +273,58 @@ get_header();
 
       <?php get_template_part( 'template-parts/service-guide' ); ?>
 
-      <!-- FAQ -->
-      <section class="py-20 sm:py-28">
+      <!-- ===================== 15. FAQ ===================== -->
+      <section class="py-20 sm:py-28 bg-surface border-b border-line" aria-labelledby="smm-faq-h">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
-          <div class="text-center mb-12"><p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3"><?php echo esc_html( bx_field( 'social_media_marketing_faq_eyebrow', false, 'FAQ' ) ); ?></p><h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_field( 'social_media_marketing_faq_heading', false, 'Social, answered' ) ); ?></h2></div>
+          <div class="text-center mb-12">
+            <p class="reveal smm-eyebrow">FAQ</p>
+            <h2 id="smm-faq-h" class="reveal font-display text-3xl sm:text-5xl tt leading-tight"><?php echo esc_html( bx_dm_tc( bx_smm_text( 'faq_heading' ) ) ); ?></h2>
+          </div>
           <div class="space-y-3">
-            <?php bx_social_media_marketing_render_faqs(); ?>
+            <?php bx_smm_render_faqs(); ?>
           </div>
         </div>
       </section>
 
-      <?php bx_industries_links_section(); ?>
-
-      <!-- RELATED + CTA -->
-      <section class="pb-20 sm:pb-28">
+      <!-- ===================== 16. LATEST SOCIAL MEDIA BLOGS ===================== -->
+      <section class="py-20 sm:py-28" aria-labelledby="smm-blog-h">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-6"><?php echo esc_html( bx_field( 'social_media_marketing_related_eyebrow', false, 'Pairs well with' ) ); ?></p>
-          <div class="grid sm:grid-cols-3 gap-4 mb-12">
-            <?php bx_social_media_marketing_render_related(); ?>
-          </div>
-          <?php
-          $smm_cta_btn = get_field( 'social_media_marketing_cta_button' );
-          $smm_cta_btn_url   = is_array( $smm_cta_btn ) && ! empty( $smm_cta_btn['url'] ) ? $smm_cta_btn['url'] : '/contact/';
-          $smm_cta_btn_label = is_array( $smm_cta_btn ) && ! empty( $smm_cta_btn['title'] ) ? $smm_cta_btn['title'] : 'Grow my socials';
-          $smm_cta_btn2 = get_field( 'social_media_marketing_cta_button_secondary' );
-          $smm_cta_btn2_url   = is_array( $smm_cta_btn2 ) && ! empty( $smm_cta_btn2['url'] ) ? $smm_cta_btn2['url'] : '/portfolio/';
-          $smm_cta_btn2_label = is_array( $smm_cta_btn2 ) && ! empty( $smm_cta_btn2['title'] ) ? $smm_cta_btn2['title'] : 'See our content';
-          ?>
-          <div class="relative rounded-xl2 bg-ink text-paper px-6 sm:px-16 overflow-hidden">
-            <div class="absolute inset-0 grid-lines opacity-[0.06]"></div>
-            <div class="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
-            	<div class="relative max-w-2xl py-16">
-              <h2 class="font-display text-3xl sm:text-5xl tt leading-[1.04]"><?php echo esc_html( bx_field( 'social_media_marketing_cta_heading', false, 'Make your brand impossible to scroll past' ) ); ?></h2>
-              <p class="text-paper/70 mt-5 text-lg max-w-xl"><?php echo esc_html( bx_field( 'social_media_marketing_cta_text', false, "Let's plan a month of content and show you what consistent, on-brand social can do." ) ); ?></p>
-              <div class="flex flex-wrap items-center gap-3 mt-9">
-                <a href="<?php echo esc_url( $smm_cta_btn_url ); ?>" class="group btn-glow-accent inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><span class="relative z-10 sheen-text-light"><?php echo esc_html( $smm_cta_btn_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10"></iconify-icon></a>
-                <a href="<?php echo esc_url( $smm_cta_btn2_url ); ?>" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><iconify-icon icon="lucide:images" class="relative z-10 shrink-0"></iconify-icon><span class="relative z-10"><?php echo esc_html( $smm_cta_btn2_label ); ?></span></a>
-              </div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">From the blog</p>
+              <h2 id="smm-blog-h" class="reveal font-display text-3xl sm:text-5xl tt max-w-xl leading-tight"><?php echo esc_html( bx_dm_tc( 'Latest social media guides' ) ); ?></h2>
             </div>
-            	<?php bx_cta_image( 'social_media_marketing_cta_image', 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/social-media-cta-image.avif', false, 'BoostronixX social media marketing team in Jaipur', 420, 447 ); ?>
+            <a href="/blog/" class="reveal text-sm font-medium underline underline-offset-4 decoration-accent decoration-2" data-delay="1">Read the blog <iconify-icon icon="lucide:arrow-right" class="align-middle" aria-hidden="true"></iconify-icon></a>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <?php bx_home_render_insights( 'social-media-marketing', array( 'school-admission-marketing-ideas' ) ); ?>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 17. FINAL CTA (unchanged) ===================== -->
+      <?php
+      $smm_cta_btn        = get_field( 'social_media_marketing_cta_button' );
+      $smm_cta_btn_url    = is_array( $smm_cta_btn ) && ! empty( $smm_cta_btn['url'] ) ? $smm_cta_btn['url'] : '/contact/';
+      $smm_cta_btn_label  = is_array( $smm_cta_btn ) && ! empty( $smm_cta_btn['title'] ) ? $smm_cta_btn['title'] : 'Grow my socials';
+      $smm_cta_btn2       = get_field( 'social_media_marketing_cta_button_secondary' );
+      $smm_cta_btn2_url   = is_array( $smm_cta_btn2 ) && ! empty( $smm_cta_btn2['url'] ) ? $smm_cta_btn2['url'] : '/portfolio/';
+      $smm_cta_btn2_label = is_array( $smm_cta_btn2 ) && ! empty( $smm_cta_btn2['title'] ) ? $smm_cta_btn2['title'] : 'See our content';
+      ?>
+      <section class="pb-20 sm:pb-28" aria-labelledby="smm-cta-h">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="relative rounded-xl2 bg-ink text-paper px-6 sm:px-16 overflow-hidden">
+            <div class="absolute inset-0 grid-lines opacity-[0.06]" aria-hidden="true"></div>
+            <div class="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-center">
+              <div class="relative max-w-2xl py-16">
+                <h2 id="smm-cta-h" class="font-display text-3xl sm:text-5xl tt leading-[1.04]"><?php echo esc_html( bx_field( 'social_media_marketing_cta_heading', false, 'Make your brand impossible to scroll past' ) ); ?></h2>
+                <p class="text-paper/70 mt-5 text-lg max-w-xl"><?php echo esc_html( bx_field( 'social_media_marketing_cta_text', false, "Let's plan a month of content and show you what consistent, on-brand social can do." ) ); ?></p>
+                <div class="flex flex-wrap items-center gap-3 mt-9">
+                  <a href="<?php echo esc_url( $smm_cta_btn_url ); ?>" class="group btn-glow-accent inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><span class="relative z-10 sheen-text-light"><?php echo esc_html( $smm_cta_btn_label ); ?></span><iconify-icon icon="lucide:arrow-right" class="relative z-10" aria-hidden="true"></iconify-icon></a>
+                  <a href="<?php echo esc_url( $smm_cta_btn2_url ); ?>" class="group btn-glow-light inline-flex items-center gap-2 rounded-full px-7 py-4 font-medium"><iconify-icon icon="lucide:images" class="relative z-10" aria-hidden="true"></iconify-icon><span class="relative z-10"><?php echo esc_html( $smm_cta_btn2_label ); ?></span></a>
+                </div>
+              </div>
+              <?php bx_cta_image( 'social_media_marketing_cta_image', 'https://boostronixx.s3.ap-south-1.amazonaws.com/images/social-media-cta-image.avif', false, 'BoostronixX social media marketing team in Jaipur', 420, 447 ); ?>
             </div>
           </div>
         </div>

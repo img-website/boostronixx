@@ -301,7 +301,7 @@ function bx_home_render_faqs() {
  *
  * @param string $category Optional category slug.
  */
-function bx_home_render_insights( $category = '' ) {
+function bx_home_render_insights( $category = '', $fill_slugs = array() ) {
 	$base = array(
 		'post_type'           => 'post',
 		'post_status'         => 'publish',
@@ -313,7 +313,10 @@ function bx_home_render_insights( $category = '' ) {
 	if ( '' !== $category ) {
 		$ids = get_posts( array_merge( $base, array( 'category_name' => $category, 'fields' => 'ids' ) ) );
 	}
-	if ( count( $ids ) < 3 ) {
+	// A page can name related posts to fill with instead of any recent post.
+	if ( count( $ids ) < 3 && $fill_slugs ) {
+		$ids = array_merge( $ids, get_posts( array_merge( $base, array( 'fields' => 'ids', 'post__not_in' => $ids ? $ids : array( 0 ), 'post_name__in' => (array) $fill_slugs, 'posts_per_page' => 3 - count( $ids ) ) ) ) );
+	} elseif ( count( $ids ) < 3 ) {
 		$ids = array_merge( $ids, get_posts( array_merge( $base, array( 'fields' => 'ids', 'post__not_in' => $ids, 'posts_per_page' => 3 - count( $ids ) ) ) ) );
 	}
 	if ( ! $ids ) {

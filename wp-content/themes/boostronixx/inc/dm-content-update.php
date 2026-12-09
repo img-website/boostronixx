@@ -610,3 +610,74 @@ function bx_seo_doc_2026_12_run() {
 	$log[] = 'modified date';
 	return $log;
 }
+
+/* ---------------------------------------------------------------------------
+ * Social Media Marketing page (the "smm" tab of the content doc, Dec 2026).
+ * Same pattern as the SEO page: copy comes from the template defaults; only
+ * the Yoast fields are stored per page. Backup: bx_smm_doc_2026_12_backup.
+ * ------------------------------------------------------------------------- */
+
+add_action( 'admin_init', 'bx_smm_doc_2026_12_maybe_run' );
+/**
+ * Run the SMM page update once, for an admin.
+ */
+function bx_smm_doc_2026_12_maybe_run() {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'bx_smm_doc_2026_12' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'services/social-media-marketing' );
+	if ( ! $page ) {
+		update_option( 'bx_smm_doc_2026_12', array( 'done' => current_time( 'mysql' ), 'log' => array( 'page not found' ) ), false );
+		return;
+	}
+	$id   = (int) $page->ID;
+	$desc = 'Social media marketing company in Jaipur for Instagram, Facebook, LinkedIn and YouTube, with reels, design and community management.';
+	$meta = array(
+		'_yoast_wpseo_title'                 => 'Social Media Marketing Company in Jaipur | BoostronixX',
+		'_yoast_wpseo_metadesc'              => $desc,
+		'_yoast_wpseo_opengraph-title'       => 'Social Media Marketing Company in Jaipur',
+		'_yoast_wpseo_twitter-title'         => 'Social Media Marketing Company in Jaipur',
+		'_yoast_wpseo_opengraph-description' => $desc,
+		'_yoast_wpseo_twitter-description'   => $desc,
+	);
+	$backup = array();
+	foreach ( array_keys( $meta ) as $k ) {
+		$backup[ $k ] = get_post_meta( $id, $k, true );
+	}
+	update_option( 'bx_smm_doc_2026_12_backup', $backup, false );
+	foreach ( $meta as $k => $v ) {
+		update_post_meta( $id, $k, $v );
+	}
+	wp_update_post( array( 'ID' => $id ) );
+	update_option( 'bx_smm_doc_2026_12', array( 'done' => current_time( 'mysql' ), 'log' => array_keys( $meta ) ), false );
+}
+
+add_action( 'admin_init', 'bx_smm_reels_2026_12b_maybe_run' );
+/**
+ * Reels update from the content doc (9 Dec 2026): new view counts (76.8K,
+ * 65.8K) and the third reel swapped for Dc5Ly8qqH6J (20.3K). Saving the page
+ * stored the old rows as ACF values, so the rows are rewritten once here.
+ * Backup: bx_smm_reels_2026_12b_backup.
+ */
+function bx_smm_reels_2026_12b_maybe_run() {
+	if ( wp_doing_ajax() || ! current_user_can( 'manage_options' ) || get_option( 'bx_smm_reels_2026_12b' ) || ! function_exists( 'update_field' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'services/social-media-marketing' );
+	if ( ! $page ) {
+		update_option( 'bx_smm_reels_2026_12b', array( 'done' => current_time( 'mysql' ), 'log' => array( 'page not found' ) ), false );
+		return;
+	}
+	$id = (int) $page->ID;
+	update_option( 'bx_smm_reels_2026_12b_backup', get_field( 'smm_reels', $id, false ), false );
+	$ok = update_field(
+		'smm_reels',
+		array(
+			array( 'url' => 'https://www.instagram.com/reel/DdG66a2I9l-/', 'views' => '76.8K' ),
+			array( 'url' => 'https://www.instagram.com/reel/DcJmwJZzaBR/', 'views' => '65.8K' ),
+			array( 'url' => 'https://www.instagram.com/reel/Dc5Ly8qqH6J/', 'views' => '20.3K' ),
+		),
+		$id
+	);
+	update_option( 'bx_smm_reels_2026_12b', array( 'done' => current_time( 'mysql' ), 'log' => array( 'smm_reels ' . ( $ok ? 'updated' : 'update_field returned false' ) ) ), false );
+}
