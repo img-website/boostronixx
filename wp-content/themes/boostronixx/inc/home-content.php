@@ -119,7 +119,7 @@ Web",
 			),
 			array(
 				'title'     => 'Prices published upfront.',
-				'text'      => 'Plans start at ₹15,000 a month, and every plan’s price range is on our website, so you can judge the fit before you speak to anyone. You pay ad spend straight to Google or Meta, separate from our fee, and every proposal we send is costed in full.',
+				'text'      => 'Plans start at ₹50,000 a month, and every plan’s price range is on our website, so you can judge the fit before you speak to anyone. You pay ad spend straight to Google or Meta, separate from our fee, and every proposal we send is costed in full.',
 				'link_text' => '',
 				'link_url'  => '',
 			),
@@ -160,8 +160,6 @@ Web",
 			array( 'name' => 'Ishika Poddar', 'stars' => 4, 'text' => 'Had a good experience with their hospital marketing services in jaipur. The team understood our requirements and was easy to communicate with. I especially liked that they actually listened to our concerns and made changes accordingly. Overall, a smooth and satisfactory experience.' ),
 			array( 'name' => 'Aayushi Khandelwal', 'stars' => 5, 'text' => 'One of the best digital marketing services I\'ve came across with. Very knowledgeable team and result-oriented approach. I would definitely recommend them to others.Very satisfied with their SEO, Google Ads and Social Media services. They explained everything clearly and provided regular updates. My website traffic has increased significantly. Great work!' ),
 			array( 'name' => 'Rupendra Chauhan', 'stars' => 5, 'text' => 'Fantastic experience from start to finish! They built an incredible website for us and handled the SEO seamlessly. We\'ve seen a noticeable increase in traffic and client inquiries already. Professional, skilled, and reliable—10/10 service!' ),
-			array( 'name' => 'Khushi Vijay', 'stars' => 5, 'text' => 'We took social media marketing services from BoostronixX, and the results have been amazing. Their team is creative, supportive, and focused on delivering real growth. Our social media engagement improved significantly, and the overall experience was smooth and professional. Highly recommended!' ),
-			array( 'name' => 'mohit mittal', 'stars' => 4, 'text' => 'it is really a nice working with team boostronixx. we choose them for a complete digital marketing setup. from our website to social media to seo services in jaipur. they are doing good job overall.  i must recommended them for digital marketing services in jaipur.' ),
 			array( 'name' => 'Mukesh Mittal', 'stars' => 5, 'text' => 'Had good experience with team for our new website. They develop it very professionally. I will take next services from this team only.' ),
 			array( 'name' => 'Ranjeetdudi30', 'stars' => 5, 'text' => 'Their team is professional, supportive, and understanding. They helped me with digital marketing and SEO services, and I was happy with their work.' ),
 			array( 'name' => 'Shaina2389', 'stars' => 5, 'text' => 'My experience with Boostronixx was excellent. The team is very supportive and understands the work well. Their approach to digital marketing also seemed very practical. Communication is smooth and responses to queries are timely. This is definitely a good team for digital marketing services in Jaipur. Overall, a good experience.' ),
@@ -182,7 +180,7 @@ Web",
 			),
 			array(
 				'question' => 'How much does it cost to hire an agency for SEO, social media and ads in Jaipur?',
-				'answer'   => 'For most businesses in Jaipur, packages fall into three tiers: Starter at ₹15,000 to ₹40,000 per month (local SEO, Google Business Profile, basic social and light ads), Growth at ₹40,000 to ₹1,00,000 per month (SEO, ads, social and content together), and Full-Funnel at ₹1,00,000 to ₹2,50,000 per month for enterprise or highly competitive campaigns. Single services like SEO, Google Ads management or social media usually start around ₹10,000 to ₹15,000 per month. Your ad budget is paid directly to Google or Meta and is separate from the agency fee. For an exact quote, book a free strategy call.',
+				'answer'   => bx_home_cost_faq_answer(),
 			),
 			array(
 				'question' => 'What are AEO and GEO, and does my business need them?',
@@ -273,8 +271,8 @@ function bx_home_default( $key ) {
  * @param string $key Field name.
  * @return string
  */
-function bx_home_text( $key ) {
-	return (string) bx_field( $key, false, bx_home_default( $key ) );
+function bx_home_text( $key, $post_id = false ) {
+	return (string) bx_field( $key, $post_id, bx_home_default( $key ) );
 }
 
 /**
@@ -304,8 +302,8 @@ function bx_home_link( $key ) {
  * @param string $required Sub-field that must be non-empty.
  * @return array
  */
-function bx_home_rows( $key, $required ) {
-	$rows = function_exists( 'get_field' ) ? get_field( $key ) : false;
+function bx_home_rows( $key, $required, $post_id = false ) {
+	$rows = function_exists( 'get_field' ) ? get_field( $key, $post_id ) : false;
 	$out  = array();
 	foreach ( is_array( $rows ) ? $rows : array() as $r ) {
 		if ( is_array( $r ) && isset( $r[ $required ] ) && '' !== trim( (string) $r[ $required ] ) ) {
@@ -433,7 +431,7 @@ function bx_home_why_visual( $i ) {
 		case 1:
 			return '<div class="hx-why-vis" aria-hidden="true"><span class="hx-ptag">'
 				. '<svg class="hx-ptag-string" viewBox="0 0 90 40" fill="none"><path d="M88 22C70 22 64 6 44 8S14 34 2 30" stroke="#8a6a46" stroke-width="1.6" stroke-linecap="round"/></svg>'
-				. '<span class="hx-ptag-hole"></span><em>Plans from</em><b>₹15,000</b><small>per month</small></span></div>';
+				. '<span class="hx-ptag-hole"></span><em>Plans from</em><b>₹50,000</b><small>per month</small></span></div>';
 		case 2:
 			return '<div class="hx-why-vis hx-own" aria-hidden="true">'
 				. '<span class="hx-own-row"><iconify-icon icon="logos:google-ads"></iconify-icon><span><b>Google Ads</b><em>Admin access · you</em></span><i><iconify-icon icon="lucide:check"></iconify-icon></i></span>'
@@ -447,6 +445,16 @@ function bx_home_why_visual( $i ) {
 				. '<span class="hx-map-pin"><svg viewBox="0 0 24 32"><path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 32 12 32s12-11.6 12-20.3C24 5.2 18.6 0 12 0Z" fill="#fa5539"/><circle cx="12" cy="11.5" r="4.6" fill="#fff"/></svg></span><span class="hx-map-shadow"></span></span>'
 				. '<span class="hx-map-lbl"><b>Nirman Nagar, Jaipur</b><em><iconify-icon icon="lucide:clock-3"></iconify-icon> Replies within 24 hours · Mon–Sat</em></span></div>';
 	}
+}
+
+/**
+ * Home FAQ answer about cost. Matches the plan table on the Digital Marketing
+ * page (Basic / Growth / Advanced, Dec 2026).
+ *
+ * @return string
+ */
+function bx_home_cost_faq_answer() {
+	return 'For most businesses in Jaipur, our plans fall into three tiers: Basic at ₹50,000 to ₹75,000 per month (strategy, essential SEO, social media and content), Growth at ₹75,000 to ₹1,00,000 per month (adds Google and Meta ads, WhatsApp campaigns and technical and local SEO), and Advanced at ₹1,00,000 or more per month for multi-channel growth campaigns. Single services like SEO, Google Ads management or social media usually start around ₹10,000 to ₹15,000 per month. Your ad budget is paid directly to Google or Meta and is separate from the agency fee. For an exact quote, book a free strategy call.';
 }
 
 /**
@@ -494,10 +502,10 @@ function bx_home_render_process() {
 /**
  * Google review cards for the reviews slider (uses the #tTrack slider JS).
  */
-function bx_home_render_reviews() {
+function bx_home_render_reviews( $post_id = false ) {
 	$palette = array( '#fa5539', '#1a73e8', '#188038', '#a142f4', '#e37400', '#12a4af' );
 	$g       = '<svg class="hx-rv-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-	foreach ( bx_home_rows( 'reviews', 'text' ) as $i => $r ) {
+	foreach ( bx_home_rows( 'reviews', 'text', $post_id ) as $i => $r ) {
 		$name  = trim( (string) ( isset( $r['name'] ) ? $r['name'] : '' ) );
 		$stars = max( 1, min( 5, (int) ( isset( $r['stars'] ) ? $r['stars'] : 5 ) ) );
 		$text  = trim( (string) $r['text'] );

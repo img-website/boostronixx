@@ -111,7 +111,7 @@ HTML,
 		array( 'heading' => 'Limitation of liability', 'body' => '<p>We work hard to deliver results, but marketing outcomes can depend on factors outside our control. To the maximum extent permitted by law, BoostronixX is not liable for indirect or consequential losses, and our total liability is limited to the fees paid for the relevant engagement.</p>' ),
 		array( 'heading' => 'Termination', 'body' => '<p>Either party may end an engagement with written notice as set out in the proposal. You remain responsible for fees for work completed up to the termination date. Provisions on payment, IP and liability survive termination.</p>' ),
 		array( 'heading' => 'Governing law', 'body' => '<p>These Terms are governed by the laws of India. Any disputes are subject to the exclusive jurisdiction of the courts of Jaipur, Rajasthan.</p>' ),
-		array( 'heading' => 'Changes & contact', 'body' => '<p>We may update these Terms from time to time; the effective date above reflects the latest version. Questions? Email <a href="mailto:boostronixx@gmail.com">boostronixx@gmail.com</a> or call <a href="tel:+918058212202">+91 80582 12202</a>.</p>' ),
+		array( 'heading' => 'Changes & contact', 'body' => '<p>We may update these Terms from time to time; the effective date above reflects the latest version. Questions? Email <a href="mailto:growth@boostronixx.com">growth@boostronixx.com</a> or call <a href="tel:+918058212202">+91 80582 12202</a>.</p>' ),
 	);
 }
 

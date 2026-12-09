@@ -91,7 +91,7 @@ $bx_m_message = bx_option( 'maintenance_message', "Our site is getting a quick u
 				?>
 			<a href="<?php echo esc_url( $bx_m_s['url'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( ucfirst( $bx_m_s['platform'] ) ); ?>" class="grid place-items-center h-10 w-10 rounded-full border border-white/15 hover:bg-accent hover:border-accent transition"><iconify-icon icon="<?php echo esc_attr( bx_social_icon( $bx_m_s['platform'] ) ); ?>" aria-hidden="true"></iconify-icon></a>
 			<?php endforeach; ?>
-			<a href="mailto:<?php echo esc_attr( bx_option( 'contact_email', 'boostronixx@gmail.com' ) ); ?>" aria-label="Email" class="grid place-items-center h-10 w-10 rounded-full border border-white/15 hover:bg-accent hover:border-accent transition"><iconify-icon icon="lucide:mail"></iconify-icon></a>
+			<a href="mailto:<?php echo esc_attr( bx_option( 'contact_email', 'growth@boostronixx.com' ) ); ?>" aria-label="Email" class="grid place-items-center h-10 w-10 rounded-full border border-white/15 hover:bg-accent hover:border-accent transition"><iconify-icon icon="lucide:mail"></iconify-icon></a>
 		</div>
 	</div>
 </main>

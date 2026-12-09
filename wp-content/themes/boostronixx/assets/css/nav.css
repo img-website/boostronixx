@@ -278,7 +278,7 @@ body.bx-page-performance-marketing footer.border-t {
 }
 
 /* ---------- Brand font fallback ----------
- * "Bricolage Fallback" (defined inline in <head>, see bx_brand_font_face()) is
+ * "Bricolage Fallback" (defined inline in the page head, see bx_brand_font_face()) is
  * Arial resized to the brand font's proportions, so the page does not reflow
  * when Bricolage Grotesque finishes loading. body[class] also covers the page
  * templates that set their own --brand-font on <body>. */
@@ -293,4 +293,65 @@ body[class] {
 	body[class] {
 		--brand-font: "Bricolage Grotesque", "Bricolage Fallback M", system-ui, sans-serif;
 	}
+}
+
+/* ---------- Floating WhatsApp button (every page) ----------
+ * Printed by footer.php. On the home page it stays hidden while the hero (which
+ * has its own WhatsApp button) is on screen, and home.js adds .is-on after;
+ * every other page prints it with .is-on. Phones lift it above the bottom nav. */
+.hx-wa-float {
+	position: fixed;
+	right: 18px;
+	bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+	z-index: 45;
+	display: grid;
+	place-items: center;
+	width: 56px;
+	height: 56px;
+	color: #fff;
+	background: #25d366;
+	border-radius: 50%;
+	box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.75), 0 4px 10px rgba(0, 0, 0, 0.15);
+	opacity: 0;
+	transform: translateY(18px) scale(0.9);
+	pointer-events: none;
+	transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease;
+}
+.hx-wa-float:hover { background: #1faa53; }
+.hx-wa-float svg { position: relative; width: 30px; height: 30px; }
+.hx-wa-float::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+	border: 2px solid rgba(37, 211, 102, 0.6);
+	animation: bxWaPing 2.4s ease-out infinite;
+}
+.hx-wa-float.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.hx-wa-tip {
+	position: absolute;
+	right: 68px;
+	padding: 6px 12px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #fff;
+	white-space: nowrap;
+	background: var(--color-ink);
+	border-radius: 8px;
+	opacity: 0;
+	transform: translateX(6px);
+	transition: opacity 0.25s ease, transform 0.25s ease;
+	pointer-events: none;
+}
+@keyframes bxWaPing {
+	0% { transform: scale(1); opacity: 0.9; }
+	70%, 100% { transform: scale(1.55); opacity: 0; }
+}
+@media (min-width: 1024px) {
+	.hx-wa-float { right: 28px; bottom: 28px; width: 60px; height: 60px; }
+	.hx-wa-float:hover .hx-wa-tip,
+	.hx-wa-float:focus-visible .hx-wa-tip { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hx-wa-float::before { animation: none; }
 }

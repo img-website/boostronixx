@@ -81,7 +81,7 @@ get_header();
       $bx_faq_cta   = function_exists( 'get_field' ) ? get_field( 'faq_cta_button' ) : false;
       $bx_faq_cta_u = ( is_array( $bx_faq_cta ) && ! empty( $bx_faq_cta['url'] ) ) ? $bx_faq_cta['url'] : '/contact/';
       $bx_faq_cta_t = ( is_array( $bx_faq_cta ) && ! empty( $bx_faq_cta['title'] ) ) ? $bx_faq_cta['title'] : 'Book a Free Strategy Call';
-      $bx_faq_email = bx_field( 'faq_cta_email', false, 'boostronixx@gmail.com' );
+      $bx_faq_email = bx_field( 'faq_cta_email', false, 'growth@boostronixx.com' );
       ?>
       <section class="pb-20 sm:pb-28">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">

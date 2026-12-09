@@ -203,7 +203,7 @@ HTML,
 <li>Object to or restrict certain processing.</li>
 <li>Withdraw consent at any time.</li>
 </ul>
-<p>To exercise any of these, email us at <a href="mailto:boostronixx@gmail.com">boostronixx@gmail.com</a> and we'll respond within a reasonable timeframe.</p>
+<p>To exercise any of these, email us at <a href="mailto:growth@boostronixx.com">growth@boostronixx.com</a> and we'll respond within a reasonable timeframe.</p>
 HTML,
 		),
 		array(
@@ -298,7 +298,7 @@ function bx_pp_render_glance() {
  */
 function bx_pp_default_contact() {
 	return array(
-		array( 'icon' => 'lucide:mail', 'text' => 'boostronixx@gmail.com', 'url' => 'mailto:boostronixx@gmail.com' ),
+		array( 'icon' => 'lucide:mail', 'text' => 'growth@boostronixx.com', 'url' => 'mailto:growth@boostronixx.com' ),
 		array( 'icon' => 'lucide:phone', 'text' => '+91 80582 12202', 'url' => 'tel:+918058212202' ),
 		array( 'icon' => 'lucide:map-pin', 'text' => 'Nirman Nagar, Jaipur, Rajasthan 302019, India', 'url' => '' ),
 	);

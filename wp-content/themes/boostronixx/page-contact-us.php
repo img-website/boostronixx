@@ -54,10 +54,10 @@ get_header();
                   <p class="text-xs text-ink-soft mt-3">Call us</p>
                   <p class="font-display text-base tt mt-0.5">+91 80582 12202</p>
                 </a>
-                <a href="mailto:boostronixx@gmail.com" class="cmethod reveal rounded-2xl border border-line bg-paper p-5" data-delay="2">
+                <a href="mailto:growth@boostronixx.com" class="cmethod reveal rounded-2xl border border-line bg-paper p-5" data-delay="2">
                   <span class="cmethod-ico inline-grid place-items-center h-11 w-11 rounded-xl bg-surface text-accent text-xl"><iconify-icon icon="lucide:mail"></iconify-icon></span>
                   <p class="text-xs text-ink-soft mt-3">Email us</p>
-                  <p class="font-display text-base tt mt-0.5 break-all">boostronixx@gmail.com</p>
+                  <p class="font-display text-base tt mt-0.5 break-all">growth@boostronixx.com</p>
                 </a>
                 <a href="https://wa.me/918058212202" class="cmethod reveal rounded-2xl border border-line bg-paper p-5" data-delay="2">
                   <span class="cmethod-ico inline-grid place-items-center h-11 w-11 rounded-xl bg-surface text-accent text-xl"><iconify-icon icon="simple-icons:whatsapp"></iconify-icon></span>

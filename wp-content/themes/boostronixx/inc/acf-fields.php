@@ -241,7 +241,7 @@ function bx_register_acf_fields() {
 			array( 'key' => 'f_cta_text', 'name' => 'cta_text', 'label' => 'Text', 'type' => 'textarea', 'rows' => 4, 'default_value' => $d['cta_text'] ),
 			array( 'key' => 'f_cta_button', 'name' => 'cta_button', 'label' => 'Button', 'type' => 'link', 'return_format' => 'array' ),
 			array( 'key' => 'f_cta_phone', 'name' => 'cta_phone', 'label' => 'Phone (display)', 'type' => 'text', 'default_value' => '+91 80582 12202' ),
-			array( 'key' => 'f_cta_email', 'name' => 'cta_email', 'label' => 'Email', 'type' => 'email', 'default_value' => 'boostronixx@gmail.com' ),
+			array( 'key' => 'f_cta_email', 'name' => 'cta_email', 'label' => 'Email', 'type' => 'email', 'default_value' => 'growth@boostronixx.com' ),
 			array( 'key' => 'f_cta_hours', 'name' => 'cta_hours', 'label' => 'Hours line', 'type' => 'text', 'default_value' => 'Mon–Sat, 9:30 AM–7 PM IST' ),
 		)
 	);
@@ -296,17 +296,30 @@ function bx_home_render_faqs() {
 
 /**
  * Render the Home "Insights" cards from the latest blog posts (auto-updating).
+ * Other pages reuse the same cards: pass a category slug to show that
+ * category's latest posts first, topped up with the newest posts.
+ *
+ * @param string $category Optional category slug.
  */
-function bx_home_render_insights() {
-	$q = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'posts_per_page'      => 3,
-			'no_found_rows'       => true,
-			'ignore_sticky_posts' => true,
-		)
+function bx_home_render_insights( $category = '' ) {
+	$base = array(
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 3,
+		'no_found_rows'       => true,
+		'ignore_sticky_posts' => true,
 	);
+	$ids = array();
+	if ( '' !== $category ) {
+		$ids = get_posts( array_merge( $base, array( 'category_name' => $category, 'fields' => 'ids' ) ) );
+	}
+	if ( count( $ids ) < 3 ) {
+		$ids = array_merge( $ids, get_posts( array_merge( $base, array( 'fields' => 'ids', 'post__not_in' => $ids, 'posts_per_page' => 3 - count( $ids ) ) ) ) );
+	}
+	if ( ! $ids ) {
+		return;
+	}
+	$q = new WP_Query( array_merge( $base, array( 'post__in' => $ids, 'orderby' => 'post__in' ) ) );
 	if ( ! $q->have_posts() ) {
 		return;
 	}
@@ -373,14 +386,14 @@ function bx_home_clean_subtitle( $subtitle ) {
  * Render the Home "Work" project cards from ACF (work_projects), falling back
  * to the original two projects when empty / ACF off.
  */
-function bx_home_render_work() {
+function bx_home_render_work( $post_id = false ) {
 	$defaults = array(
 		array( 'title' => 'Kidzee — Preschool Website', 'subtitle' => 'Website · Landing pages · Signage', 'url' => home_url( '/portfolio/kidzee/' ), 'img' => '', 'alt' => '' ),
 		array( 'title' => 'Mount Litera Zee School', 'subtitle' => 'School website · Branding · SEO', 'url' => home_url( '/portfolio/mount-litera-zee-school/' ), 'img' => '', 'alt' => '' ),
 	);
 	$items = array();
-	if ( function_exists( 'have_rows' ) && have_rows( 'work_projects' ) ) {
-		while ( have_rows( 'work_projects' ) ) {
+	if ( function_exists( 'have_rows' ) && have_rows( 'work_projects', $post_id ) ) {
+		while ( have_rows( 'work_projects', $post_id ) ) {
 			the_row();
 			$img   = get_sub_field( 'image' );
 			$items[] = array(

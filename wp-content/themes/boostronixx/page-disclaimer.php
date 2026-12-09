@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$dc_email      = bx_option( 'contact_email', 'boostronixx@gmail.com' );
+$dc_email      = bx_option( 'contact_email', 'growth@boostronixx.com' );
 $dc_phone      = bx_option( 'contact_phone', '+91 80582 12202' );
 $dc_phone_link = bx_option( 'contact_phone_link', '+918058212202' );
 ?>

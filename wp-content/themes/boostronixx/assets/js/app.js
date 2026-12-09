@@ -799,6 +799,75 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener('keydown', function(e){ if(e.key==='Escape' && pop.classList.contains('hp-open')) close(); });
         var form=document.getElementById('hpForm');
         if(form) form.addEventListener('submit', function(e){ e.preventDefault(); if(!form.checkValidity()){ form.reportValidity(); var fi=form.querySelector(':invalid'); if(fi) fi.focus(); return; } var b=document.getElementById('hpSubmit'); b.disabled=true; b.style.opacity='.85'; document.getElementById('hpBtnLabel').classList.add('hidden'); document.getElementById('hpSpinner').classList.remove('hidden'); try{ sessionStorage.setItem('bx_name', form.querySelector('[name=name]').value.trim()); }catch(err){} setTimeout(function(){ window.location.href=BXTHANKYOU; }, 1100); });
+
+        // Keep Tab inside the open popup (it is a modal dialog).
+        pop.addEventListener('keydown', function(e){
+          if(e.key!=='Tab' || !pop.classList.contains('hp-open')) return;
+          var f=[].filter.call(pop.querySelectorAll('button, input, select, textarea, a[href]'), function(el){ return !el.disabled && el.offsetParent!==null && el.tabIndex!==-1; });
+          if(!f.length) return;
+          var a=f[0], z=f[f.length-1];
+          if(e.shiftKey && document.activeElement===a){ e.preventDefault(); z.focus(); }
+          else if(!e.shiftKey && document.activeElement===z){ e.preventDefault(); a.focus(); }
+        });
+
+        // Live "growth plan" preview + quick-pick goals (Dec 2026 redesign).
+        // Fields get a tick when filled in correctly, the side panel greets the
+        // visitor by first name, and the card is 'ready' once name, phone and a
+        // goal are in (name 35, phone 40, goal 25).
+        var card=pop.querySelector('.hp2'), nm=document.getElementById('hpName'), ph=document.getElementById('hpPhone'), em=document.getElementById('hpEmail'), msg=document.getElementById('hpMsg');
+        if(card && nm && ph && msg){
+          var q=function(s){ return pop.querySelector(s); };
+          // The desktop panel and the phone strip both show the name, % and ring.
+          var all=function(s){ return [].slice.call(pop.querySelectorAll(s)); };
+          var outName=all('[data-hp-name]'), outFirst=q('[data-hp-first]'), outGoal=q('[data-hp-goal]'), pct=all('[data-hp-pct]'), ring=all('[data-hp-ring]'), hi=all('[data-hp-hi]'), tag=q('[data-hp-tag]');
+          var EMAIL=/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+          var chips=pop.querySelectorAll('.hp2-chip'), goal='', autoMsg='';
+          var mark=function(el, on){ var w=el && el.closest('.bxfld'); if(w) w.classList.toggle('is-ok', !!on); return !!on; };
+          var phoneOk=function(){
+            if(ph.__iti && ph.value.trim()){ try{ var v=ph.__iti.isValidNumber(); if(v===true || v===false) return v; }catch(err){} }
+            return ph.value.replace(/\D/g,'').length>=10;
+          };
+          var update=function(){
+            var n=nm.value.trim(), m=msg.value.trim();
+            outName.forEach(function(el){ el.textContent=n || 'Your business'; });
+            hi.forEach(function(el){ el.textContent=n ? ', '+n.split(/\s+/)[0] : ''; });
+            if(outFirst) outFirst.textContent=n ? n.split(/\s+/)[0] : 'there';
+            if(outGoal){
+              var g=goal || m;
+              outGoal.textContent=g ? (g.length>70 ? g.slice(0,68)+'…' : g) : 'Pick a goal on the left';
+              outGoal.parentNode.classList.toggle('is-set', !!g);
+            }
+            var p=(mark(nm, n.length>=2)?35:0) + (mark(ph, phoneOk())?40:0) + (goal || m ? 25 : 0);
+            if(em) mark(em, EMAIL.test(em.value.trim()));
+            pct.forEach(function(el){ el.textContent=p+'%'; });
+            ring.forEach(function(el){ el.style.strokeDashoffset=100-p; });
+            card.classList.toggle('is-ready', p>=100);
+            if(tag) tag.textContent=p>=100 ? 'Ready to send' : 'Draft';
+          };
+          [].forEach.call(chips, function(c){
+            c.addEventListener('click', function(){
+              var on=c.getAttribute('aria-pressed')!=='true';
+              [].forEach.call(chips, function(o){ o.setAttribute('aria-pressed','false'); });
+              var free=!msg.value.trim() || msg.value===autoMsg;
+              if(on){
+                c.setAttribute('aria-pressed','true');
+                goal=(c.getAttribute('data-msg')||'').replace(/\.$/,'');
+                if(free) msg.value=autoMsg=c.getAttribute('data-msg')||'';
+              } else {
+                goal='';
+                if(msg.value===autoMsg) msg.value=autoMsg='';
+              }
+              update();
+            });
+          });
+          // Typing your own goal replaces the picked chip.
+          msg.addEventListener('input', function(){
+            if(msg.value!==autoMsg && goal){ goal=''; [].forEach.call(chips, function(o){ o.setAttribute('aria-pressed','false'); }); }
+          });
+          ['input','change'].forEach(function(ev){ pop.addEventListener(ev, update); });
+          ph.addEventListener('countrychange', update);
+          update();
+        }
       })();
 
 

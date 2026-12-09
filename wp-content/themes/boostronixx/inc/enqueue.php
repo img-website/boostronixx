@@ -162,6 +162,13 @@ function bx_enqueue_assets() {
 	list( $nav_css_url, $nav_css_ver ) = bx_asset( 'assets/css/nav.css' );
 	wp_enqueue_style( 'bx-nav', $nav_css_url, array( 'bx-app' ), $nav_css_ver );
 
+	// Lead popup (template-parts/lead-popup.php). Hidden until opened, so it
+	// loads without blocking the first paint — see bx_defer_popup_style().
+	if ( ! is_page( 'contact' ) && ! is_page( 'thank-you' ) ) {
+		list( $pop_css_url, $pop_css_ver ) = bx_asset( 'assets/css/popup.css' );
+		wp_enqueue_style( 'bx-popup', $pop_css_url, array( 'bx-nav' ), $pop_css_ver );
+	}
+
 	// Home page v2 sections (hand-written; app.min.css has no build step here).
 	if ( is_front_page() ) {
 		list( $home_css_url, $home_css_ver ) = bx_asset( 'assets/css/home.css' );
@@ -171,6 +178,14 @@ function bx_enqueue_assets() {
 	if ( is_front_page() ) {
 		list( $home_js_url, $home_js_ver ) = bx_asset( 'assets/js/home.js' );
 		wp_enqueue_script( 'bx-home', $home_js_url, array(), $home_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+
+	// Digital Marketing page: hero funnel, service hub, stage screens, industries.
+	if ( is_page_template( 'page-digital-marketing.php' ) ) {
+		list( $dm_css_url, $dm_css_ver ) = bx_asset( 'assets/css/dm.css' );
+		wp_enqueue_style( 'bx-dm', $dm_css_url, array( 'bx-nav' ), $dm_css_ver );
+		list( $dm_js_url, $dm_js_ver ) = bx_asset( 'assets/js/dm.js' );
+		wp_enqueue_script( 'bx-dm', $dm_js_url, array(), $dm_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
 	// Contact page mobile source order (form right after the heading).
@@ -233,6 +248,23 @@ add_filter( 'style_loader_tag', 'bx_defer_form_styles', 10, 2 );
  */
 function bx_defer_form_styles( $tag, $handle ) {
 	if ( ! is_front_page() || ! in_array( $handle, array( 'intl-tel-input', 'bx-forms' ), true ) ) {
+		return $tag;
+	}
+	$async = preg_replace( "/media=(['\"])all\\1/", "media='print' onload=\"this.media='all'\"", $tag, 1 );
+	return $async === $tag ? $tag : $async . '<noscript>' . $tag . '</noscript>';
+}
+
+add_filter( 'style_loader_tag', 'bx_defer_popup_style', 10, 2 );
+/**
+ * The lead popup's stylesheet loads without blocking the first paint: the
+ * popup is hidden (by app.min.css) until a visitor opens it.
+ *
+ * @param string $tag    Stylesheet <link> tag.
+ * @param string $handle Style handle.
+ * @return string
+ */
+function bx_defer_popup_style( $tag, $handle ) {
+	if ( 'bx-popup' !== $handle ) {
 		return $tag;
 	}
 	$async = preg_replace( "/media=(['\"])all\\1/", "media='print' onload=\"this.media='all'\"", $tag, 1 );

@@ -7,8 +7,15 @@
  * jump). It still auto-opens after 10s on the FRONT PAGE ONLY — that was the
  * original design's behaviour and firing it on every page would be hostile.
  *
- * Styles live in the compiled CSS (#hpPop rules) and the open/close + submit
- * behaviour lives in app.js (both guarded by the presence of #hpPop).
+ * Dec 2026 redesign: form on the left; on desktop a dark desk photo with the
+ * white logo, a "Grow your business" headline and three promises (layout from
+ * the owner's reference image). Phones get a short photo strip instead. Sized
+ * to fit the screen without scrolling (height-based rules in popup.css). Styles: assets/css/popup.css (loaded without blocking the page).
+ * Open/close, submit fallback and the live preview: app.js. Submission,
+ * validation and the +91 phone picker: the project-core plugin (forms.js),
+ * which finds the fields by these IDs and the .bxfld wrappers, so keep them.
+ * Note: forms.js hides every element inside the form whose id ends in
+ * "Label" while sending, so no other id in the form may end that way.
  *
  * @package BoostronixX
  */
@@ -24,86 +31,114 @@ if ( is_page( 'contact' ) || is_page( 'thank-you' ) ) {
 
 // When opened from a service page, that service is pre-selected.
 $bx_pop_service = bx_current_service_slug();
+
+// Side panel art: a dark desk photo (ChatGPT, Dec 2026) and the white logo.
+$bx_pop_img  = get_template_directory_uri() . '/assets/img/';
+$bx_pop_logo = bx_logo_white_url();
+$bx_pop_logo = false !== strpos( $bx_pop_logo, '/boostronixx-white-logo.' ) ? $bx_pop_img . 'boostronixx-logo-white-320.webp' : $bx_pop_logo;
+
+// Quick-pick goals: a tap writes the sentence into the message box.
+$bx_pop_goals = array(
+	array( 'lucide:phone-call', 'More enquiries', 'More calls and enquiries from Google.' ),
+	array( 'lucide:graduation-cap', 'Admissions', 'More admission enquiries for our school.' ),
+	array( 'lucide:stethoscope', 'Patients', 'More patient appointments for our hospital or clinic.' ),
+	array( 'lucide:building-2', 'Site visits', 'More site visits for our real estate project.' ),
+	array( 'lucide:shopping-bag', 'Online sales', 'More online orders for our store.' ),
+);
 ?>
-<div id="hpPop" role="dialog" aria-modal="true" aria-labelledby="hpTitle" data-autoopen="<?php echo is_front_page() ? '1' : '0'; ?>" data-service="<?php echo esc_attr( $bx_pop_service ); ?>">
+<div id="hpPop" role="dialog" aria-modal="true" aria-labelledby="hpTitle" aria-describedby="hpDesc" data-autoopen="<?php echo is_front_page() ? '1' : '0'; ?>" data-service="<?php echo esc_attr( $bx_pop_service ); ?>">
 	<div class="hp-bd" data-hpclose></div>
-	<div class="hp-card">
-		<button type="button" data-hpclose aria-label="Close" class="absolute right-3.5 top-3.5 z-20 h-9 w-9 inline-flex items-center justify-center rounded-full bg-white/85 text-ink hover:bg-white shadow transition"><iconify-icon icon="lucide:x" class="text-lg" aria-hidden="true"></iconify-icon></button>
-		<div class="hp-grid">
-			<!-- LEFT: form -->
-			<div class="p-7 sm:p-9 order-2 md:order-1">
-				<div>
-					<p class="text-[11px] font-semibold tracking-[.18em] uppercase text-accent">Before you go</p>
-					<h3 id="hpTitle" class="font-display text-2xl sm:text-[28px] tt leading-tight mt-2">Get a free <span class="text-accent">growth plan</span> for your business.</h3>
-					<?php // The supporting line lives in the right-hand panel — see below. Keeping it here made the card taller than the viewport once the service field was added, so the whole modal scrolled. ?>
-					<form id="hpForm" class="mt-5 grid gap-4" novalidate>
-						<div class="bxfld">
-							<input id="hpName" name="name" type="text" placeholder=" " required />
-							<label for="hpName">Full name *</label>
+	<div class="hp-card hp2<?php echo '' !== $bx_pop_service ? ' has-service' : ''; ?>">
+		<button type="button" data-hpclose aria-label="Close" class="hp2-x"><iconify-icon icon="lucide:x" aria-hidden="true"></iconify-icon></button>
+
+		<!-- Phones: a short photo strip with the logo instead of the side panel (decorative). -->
+		<div class="hp2-strip" aria-hidden="true">
+			<img class="hp2-strip-bg" src="<?php echo esc_url( $bx_pop_img . 'hp-desk-dark-480.webp' ); ?>" width="480" height="720" alt="" loading="lazy" decoding="async" />
+			<img class="hp2-strip-logo" src="<?php echo esc_url( $bx_pop_logo ); ?>" width="320" height="72" alt="" loading="lazy" decoding="async" />
+			<span>Grow your business</span>
+		</div>
+
+		<div class="hp2-grid">
+
+			<!-- Form -->
+			<div class="hp2-main">
+				<p class="hp2-eye"><span class="hp2-dot" aria-hidden="true"></span>Free growth plan &middot; takes a minute</p>
+				<h3 id="hpTitle" class="hp2-title font-display">Get a free <span class="hp2-hl">growth plan<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10c40-6 92-8 140-6 26 1 50 3 74 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span> for your business.</h3>
+				<p id="hpDesc" class="hp2-sub">Tell us what you want more of. A real person replies with 2&ndash;3 practical wins within 24 hours.</p>
+
+				<form id="hpForm" class="hp2-form" novalidate>
+					<div class="bxfld hp2-f hp2-half">
+						<input id="hpName" name="name" type="text" placeholder=" " autocomplete="name" required />
+						<label for="hpName">Full name *</label>
+						<span class="hp2-ok" aria-hidden="true"><iconify-icon icon="lucide:check"></iconify-icon></span>
+					</div>
+					<div class="bxfld hp2-f hp2-half">
+						<input id="hpPhone" name="phone" type="tel" placeholder=" " autocomplete="tel" required />
+						<label for="hpPhone">Phone *</label>
+						<span class="hp2-ok" aria-hidden="true"><iconify-icon icon="lucide:check"></iconify-icon></span>
+					</div>
+					<div class="bxfld hp2-f hp2-email">
+						<input id="hpEmail" name="email" type="email" placeholder=" " autocomplete="email" />
+						<label for="hpEmail">Email</label>
+						<span class="hp2-ok" aria-hidden="true"><iconify-icon icon="lucide:check"></iconify-icon></span>
+					</div>
+					<?php if ( '' !== $bx_pop_service ) : ?>
+					<?php // Only shown on a service page, where it arrives already answered and just needs confirming. ?>
+					<div class="bxfld float hp2-f hp2-half">
+						<select id="hpService" name="service">
+							<?php bx_service_select_options( $bx_pop_service ); ?>
+						</select>
+						<label for="hpService">Service needed</label>
+						<span class="chev"><iconify-icon icon="lucide:chevron-down" aria-hidden="true"></iconify-icon></span>
+					</div>
+					<?php endif; ?>
+
+					<div class="hp2-goals" role="group" aria-labelledby="hpGoalsHd">
+						<p id="hpGoalsHd" class="hp2-goals-hd">Quick pick <span>&middot; or write your own below</span></p>
+						<div class="hp2-chips">
+							<?php foreach ( $bx_pop_goals as $bx_g ) : ?>
+							<button type="button" class="hp2-chip" aria-pressed="false" data-goal="<?php echo esc_attr( $bx_g[1] ); ?>" data-msg="<?php echo esc_attr( $bx_g[2] ); ?>"><iconify-icon icon="<?php echo esc_attr( $bx_g[0] ); ?>" aria-hidden="true"></iconify-icon><?php echo esc_html( $bx_g[1] ); ?></button>
+							<?php endforeach; ?>
 						</div>
-						<div class="bxfld">
-							<input id="hpEmail" name="email" type="email" placeholder=" " />
-							<label for="hpEmail">Email</label>
-						</div>
-						<div class="bxfld">
-							<input id="hpPhone" name="phone" type="tel" placeholder=" " required />
-							<label for="hpPhone">Phone *</label>
-						</div>
-						<?php if ( '' !== $bx_pop_service ) : ?>
-						<?php // Only shown on a service page, where it arrives already answered and just needs confirming. Elsewhere it would be one more thing to fill in. ?>
-						<div class="bxfld float">
-							<select id="hpService" name="service">
-								<?php bx_service_select_options( $bx_pop_service ); ?>
-							</select>
-							<label for="hpService">Service needed</label>
-							<span class="chev"><iconify-icon icon="lucide:chevron-down" aria-hidden="true"></iconify-icon></span>
-						</div>
-						<?php endif; ?>
-						<div class="bxfld">
-							<textarea id="hpMsg" name="message" placeholder=" "></textarea>
-							<label for="hpMsg">What do you want to grow?</label>
-						</div>
-						<button id="hpSubmit" type="submit" class="btn-glow inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-medium">
-							<span id="hpBtnLabel" class="inline-flex items-center gap-2">Get my free plan <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></span>
-							<span id="hpSpinner" class="spinner hidden"></span>
-						</button>
-						<p class="text-[11px] text-ink-soft text-center">Replies within 24 hours &middot; No spam, ever.</p>
-					</form>
-				</div>
+					</div>
+
+					<div class="bxfld hp2-f">
+						<textarea id="hpMsg" name="message" rows="2" placeholder=" "></textarea>
+						<label for="hpMsg">What do you want to grow?</label>
+					</div>
+
+					<p id="hpError" class="hp2-err hidden" role="alert"></p>
+
+					<button id="hpSubmit" type="submit" class="hp2-btn">
+						<span id="hpBtnLabel" class="hp2-btn-l">Get my free plan <iconify-icon icon="lucide:arrow-right" aria-hidden="true"></iconify-icon></span>
+						<span id="hpSpinner" class="spinner hidden"></span>
+					</button>
+					<ul class="hp2-trust">
+						<li><iconify-icon icon="lucide:lock" aria-hidden="true"></iconify-icon>Never shared</li>
+						<li><iconify-icon icon="lucide:clock-3" aria-hidden="true"></iconify-icon>Reply in 24 hours</li>
+						<li><iconify-icon icon="lucide:ban" aria-hidden="true"></iconify-icon>No spam</li>
+					</ul>
+				</form>
 			</div>
-			<!-- RIGHT: visual -->
-			<div class="hp-vis order-1 md:order-2">
-				<span class="hp-orb" style="width:170px;height:170px;background:#ffd0a8;opacity:.5;top:-36px;right:-26px;"></span>
-				<span class="hp-orb" style="width:140px;height:140px;background:#fa5539;opacity:.4;bottom:-34px;left:24px;"></span>
-				<div class="relative z-10">
-					<div class="flex items-center gap-2 flex-wrap">
-						<span class="hp-chip"><iconify-icon icon="lucide:zap" aria-hidden="true"></iconify-icon> Free 20-min call</span>
-						<span class="hp-chip"><iconify-icon icon="lucide:trending-up" aria-hidden="true"></iconify-icon> ROI-driven</span>
-					</div>
-					<h4 class="font-display text-2xl sm:text-3xl tt leading-tight mt-4">Businesses we market don't stay invisible.</h4>
-					<p class="text-white/75 text-sm mt-2 leading-relaxed">A Jaipur studio that pairs SEO, ads and social with sharp design - and reports on every rupee.</p>
-					<p class="text-white/75 text-sm mt-3 leading-relaxed">Drop your details and we'll send 2-3 quick, practical wins tailored to your business. No spam, no obligation.</p>
-				</div>
-				<div class="relative z-10 hidden md:block">
-					<div class="hp-float bg-white/12 border border-white/20 rounded-2xl p-4 backdrop-blur-sm max-w-[262px]">
-						<div class="flex items-center justify-between text-[11px] text-white/70"><span>Avg. client growth</span><span class="h-2 w-2 rounded-full bg-white"></span></div>
-						<p class="font-display text-4xl tt mt-1">+220%</p>
-						<div class="flex items-end gap-1.5 h-12 mt-3" aria-hidden="true">
-							<span class="flex-1 rounded-sm bg-white/30" style="height:32%"></span>
-							<span class="flex-1 rounded-sm bg-white/40" style="height:46%"></span>
-							<span class="flex-1 rounded-sm bg-white/30" style="height:38%"></span>
-							<span class="flex-1 rounded-sm bg-white/55" style="height:64%"></span>
-							<span class="flex-1 rounded-sm bg-white/45" style="height:54%"></span>
-							<span class="flex-1 rounded-sm bg-white" style="height:88%"></span>
-							<span class="flex-1 rounded-sm bg-white/70" style="height:74%"></span>
-						</div>
-					</div>
-					<div class="hp-float2 absolute -bottom-3 right-1 bg-white text-ink rounded-xl px-3 py-2 shadow-xl flex items-center gap-2">
-						<span class="text-accent text-sm tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-						<span class="text-[11px] font-semibold">4.8 &middot; 35+ businesses</span>
-					</div>
-				</div>
-			</div>
+
+			<!-- Side panel: dark desk photo, logo, headline and three promises. -->
+			<aside class="hp2-vis" aria-label="Why BoostronixX">
+				<picture class="hp2-v-photo" aria-hidden="true">
+					<source type="image/avif" srcset="<?php echo esc_url( $bx_pop_img . 'hp-desk-dark-480.avif' ); ?> 480w, <?php echo esc_url( $bx_pop_img . 'hp-desk-dark-800.avif' ); ?> 800w" sizes="420px" />
+					<img src="<?php echo esc_url( $bx_pop_img . 'hp-desk-dark-480.webp' ); ?>" srcset="<?php echo esc_url( $bx_pop_img . 'hp-desk-dark-480.webp' ); ?> 480w, <?php echo esc_url( $bx_pop_img . 'hp-desk-dark-800.webp' ); ?> 800w" sizes="420px" width="480" height="720" alt="" loading="lazy" decoding="async" />
+				</picture>
+				<span class="hp2-v-shade" aria-hidden="true"></span>
+				<img class="hp2-v-logo" src="<?php echo esc_url( $bx_pop_logo ); ?>" width="320" height="72" alt="BoostronixX" loading="lazy" decoding="async" />
+				<p class="hp2-v-h">Grow Your Business With <span>BoostronixX</span></p>
+				<p class="hp2-v-sub">Let&rsquo;s turn your ideas into digital success.</p>
+				<span class="hp2-v-rule" aria-hidden="true"></span>
+				<ul class="hp2-v-feats">
+					<li><iconify-icon icon="lucide:bar-chart-3" aria-hidden="true"></iconify-icon><span>More Growth</span></li>
+					<li><iconify-icon icon="lucide:zap" aria-hidden="true"></iconify-icon><span>Smart Strategy</span></li>
+					<li><iconify-icon icon="lucide:handshake" aria-hidden="true"></iconify-icon><span>Real Results</span></li>
+				</ul>
+			</aside>
+
 		</div>
 	</div>
 </div>

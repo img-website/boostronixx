@@ -178,7 +178,7 @@ function bx_acf_faq() {
 					'name'          => 'faq_cta_email',
 					'label'         => 'Email (for the "Email us" button)',
 					'type'          => 'email',
-					'default_value' => 'boostronixx@gmail.com',
+					'default_value' => 'growth@boostronixx.com',
 				),
 			),
 		)
@@ -199,7 +199,7 @@ function bx_faq_render_items() {
 		array( 'cat' => 'pricing', 'q' => 'How much does a project cost?', 'a' => "Every engagement is scoped to your goals, so there's no one-size price. After a free strategy call we send a clear proposal with deliverables and pricing — no hidden costs, no surprises." ),
 		array( 'cat' => 'pricing', 'q' => 'Do you offer monthly retainers or one-off projects?', 'a' => 'Both. One-offs suit projects like branding or a website build; retainers work best for ongoing SEO, social and performance marketing where momentum compounds.' ),
 		array( 'cat' => 'pricing', 'q' => 'Is the first strategy call really free?', 'a' => 'Yes. The first call is free and no-obligation. We review your goals, share quick wins and propose a roadmap — whether or not you work with us.' ),
-		array( 'cat' => 'process', 'q' => 'How do we get started?', 'a' => "Book a free strategy call on +91 80582 12202 or email boostronixx@gmail.com. We'll review your goals, share quick wins and propose a roadmap." ),
+		array( 'cat' => 'process', 'q' => 'How do we get started?', 'a' => "Book a free strategy call on +91 80582 12202 or email growth@boostronixx.com. We'll review your goals, share quick wins and propose a roadmap." ),
 		array( 'cat' => 'process', 'q' => 'How long does a typical project take?', 'a' => 'A brand identity usually takes 3–5 weeks and a website 4–8 weeks, depending on scope. Marketing campaigns build momentum over the first 60–90 days. We share a clear timeline in your proposal.' ),
 		array( 'cat' => 'process', 'q' => 'Will I have one point of contact?', 'a' => 'Yes. You get a dedicated point of contact who keeps things moving and loops in the right specialists — you never have to chase a faceless inbox.' ),
 		array( 'cat' => 'seo', 'q' => 'How long until SEO shows results?', 'a' => 'SEO is a compounding game. Early movement often appears in 8–12 weeks, with meaningful ranking and traffic gains across 4–6 months. We report progress transparently the whole way.' ),

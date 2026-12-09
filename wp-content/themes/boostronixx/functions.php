@@ -36,6 +36,7 @@ require_once BX_DIR . '/inc/inline-icons.php';
 require_once BX_DIR . '/inc/redirects.php';
 require_once BX_DIR . '/inc/cache.php';
 require_once BX_DIR . '/inc/analytics.php';
+require_once BX_DIR . '/inc/dm-content-update.php';
 
 // Per-page ACF field groups (one file per page) for clean, scalable CMS editing.
 foreach ( glob( BX_DIR . '/inc/acf/*.php' ) as $bx_acf_file ) {
