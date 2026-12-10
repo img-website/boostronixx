@@ -204,6 +204,14 @@ function bx_enqueue_assets() {
 		wp_enqueue_script( 'bx-smm', $smm_js_url, array(), $smm_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
+	// Portfolio page: hero deck of live client homepages.
+	if ( is_page_template( 'page-portfolio.php' ) ) {
+		list( $pf_css_url, $pf_css_ver ) = bx_asset( 'assets/css/portfolio.css' );
+		wp_enqueue_style( 'bx-portfolio', $pf_css_url, array( 'bx-nav' ), $pf_css_ver );
+		list( $pf_js_url, $pf_js_ver ) = bx_asset( 'assets/js/portfolio.js' );
+		wp_enqueue_script( 'bx-portfolio', $pf_js_url, array(), $pf_js_ver, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
+
 	// Contact page mobile source order (form right after the heading).
 	if ( is_page( 'contact' ) ) {
 		$contact_css_path = BX_DIR . '/assets/css/contact.css';

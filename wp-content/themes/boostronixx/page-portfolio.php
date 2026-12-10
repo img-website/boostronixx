@@ -13,45 +13,91 @@ get_header();
 ?>
 
 <main id="top">
-      <!-- ===================== HERO ===================== -->
-      <section class="relative pt-24 sm:pt-28 pb-12 grid-lines overflow-hidden">
+      <!-- ===================== HERO =====================
+           Heading + stats, and a deck of real client homepages in browser
+           windows (assets/css/portfolio.css + assets/js/portfolio.js). -->
+      <?php
+      $bx_cs_all = function_exists( 'bx_case_studies' ) ? bx_case_studies() : array();
+      $bx_deck   = array();
+      $bx_add    = static function ( $key, $img, $sm, $w, $h, $host, $name, $place, $cat, $url, $alt, $cx, $cy ) use ( &$bx_deck ) {
+        $bx_deck[] = compact( 'key', 'img', 'sm', 'w', 'h', 'host', 'name', 'place', 'cat', 'url', 'alt', 'cx', 'cy' );
+      };
+      $bx_cs_one = static function ( $key, $place, $cx, $cy ) use ( $bx_cs_all, $bx_add ) {
+        if ( ! isset( $bx_cs_all[ $key ] ) ) {
+          return;
+        }
+        $c = $bx_cs_all[ $key ];
+        $bx_add( $key, bx_case_study_img_url( $key, 'hero' ), bx_case_study_img_url( $key, 'hero', true ), 1140, 566, $c['site']['host'], html_entity_decode( $c['name'], ENT_QUOTES, 'UTF-8' ), $place, $c['card']['cat'], '/portfolio/' . $c['slug'] . '/', $c['alts']['hero'], $cx, $cy );
+      };
+      $bx_img = BX_URI . '/assets/img/';
+      $bx_cs_one( 'shyamansh', 'Jaipur', '9.3%', '69.5%' );
+      $bx_add( 'kidzee', $bx_img . 'pf-deck-kidzee.webp', $bx_img . 'pf-deck-kidzee-sm.webp', 854, 424, 'Kidzee Preschool, Alwar', 'Kidzee', 'Alwar', 'Preschool', '/portfolio/kidzee/', 'Kidzee preschool website homepage with an Admission Open hero and Enroll Now button', '8.4%', '69.3%' );
+      $bx_cs_one( 'national-gears', 'Alwar', '42.7%', '83%' );
+      $bx_cs_one( 'gupta-skin-dental', 'Alwar', '22.2%', '64%' );
+      $bx_add( 'mlzs', $bx_img . 'pf-deck-mlzs.webp', $bx_img . 'pf-deck-mlzs-sm.webp', 1140, 566, 'mlzsalwar.ac.in', 'Mount Litera Zee School', 'Alwar', 'Education', '/portfolio/mount-litera-zee-school/', 'Mount Litera Zee School Alwar website homepage', '17.3%', '67.5%' );
+      $bx_first = $bx_deck[0];
+      ?>
+      <section class="pfh grid-lines">
         <span class="orb orb-a" style="width:300px;height:300px;background:#fa5539;top:-30px;left:-50px"></span>
         <span class="orb orb-b" style="width:260px;height:260px;background:#ffc59e;bottom:-50px;right:8%"></span>
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <nav class="reveal flex items-center gap-2 text-xs text-ink-soft mb-6" aria-label="Breadcrumb">
-            <a href="/" class="hover:text-accent">Home</a>
-            <iconify-icon icon="lucide:chevron-right" class="text-sm"></iconify-icon>
-            <span class="text-ink font-medium">Portfolio</span>
-          </nav>
-          <div class="grid lg:grid-cols-12 gap-8 items-end">
-            <div class="lg:col-span-8">
-              <div class="reveal inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3 py-1.5 text-xs font-medium text-ink-soft mb-5">
-                <span class="live inline-block h-2 w-2 rounded-full bg-accent"></span> 65+ projects shipped · 15+ industries
+        <div class="pfh-in mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="pfh-grid">
+            <div class="pfh-left">
+              <nav class="pfh-crumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <iconify-icon icon="lucide:chevron-right" class="text-sm"></iconify-icon>
+                <span class="text-ink font-medium">Portfolio</span>
+              </nav>
+              <h1 class="pfh-h1 font-display tt">Proof, Not<br />Promises<span class="text-accent">.</span></h1>
+              <p class="pfh-lead">Websites, digital marketing and design from our Jaipur studio, for schools, clinics, real estate firms and manufacturers. These are real projects, running for real businesses today.</p>
+              <div class="pfh-ctas">
+                <a href="#projects" class="group btn-glow inline-flex items-center gap-2 rounded-full font-medium"><span class="relative z-10 sheen-text">Jump to the work</span><iconify-icon icon="lucide:arrow-down" class="relative z-10"></iconify-icon></a>
+                <a href="/contact/" class="group btn-glow-light inline-flex items-center gap-2 rounded-full font-medium"><span class="relative z-10">Start your project</span><iconify-icon icon="lucide:arrow-right" class="relative z-10"></iconify-icon></a>
               </div>
-              <h1 class="reveal font-display text-[2.7rem] leading-[0.95] sm:text-7xl lg:text-[5rem] tt">
-                Proof, not<br class="hidden sm:block" />
-                promises<span class="text-accent">.</span>
-              </h1>
+              <div class="pfh-stats">
+                <div class="pfh-stat"><b><span class="count" data-to="35">35</span>+</b><span>Brands transformed</span></div>
+                <div class="pfh-stat"><b><span class="count" data-to="65">65</span>+</b><span>Projects delivered</span></div>
+                <div class="pfh-stat"><b><span class="count" data-to="15">15</span>+</b><span>Industries served</span></div>
+                <div class="pfh-stat"><b><span class="count" data-to="98">98</span>%</b><span>Client satisfaction</span></div>
+              </div>
             </div>
-            <div class="lg:col-span-4">
-              <p class="reveal text-ink-soft leading-relaxed" data-delay="1">
-                Digital marketing, web and design work, SaaS product design, apps and
-                growth campaigns — a look at what we've built from our Jaipur studio
-                for ambitious brands across India and beyond.
-              </p>
-              <a href="#projects" class="reveal group btn-glow inline-flex items-center gap-2 rounded-full px-6 py-3.5 mt-6 font-medium" data-delay="2">
-                <span class="relative z-10 sheen-text">Jump to the work</span>
-                <iconify-icon icon="lucide:arrow-down" class="relative z-10"></iconify-icon>
-              </a>
-            </div>
-          </div>
 
-          <!-- stat band -->
-          <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-px mt-12 rounded-2xl overflow-hidden border border-line bg-line" data-delay="2">
-            <div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="35">35</span>+</p><p class="text-ink-soft text-sm mt-1">Brands transformed</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="65">65</span>+</p><p class="text-ink-soft text-sm mt-1">Projects delivered</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="15">15</span>+</p><p class="text-ink-soft text-sm mt-1">Industries served</p></div>
-            <div class="bg-paper p-6"><p class="font-display text-4xl sm:text-5xl tt"><span class="count" data-to="98">98</span>%</p><p class="text-ink-soft text-sm mt-1">Client satisfaction</p></div>
+            <div class="pfh-right">
+              <div class="pfh-deck" data-pfh-deck role="region" aria-roledescription="carousel" aria-label="Live client websites">
+                <div class="pfh-stage">
+                  <span class="pfh-floor" aria-hidden="true"></span>
+                  <div class="pfh-tilt">
+                    <?php foreach ( $bx_deck as $bx_i => $bx_s ) : ?>
+                    <div class="pfh-win" data-pos="<?php echo (int) $bx_i; ?>" aria-hidden="<?php echo $bx_i ? 'true' : 'false'; ?>" data-name="<?php echo esc_attr( $bx_s['name'] ); ?>" data-place="<?php echo esc_attr( $bx_s['place'] ); ?>" data-cat="<?php echo esc_attr( $bx_s['cat'] ); ?>" data-url="<?php echo esc_attr( $bx_s['url'] ); ?>" style="--cx:<?php echo esc_attr( $bx_s['cx'] ); ?>;--cy:<?php echo esc_attr( $bx_s['cy'] ); ?>">
+                      <div class="pfh-bar">
+                        <span class="pfh-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="pfh-nav" aria-hidden="true"><iconify-icon icon="lucide:chevron-left"></iconify-icon><iconify-icon icon="lucide:chevron-right"></iconify-icon></span>
+                        <span class="pfh-url"><iconify-icon icon="lucide:lock"></iconify-icon><span><?php echo esc_html( $bx_s['host'] ); ?></span></span>
+                        <iconify-icon icon="lucide:rotate-cw" aria-hidden="true"></iconify-icon>
+                      </div>
+                      <div class="pfh-shot">
+                        <img src="<?php echo esc_url( $bx_s['img'] ); ?>" srcset="<?php echo esc_url( $bx_s['sm'] ); ?> <?php echo (int) floor( $bx_s['w'] / 2 ); ?>w, <?php echo esc_url( $bx_s['img'] ); ?> <?php echo (int) $bx_s['w']; ?>w" sizes="(min-width: 1280px) 620px, (min-width: 1024px) 48vw, 88vw" width="<?php echo (int) $bx_s['w']; ?>" height="<?php echo (int) $bx_s['h']; ?>" alt="<?php echo esc_attr( $bx_s['alt'] ); ?>" <?php echo $bx_i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"'; ?> />
+                        <span class="pfh-ring" aria-hidden="true"></span>
+                        <span class="pfh-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.6 2.9 20.1 9.6c.9.4.9 1.6-.1 1.9l-6.4 2c-.3.1-.6.4-.7.7l-2 6.4c-.3 1-1.5 1-1.9.1L2.3 4.2c-.4-.8.4-1.6 1.3-1.3Z" fill="#d97757" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+                      </div>
+                    </div>
+                    <?php endforeach; ?>
+                  </div>
+                </div>
+                <div class="pfh-cap">
+                  <div class="pfh-cap-txt" aria-live="polite">
+                    <p class="pfh-cap-cat"><span class="live inline-block h-1.5 w-1.5 rounded-full bg-accent"></span><span data-pfh-cat><?php echo esc_html( $bx_first['cat'] ); ?></span></p>
+                    <p class="pfh-cap-name"><span data-pfh-name><?php echo esc_html( $bx_first['name'] ); ?></span><span data-pfh-place> · <?php echo esc_html( $bx_first['place'] ); ?></span></p>
+                  </div>
+                  <a class="pfh-cap-link" data-pfh-link href="<?php echo esc_url( $bx_first['url'] ); ?>" aria-label="<?php echo esc_attr( 'View case study: ' . $bx_first['name'] ); ?>">View case study&nbsp;<iconify-icon icon="lucide:arrow-up-right"></iconify-icon></a>
+                </div>
+                <div class="pfh-prog">
+                  <?php foreach ( $bx_deck as $bx_i => $bx_s ) : ?>
+                  <button type="button" aria-label="<?php echo esc_attr( 'Show ' . $bx_s['name'] ); ?>" aria-current="<?php echo $bx_i ? 'false' : 'true'; ?>"><i></i></button>
+                  <?php endforeach; ?>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -68,12 +114,12 @@ get_header();
         </div>
       </section>
 
-      <!-- ===================== WORK GRID (3:4 cards, 2 per row) ===================== -->
+      <!-- ===================== WORK GRID (3 per row on desktop, 2 on tablet; pf-grid in portfolio.css) ===================== -->
       <section id="projects" class="py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-          <div class="max-w-2xl mb-10 sm:mb-14">
+          <div class="pf-head max-w-2xl mx-auto text-center mb-10 sm:mb-14">
             <p class="reveal text-xs font-medium tracking-[.2em] uppercase text-accent mb-3">Selected work</p>
-            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">Case studies from our Jaipur studio</h2>
+            <h2 class="reveal font-display text-3xl sm:text-5xl tt leading-tight">Case Studies from Our Jaipur Studio</h2>
             <p class="reveal text-ink-soft mt-4 leading-relaxed" data-delay="1">A closer look at the brands we&rsquo;ve shaped end to end &mdash; strategy, design and build, from first sketch to live.</p>
           </div>
           <?php
@@ -112,9 +158,9 @@ get_header();
             }
           }
           ?>
-          <div class="grid sm:grid-cols-2 gap-6 lg:gap-10">
+          <div class="pf-grid">
             <?php foreach ( $bx_cards as $bx_idx => $bx_c ) : $bx_m = $bx_c['m']; ?>
-            <a href="<?php echo esc_url( $bx_c['url'] ); ?>" class="pcard reveal group block"<?php echo $bx_idx ? ' data-delay="1"' : ''; ?>>
+            <a href="<?php echo esc_url( $bx_c['url'] ); ?>" class="pcard reveal group block"<?php echo ( $bx_idx % 3 ) ? ' data-delay="' . (int) ( $bx_idx % 3 ) . '"' : ''; ?>>
               <div class="pf-media relative overflow-hidden rounded-xl2 border border-line">
                 <?php bx_ph_figure( 'portfolio_card_image', 'aspect-[1069/770] bg-surface-2 mb-0', $bx_m['cat'], $bx_m['alt'], 1069, 770, $bx_c['id'], isset( $bx_m['img'] ) ? $bx_m['img'] : '' ); ?>
                 <span class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-[3]"></span>
@@ -123,7 +169,7 @@ get_header();
               </div>
               <div class="flex items-start justify-between gap-4 mt-6">
                 <div>
-                  <h3 class="font-display text-2xl sm:text-3xl tt group-hover:text-accent transition"><?php echo esc_html( $bx_m['title'] ); ?></h3>
+                  <h3 class="pf-title font-display text-2xl sm:text-3xl tt group-hover:text-accent transition"><?php echo esc_html( $bx_m['title'] ); ?></h3>
                   <p class="text-ink-soft mt-2 leading-relaxed max-w-sm"><?php echo wp_kses_post( $bx_m['desc'] ); ?></p>
                   <span class="inline-flex items-center gap-1.5 mt-4 text-sm font-medium text-ink group-hover:text-accent transition">View case study <iconify-icon icon="lucide:arrow-right" class="transition-transform group-hover:translate-x-1"></iconify-icon></span>
                 </div>
