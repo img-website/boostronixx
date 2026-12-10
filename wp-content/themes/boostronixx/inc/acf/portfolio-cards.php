@@ -45,6 +45,9 @@ function bx_acf_portfolio_cards() {
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-mount-litera-zee-school.php' ),
 				),
+				array(
+					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-case-study.php' ),
+				),
 			),
 			'menu_order'      => 10,
 			'position'        => 'normal',

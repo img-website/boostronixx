@@ -103,6 +103,9 @@ function bx_acf_case_results() {
 				array(
 					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-mount-litera-zee-school.php' ),
 				),
+				array(
+					array( 'param' => 'page_template', 'operator' => '==', 'value' => 'page-case-study.php' ),
+				),
 			),
 			'menu_order'      => 30,
 			'position'        => 'normal',

@@ -204,10 +204,11 @@ function bx_ph_image( $selector, $classes, $label, $alt, $width, $height, $post_
  * @param int      $width    Static width attribute.
  * @param int      $height   Static height attribute.
  * @param int|bool $post_id  Optional post ID.
+ * @param string   $fallback Optional image URL used when the field is empty.
  * @return void
  */
-function bx_ph_figure( $selector, $classes, $label, $alt, $width = 1280, $height = 800, $post_id = false ) {
-	$url = bx_img_url( $selector, '', $post_id );
+function bx_ph_figure( $selector, $classes, $label, $alt, $width = 1280, $height = 800, $post_id = false, $fallback = '' ) {
+	$url = bx_img_url( $selector, $fallback, $post_id );
 	printf( '<figure class="imgph rounded-xl2 %s">', esc_attr( $classes ) );
 	if ( $url ) {
 		printf(

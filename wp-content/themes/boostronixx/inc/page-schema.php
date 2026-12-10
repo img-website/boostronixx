@@ -39,6 +39,10 @@ function bx_page_schema_raw( $page_id ) {
 		return (string) $schema;
 	}
 	$tpl = (string) get_page_template_slug( $page_id );
+	// Shared case-study template: schema is built from the case-study data.
+	if ( 'page-case-study.php' === $tpl && function_exists( 'bx_case_study_schema_json' ) ) {
+		return bx_case_study_schema_json( $page_id );
+	}
 	if ( ! preg_match( '/^page-([a-z0-9-]+)\.php$/', $tpl, $m ) ) {
 		return '';
 	}
